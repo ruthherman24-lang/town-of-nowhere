@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Underworld — The Town of Nowhere</title>
+<meta name="description" content="Down through the roots of the Ancient Tree: the Underworld of the Town of Nowhere, where the Titans of Death and Life live.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="underworld">
+<header id="site-header"></header>
+
+<main class="page underworld-page">
+  <div class="crumbs"><a href="town.html?place=ancient-tree">← The Ancient Tree</a></div>
+
+  <div class="page-head">
+    <h1>The Underworld</h1>
+    <span class="hand">down through the roots of the Ancient Tree — mind the step, and wipe your feet</span>
+  </div>
+
+  <section class="card stitched uw-intro">
+    <p class="about">You climb down between the roots of the Ancient Tree, and the air changes: colder, older, smelling faintly of woodsmoke and soup. There is no gate and no guard — only a long root staircase that ends in a kitchen, because the Underworld is run by Chef Remy, and Chef Remy has strong opinions about people arriving hungry.</p>
+    <p class="about">It is quiet down here in the way a big old house is quiet: not empty, just patiently waiting. Zapada sleeps through most of it, and snow falls somewhere above. Everyone else belongs to the world outside — Icy and Quinn sit up in the roots, Iris keeps to Mermaid Lake. But if you come this far, Remy will find you a chair.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="kitchen.html">Play: Chef Remy's kitchen</a>
+      <a class="btn ghost" href="town.html?place=ancient-tree">Back up to the tree</a>
+      <a class="btn ghost" href="characters.html?cat=activators">All the gods &amp; titans</a>
+    </div>
+  </section>
+
+  <section class="pa-art card stitched uw-art">
+    <div class="uw-gallery">
+      <figure class="uw-fig">
+        <div class="pa-frame pa-art-img"><img class="pa-photo" src="assets/places/remy-kitchen.jpg" alt="Chef Remy's kitchen"></div>
+        <figcaption class="pa-cap hand">Chef Remy's kitchen — where the root staircase ends</figcaption>
+      </figure>
+      <figure class="uw-fig">
+        <div class="pa-frame pa-art-img"><img class="pa-photo" src="assets/places/remy-room.jpg" alt="Chef Remy's room"></div>
+        <figcaption class="pa-cap hand">Chef Remy's room — copper pans, a fire, and a rose window to the dark</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <h2>Who is down here</h2>
+    <p class="sec-note">two titans, one enormous pot, and an endless supply of soup</p>
+    <div class="around-list" id="uw-list"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script>
+  (() => {
+    const wrap = document.getElementById('uw-list');
+    if (!wrap || typeof App === 'undefined') return;
+    const esc = (s) => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const cast = [
+      { c: CHAR_BY_ID.remy, where: 'Titan of Death — chef of the Underworld' },
+      { c: CHAR_BY_ID.zapada, where: 'Titan of Life — asleep under the snow' },
+    ];
+    wrap.innerHTML = cast.filter(x => x.c).map(({ c, where }) => `
+      <a class="around-card card" href="character.html?id=${c.id}">
+        ${App.miniPortrait(c)}
+        <span class="around-text">
+          <span class="around-name">${esc(c.name)}</span>
+          <span class="around-where">${esc(where)}</span>
+        </span>
+        ${App.ICON.arrow('ico-arrow')}
+      </a>`).join('');
+  })();
+</script>
+</body>
+</html>

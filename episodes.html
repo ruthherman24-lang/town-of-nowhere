@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Episode — The Town of Nowhere</title>
+<meta name="description" content="My Episode — chapters of the Town of Nowhere, shown through a window. Answer right and a meter rises; answer wrong and it falls.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="episodes">
+<header id="site-header"></header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>My Episode</h1>
+    <span class="hand">the story, seen through a window — right answers lift a meter, wrong ones lower it</span>
+  </div>
+
+  <div class="window-wrap">
+    <section class="window" aria-label="Episode window">
+      <div class="window-frame">
+        <div class="window-transom">My Episode</div>
+        <div class="window-glass">
+          <div class="ep-list" id="ep-list"></div>
+        </div>
+      </div>
+      <div class="window-sill"></div>
+    </section>
+    <p class="window-note">Meters can't be moved by hand — only here (by choosing answers) and in the minigames.</p>
+  </div>
+
+  <section class="card stitched ep-player-card" id="ep-player-card" hidden>
+    <div class="ep-crown" id="ep-crown" aria-label="Where you are"></div>
+    <div id="ep-player" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/ep1.js?v=212"></script>
+<script src="js/episodes.js?v=202"></script>
+</body>
+</html>

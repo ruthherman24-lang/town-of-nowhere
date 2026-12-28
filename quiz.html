@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magical science — The Town of Nowhere</title>
+<meta name="description" content="Prof Figg is giving a pop quiz — Sirius is supervising, badly">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="school">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=school">← School</a></div>
+
+  <div class="page-head">
+    <h1>Magical science</h1>
+    <span class="hand">eight questions about what everybody in Nowhere can do — Brush Buddy keeps stealing answers</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "quiz",
+ "place": "School",
+ "lead": "sirius",
+ "intro": {
+  "head": "Prof Figg is giving a pop quiz — Sirius is supervising, badly",
+  "paras": [
+   "Prof Figg is the principal: very sweet and very knowledgeable about magical science. Sirius is the teacher, and Sirius is exhausted, because Sirius is always exhausted.",
+   "Eight questions about the powers of the people in Nowhere. <b>Brush Buddy</b>, Sirius’s white ferret, keeps running off with one wrong answer before you can pick it — so the quiz is a little easier than it looks.",
+   "Take your time. Brush Buddy is not helping."
+  ],
+  "hand": "“Coffee first,” Sirius mumbles. “Quiz after.”",
+  "btn": "Sit the quiz"
+ },
+ "build": [
+  {
+   "type": "choice",
+   "badge": "question 1 of 8",
+   "prompt": "Who can eat forbidden magic and use it?",
+   "note": "Brush Buddy the ferret has his paw on the answers — one wrong one is gone.",
+   "options": [
+    {
+     "label": "Otel",
+     "ok": true,
+     "sub": "eats ancient and forbidden magic"
+    },
+    {
+     "label": "Leto",
+     "ok": false,
+     "sub": "eats dark magic"
+    },
+    {
+     "label": "Doey",
+     "ok": false,
+     "sub": "activates dark powers"
+    }
+   ],
+   "ferret": true,
+   "okMsg": "“Correct!” Prof Figg beams. Sirius nods over his coffee.",
+   "badMsg": "“Not that one,” Prof Figg says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "question 2 of 8",
+   "prompt": "Whose magic is portal magic?",
+   "note": "Brush Buddy the ferret has his paw on the answers — one wrong one is gone.",
+   "options": [
+    {
+     "label": "Sirius",
+     "ok": true,
+     "sub": "the teacher, with the mug full of portals"
+    },
+    {
+     "label": "Prof Figg",
+     "ok": false,
+     "sub": "magical science"
+    },
+    {
+     "label": "Talia",
+     "ok": false,
+     "sub": "librarian"
+    }
+   ],
+   "ferret": true,
+   "okMsg": "“Correct!” Prof Figg beams. Sirius nods over his coffee.",
+   "badMsg": "“Not that one,” Prof Figg says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "question 3 of 8",
+   "prompt": "Who can hear the thoughts in your head?",
+   "note": "Brush Buddy the ferret has his paw on the answers — one wrong one is gone.",
+   "options": [
+    {
+     "label": "Angel",
+     "ok": true,
+     "sub": "mind reading"
+    },
+    {
+     "label": "Violette",
+     "ok": false,
+     "sub": "magic manipulation"
+    },
+    {
+     "label": "Wendy",
+     "ok": false,
+     "sub": "the doctor"
+    }
+   ],
+   "ferret": true,
+   "okMsg": "“Correct!” Prof Figg beams. Sirius nods over his coffee.",
+   "badMsg": "“Not that one,” Prof Figg says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "question 4 of 8",
+   "prompt": "Who can stop, rewind and turn time?",
+   "note": "Brush Buddy the ferret has his paw on the answers — one wrong one is gone.",
+   "options": [
+    {
+     "label": "Oliver",
+     "ok": true,
+     "sub": "time manipulation"
+    },
+    {
+     "label": "Orion",
+     "ok": false,
+     "sub": "ancient magic"
+    },
+    {
+     "label": "Astra",
+     "ok": false,
+     "sub": "an activator"
+    }
+   ],
+   "ferret": true,
+   "okMsg": "“Correct!” Prof Figg beams. Sirius nods over his coffee.",
+   "badMsg": "“Not that one,” Prof Figg says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "question 5 of 8",
+   "prompt": "What does Doey activate?",
+   "note": "Brush Buddy the ferret has his paw on the answers — one wrong one is gone.",
+   "options": [
+    {
+     "label": "Dark powers",
+     "ok": true,
+     "sub": "he is the activator of dark powers"
+    },
+    {
+     "label": "Fire",
+     "ok": false,
+     "sub": "that’s Quinn"
+    },
+    {
+     "label": "Souls",
+     "ok": false,
+     "sub": "that’s Nina"
+    }
+   ],
+   "ferret": true,
+   "okMsg": "“Correct!” Prof Figg beams. Sirius nods over his coffee.",
+   "badMsg": "“Not that one,” Prof Figg says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "question 6 of 8",
+   "prompt": "Who is the goddess of souls?",
+   "note": "Brush Buddy the ferret has his paw on the answers — one wrong one is gone.",
+   "options": [
+    {
+     "label": "Nina",
+     "ok": true,
+     "sub": "born without a soul"
+    },
+    {
+     "label": "Icy",
+     "ok": false,
+     "sub": "ice and destruction"
+    },
+    {
+     "label": "Iris",
+     "ok": false,
+     "sub": "nature and rebirth"
+    }
+   ],
+   "ferret": true,
+   "okMsg": "“Correct!” Prof Figg beams. Sirius nods over his coffee.",
+   "badMsg": "“Not that one,” Prof Figg says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "question 7 of 8",
+   "prompt": "Whose voice can hypnotise you?",
+   "note": "Brush Buddy the ferret has his paw on the answers — one wrong one is gone.",
+   "options": [
+    {
+     "label": "Jin",
+     "ok": true,
+     "sub": "likes music"
+    },
+    {
+     "label": "Anthony",
+     "ok": false,
+     "sub": "guitar at the bistro"
+    },
+    {
+     "label": "Chris",
+     "ok": false,
+     "sub": "11 years old"
+    }
+   ],
+   "ferret": true,
+   "okMsg": "“Correct!” Prof Figg beams. Sirius nods over his coffee.",
+   "badMsg": "“Not that one,” Prof Figg says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "question 8 of 8",
+   "prompt": "Who can eat dark magic and use it?",
+   "note": "Brush Buddy the ferret has his paw on the answers — one wrong one is gone.",
+   "options": [
+    {
+     "label": "Leto",
+     "ok": true,
+     "sub": "goofy, a little like a cat"
+    },
+    {
+     "label": "Otel",
+     "ok": false,
+     "sub": "eats forbidden magic"
+    },
+    {
+     "label": "Zapada",
+     "ok": false,
+     "sub": "Titan of Life"
+    }
+   ],
+   "ferret": true,
+   "okMsg": "“Correct!” Prof Figg beams. Sirius nods over his coffee.",
+   "badMsg": "“Not that one,” Prof Figg says kindly."
+  }
+ ],
+ "outro": {
+  "head": "The quiz is marked",
+  "text": "Prof Figg writes a small gold star on your paper with the ferret’s pawprint on it.",
+  "btn": "Collect $20"
+ },
+ "reward": {
+  "amount": 20,
+  "lead": "sirius",
+  "friends": [
+   [
+    "sirius",
+    2
+   ],
+   [
+    "prof-figg",
+    2
+   ]
+  ],
+  "head": "Sirius pushes the coins across the desk without waking up properly.",
+  "line": "“Good marks,” he says. “Now let me drink this before it goes cold.”",
+  "back": "character.html?id=sirius",
+  "backLabel": "Back to Sirius"
+ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble tea rush — The Town of Nowhere</title>
+<meta name="description" content="A bubble tea minigame at Maggie's shop: take everyone's order, pick the exact tea and boba, and keep a perfect round to please Maggie.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+<style>
+/* ============================================================
+   BUBBLE TEA RUSH — scoped indie bar counter polish
+   Strictly scoped under .bubbletea-page / .bt-* so no other
+   page in The Town of Nowhere is affected.
+   ============================================================ */
+.bubbletea-page .game-card {
+  padding: 18px 20px 22px;
+  overflow: visible;
+}
+
+.bubbletea-page .bt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bubbletea-page .bt-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- top utility bar ---------- */
+.bubbletea-page .bt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+.bubbletea-page .bt-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(40, 22, 12, .28);
+}
+.bubbletea-page .bt-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1.5px solid var(--line);
+  flex: none;
+}
+.bubbletea-page .bt-status-pill.is-live .bt-status-dot { background: #9FD99A; }
+.bubbletea-page .bt-status-pill.is-alert .bt-status-dot { background: #F07B8B; }
+.bubbletea-page .bt-status-pill.is-perfect .bt-status-dot { background: #F5CE62; }
+
+.bubbletea-page .bt-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.bubbletea-page .bt-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--pblue);
+  color: var(--pastel-ink, #3A2418);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: .78rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line);
+  touch-action: manipulation;
+  transition: transform .12s ease, background .15s ease, box-shadow .12s ease;
+}
+.bubbletea-page .bt-tool-btn:hover { background: var(--pblue-d); transform: translateY(-1px); }
+.bubbletea-page .bt-tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.bubbletea-page .bt-tool-btn[aria-pressed="true"] { background: var(--pvio); }
+.bubbletea-page .bt-tool-btn:focus-visible,
+.bubbletea-page .bt-ing:focus-visible,
+.bubbletea-page .bt-close-btn:focus-visible,
+.bubbletea-page .btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- 4-tile HUD ---------- */
+.bubbletea-page .bt-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.bubbletea-page .bt-hud-tile {
+  background: var(--paper);
+  border: 2px solid rgba(40, 22, 12, .62);
+  border-radius: 14px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 232, 200, .07);
+  transition: transform .18s ease, border-color .2s ease, background .2s ease;
+}
+.bubbletea-page .bt-hud-tile.is-pop {
+  transform: scale(1.04);
+  border-color: var(--gold);
+}
+.bubbletea-page .bt-hud-tile.is-hot {
+  background: linear-gradient(180deg, #744626, #5E361E);
+  border-color: var(--gold);
+}
+.bubbletea-page .bt-hud-tile.is-warn {
+  background: linear-gradient(180deg, #6E3930, #592C25);
+  border-color: #E896A4;
+}
+.bubbletea-page .bt-hud-label {
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bubbletea-page .bt-hud-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.04rem;
+  line-height: 1.15;
+  color: var(--ink);
+  min-width: 0;
+}
+.bubbletea-page .bt-hud-sub {
+  font-size: .66rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bubbletea-page .bt-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 2px;
+}
+.bubbletea-page .bt-pip {
+  width: 11px;
+  height: 13px;
+  border-radius: 2px 2px 4px 4px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 240, 214, .18);
+  position: relative;
+}
+.bubbletea-page .bt-pip::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 2px;
+  height: 4px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+.bubbletea-page .bt-pip.is-done { background: #9FD99A; }
+.bubbletea-page .bt-pip.is-now { background: #F9D3DD; box-shadow: 0 0 0 2px rgba(249, 211, 221, .45); }
+.bubbletea-page .bt-pip.is-remake { background: var(--gold); }
+
+/* ---------- cream storybook cards ---------- */
+.bubbletea-page .bt-parchment {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F7E8D0 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .25);
+}
+.bubbletea-page .bt-parchment h2,
+.bubbletea-page .bt-parchment h3 { color: #3A2418; }
+.bubbletea-page .bt-parchment .about { color: #4B2A23; font-size: .96rem; margin: 8px 0; }
+.bubbletea-page .bt-parchment .hand { color: #8E3A26; }
+
+/* ---------- intro screen ---------- */
+.bubbletea-page .bt-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(210px, .85fr);
+  gap: 18px;
+  align-items: center;
+}
+.bubbletea-page .bt-maggie-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #FDE8EE 0%, #F5D5DF 100%);
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 12px 12px;
+  text-align: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6);
+}
+.bubbletea-page .bt-maggie-frame {
+  width: 112px;
+  height: 122px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--line);
+  background: #FFF9EE;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+}
+.bubbletea-page .bt-maggie-frame img,
+.bubbletea-page .bt-maggie-frame svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.bubbletea-page .bt-quote {
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: #6B2A3E;
+  margin: 0;
+}
+.bubbletea-page .bt-rule-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.bubbletea-page .bt-rule-card {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .4);
+  border-radius: 14px;
+  padding: 9px 10px;
+  font-size: .8rem;
+  line-height: 1.35;
+  color: #4B2A23;
+}
+.bubbletea-page .bt-rule-card b {
+  display: block;
+  font-size: .84rem;
+  color: #3A2418;
+  margin-bottom: 2px;
+}
+.bubbletea-page .bt-maggie-meters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.bubbletea-page .bt-meter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFDF8;
+  color: #3A2418;
+  font-size: .74rem;
+  font-weight: 800;
+}
+.bubbletea-page .bt-meter-pill.is-love { background: #FCE1E8; }
+.bubbletea-page .bt-meter-pill.is-friend { background: var(--pblue); }
+.bubbletea-page .bt-meter-pill.is-hate { background: var(--pvio); }
+.bubbletea-page .bt-meter-pill.is-gold { background: #FBE6A2; }
+
+/* ============================================================
+   BAR COUNTER SCENE — awning, back shelf, customer, ticket rail,
+   and interactive animated layered bubble tea cup
+   ============================================================ */
+.bubbletea-page .bt-bar-scene {
+  position: relative;
+  border: 2.5px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 24%, rgba(255, 240, 210, .35), transparent 44%),
+    radial-gradient(circle at 82% 20%, rgba(249, 211, 221, .32), transparent 42%),
+    linear-gradient(180deg, #FDE8E2 0%, #F7DFCF 54%, #E6C19D 100%);
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .28);
+  color: #3A2418;
+}
+
+/* pastel striped cafe awning */
+.bubbletea-page .bt-awning {
+  position: relative;
+  height: 24px;
+  background: repeating-linear-gradient(90deg, #F5B8C8 0 24px, #FFF8EC 24px 48px);
+  border-bottom: 2.5px solid var(--line);
+  box-shadow: 0 3px 0 rgba(42, 21, 12, .16);
+}
+.bubbletea-page .bt-awning::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 9px;
+  background:
+    radial-gradient(circle at 12px 0, #F5B8C8 9px, transparent 10px) 0 0 / 48px 9px repeat-x,
+    radial-gradient(circle at 36px 0, #FFF8EC 9px, transparent 10px) 0 0 / 48px 9px repeat-x;
+  pointer-events: none;
+}
+
+/* subtle cafe shelf background decor */
+.bubbletea-page .bt-shelf-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  height: 76px;
+  pointer-events: none;
+  opacity: .55;
+  background:
+    linear-gradient(180deg, transparent 62px, rgba(122, 74, 46, .28) 62px, rgba(122, 74, 46, .28) 68px, transparent 68px);
+}
+
+.bubbletea-page .bt-bar-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, .85fr);
+  gap: 14px;
+  padding: 18px 16px 0;
+  align-items: end;
+}
+
+/* customer + speech + order ticket column */
+.bubbletea-page .bt-customer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  min-width: 0;
+}
+.bubbletea-page .bt-customer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.bubbletea-page .bt-face-wrap {
+  position: relative;
+  width: 96px;
+  height: 106px;
+  flex: none;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--line);
+  background: #FFFDF8;
+  box-shadow: 0 4px 0 rgba(42, 21, 12, .25);
+  transition: transform .22s cubic-bezier(.2, 1.35, .5, 1);
+}
+.bubbletea-page .bt-face-wrap.is-bounce {
+  animation: btCustomerPop .35s cubic-bezier(.2, 1.35, .5, 1);
+}
+.bubbletea-page .bt-face-wrap img,
+.bubbletea-page .bt-face-wrap svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.bubbletea-page .bt-mood-tag {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #FFF9EE;
+  border: 1.5px solid var(--line);
+  font-size: .68rem;
+  font-weight: 900;
+  color: #3A2418;
+  line-height: 1.2;
+}
+.bubbletea-page .bt-speech {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  background: #FFFDF8;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 13px;
+  box-shadow: 0 3px 0 rgba(42, 21, 12, .16);
+}
+.bubbletea-page .bt-speech::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  background: #FFFDF8;
+  border-left: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  transform: rotate(45deg);
+}
+.bubbletea-page .bt-cust-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.06rem;
+  color: #3A2418;
+  line-height: 1.15;
+}
+.bubbletea-page .bt-remake-pill {
+  font-size: .62rem;
+  font-weight: 900;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FBE39E;
+  border: 1.5px solid var(--line);
+  color: #3A2418;
+}
+.bubbletea-page .bt-cust-line {
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: .96rem;
+  color: #6B4433;
+  margin: 4px 0 0;
+  line-height: 1.28;
+}
+
+/* ---------- 2-second order ticket pinned on the rail ---------- */
+.bubbletea-page .bt-ticket-rail {
+  position: relative;
+  padding-top: 8px;
+}
+.bubbletea-page .bt-ticket-rail::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #C9A984, #8D6A49);
+  border: 1.5px solid var(--line);
+}
+.bubbletea-page .bt-ticket-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FAF0D8 100%);
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 13px 11px;
+  box-shadow: 0 4px 0 rgba(42, 21, 12, .22);
+  transform-origin: top center;
+  transition: background .2s ease, transform .22s ease;
+}
+.bubbletea-page .bt-ticket-card::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -11px;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 13px;
+  border-radius: 6px 6px 3px 3px;
+  background: #F9D3DD;
+  border: 2px solid var(--line);
+}
+.bubbletea-page .bt-ticket-card.is-entering {
+  animation: btTicketDrop .28s cubic-bezier(.2, 1.35, .5, 1) both;
+}
+.bubbletea-page .bt-ticket-card.is-hidden {
+  background: linear-gradient(180deg, #EFE3CE 0%, #E4D2B5 100%);
+  border-style: dashed;
+  animation: btTicketFlip .26s ease both;
+}
+.bubbletea-page .bt-ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.bubbletea-page .bt-ticket-kicker {
+  font-size: .64rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7A4A2E;
+}
+.bubbletea-page .bt-timer-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .78rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--pblue);
+  border: 1.5px solid var(--line);
+  color: #3A2418;
+  font-variant-numeric: tabular-nums;
+}
+.bubbletea-page .bt-timer-num.is-urgent {
+  background: #F5B5BE;
+  color: #5C1822;
+}
+.bubbletea-page .bt-timer-num.is-done {
+  background: #DFCEB4;
+  color: #6B4433;
+}
+.bubbletea-page .bt-ticket-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-height: 30px;
+}
+.bubbletea-page .bt-order-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFDF9;
+  border: 2px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .92rem;
+  color: #3A2418;
+  box-shadow: 0 2px 0 rgba(42, 21, 12, .14);
+}
+.bubbletea-page .bt-order-plus {
+  font-weight: 900;
+  color: #9C5A3C;
+  font-size: .95rem;
+}
+.bubbletea-page .bt-swatch-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  flex: none;
+  display: inline-block;
+}
+.bubbletea-page .bt-hidden-note {
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #6B4433;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bubbletea-page .bt-timer-track {
+  height: 9px;
+  width: 100%;
+  border-radius: 999px;
+  background: #DFCEB4;
+  border: 1.5px solid var(--line);
+  overflow: hidden;
+  margin-top: 7px;
+}
+.bubbletea-page .bt-timer-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #74B9D8, #EBB84D);
+  transform-origin: left center;
+  will-change: width;
+}
+.bubbletea-page .bt-timer-fill.is-urgent {
+  background: linear-gradient(90deg, #E25B6B, #F29C50);
+}
+.bubbletea-page .bt-timer-fill.is-done {
+  width: 0% !important;
+}
+
+/* ---------- layered SVG bubble tea cup on the counter ---------- */
+.bubbletea-page .bt-cup-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 6px 10px;
+  min-height: 222px;
+}
+.bubbletea-page .bt-cup-stage {
+  position: relative;
+  width: 176px;
+  height: 204px;
+  display: grid;
+  place-items: center;
+}
+.bubbletea-page .bt-cup-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 6px 0 rgba(42, 21, 12, .18));
+}
+.bubbletea-page .bt-cup-svg.is-pour {
+  animation: btCupBob .36s ease;
+}
+.bubbletea-page .bt-cup-svg.is-drop {
+  animation: btCupSquish .3s ease;
+}
+.bubbletea-page .bt-cup-svg.is-shake {
+  animation: btCupShake .48s cubic-bezier(.36, .07, .19, .97);
+}
+.bubbletea-page .bt-cup-svg.is-wrong {
+  animation: btCupWrong .42s ease;
+}
+.bubbletea-page .bt-cup-caption {
+  margin-top: 2px;
+  font-size: .72rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, .86);
+  border: 1.5px solid rgba(42, 21, 12, .45);
+  color: #4B2A23;
+  max-width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* floating juicy popup above cup */
+.bubbletea-page .bt-float-fx {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #FFF6DC;
+  border: 2px solid var(--line);
+  color: #3A2418;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .82rem;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(42, 21, 12, .25);
+  animation: btFloatUp .9s ease forwards;
+}
+.bubbletea-page .bt-float-fx.is-bad {
+  background: #FAD2D8;
+  color: #6B1D29;
+}
+
+/* wooden counter top strip along bottom of bar scene */
+.bubbletea-page .bt-counter-top {
+  position: relative;
+  height: 22px;
+  background: linear-gradient(180deg, #B57A4B 0%, #965F36 60%, #7C4B28 100%);
+  border-top: 2.5px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #FBE9D2;
+}
+.bubbletea-page .bt-goose-peek {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .72rem;
+}
+
+/* SVG internal animations */
+.bubbletea-page .bt-stream {
+  animation: btStreamPour .42s ease-out forwards;
+}
+.bubbletea-page .bt-liquid-fill {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: btLiquidRise .4s cubic-bezier(.2, 1.15, .4, 1) both;
+}
+.bubbletea-page .bt-boba-drop {
+  animation: btPearlFall .38s cubic-bezier(.25, 1.35, .5, 1) both;
+}
+.bubbletea-page .bt-foam-drop {
+  animation: btFoamSettle .36s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+.bubbletea-page .bt-ice-cube {
+  animation: btIceBob 2.6s ease-in-out infinite alternate;
+}
+.bubbletea-page .bt-steam-path {
+  animation: btSteamRise 2.4s ease-in-out infinite;
+}
+.bubbletea-page .bt-lid-snap {
+  animation: btLidSnap .28s cubic-bezier(.2, 1.35, .5, 1) both;
+}
+.bubbletea-page .bt-straw-drop {
+  animation: btStrawDrop .3s cubic-bezier(.2, 1.25, .45, 1) both;
+}
+.bubbletea-page .bt-sparkle-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btSparklePop .55s ease-out both;
+}
+
+/* ============================================================
+   INGREDIENT PREP STATION
+   ============================================================ */
+.bubbletea-page .bt-station {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.bubbletea-page .bt-panel {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F6E6CD 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 13px 13px;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.bubbletea-page .bt-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bubbletea-page .bt-panel-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .96rem;
+  color: #3A2418;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bubbletea-page .bt-step-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--pblue);
+  border: 2px solid var(--line);
+  display: inline-grid;
+  place-items: center;
+  font-size: .72rem;
+  font-weight: 900;
+  color: #3A2418;
+}
+.bubbletea-page .bt-step-badge.is-boba { background: var(--pvio); }
+.bubbletea-page .bt-panel-picked {
+  font-size: .72rem;
+  font-weight: 800;
+  color: #7A4A2E;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+
+.bubbletea-page .bt-ing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.bubbletea-page .bt-ing {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 2px solid rgba(42, 21, 12, .65);
+  background: #FFFDF9;
+  color: #3A2418;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: .78rem;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 rgba(42, 21, 12, .22);
+  transition: transform .1s ease, background .14s ease, box-shadow .12s ease, border-color .14s ease;
+}
+.bubbletea-page .bt-ing:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #FFF6E8;
+}
+.bubbletea-page .bt-ing:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(42, 21, 12, .22);
+}
+.bubbletea-page .bt-ing:disabled {
+  opacity: .6;
+  cursor: default;
+}
+.bubbletea-page .bt-ing.is-on {
+  background: #F9D3DD;
+  border-color: var(--line);
+  box-shadow: 0 0 0 2px #C2477A, 0 3px 0 var(--line);
+  transform: translateY(-1px);
+}
+.bubbletea-page .bt-ing-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: .78rem;
+  box-shadow: inset 0 -3px 0 rgba(42, 21, 12, .16);
+}
+.bubbletea-page .bt-ing-name {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.bubbletea-page .bt-ing kbd {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-family: var(--font-body);
+  font-size: .56rem;
+  font-weight: 800;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(42, 21, 12, .3);
+  background: rgba(255, 250, 240, .9);
+  color: #6B4433;
+  line-height: 1.3;
+}
+
+/* ---------- serve bar ---------- */
+.bubbletea-page .bt-serve-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 11px 14px;
+}
+.bubbletea-page .bt-recipe-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.bubbletea-page .bt-recipe-label {
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bubbletea-page .bt-recipe-val {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .98rem;
+  color: var(--ink);
+}
+.bubbletea-page .bt-serve-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bubbletea-page .bt-serve-btn {
+  min-height: 44px;
+  padding: 10px 22px;
+}
+.bubbletea-page .bt-serve-btn:disabled {
+  opacity: .52;
+  cursor: not-allowed;
+  transform: none;
+}
+.bubbletea-page .bt-serve-btn.is-ready {
+  box-shadow: 0 0 0 3px rgba(223, 174, 95, .45), 0 4px 0 var(--line);
+}
+
+/* ---------- reaction screens (served / wrong) ---------- */
+.bubbletea-page .bt-react-card {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.bubbletea-page .bt-react-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.bubbletea-page .bt-react-cup {
+  width: 118px;
+  height: 136px;
+}
+.bubbletea-page .bt-react-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.bubbletea-page .bt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFDF8;
+  color: #3A2418;
+  font-size: .74rem;
+  font-weight: 800;
+}
+.bubbletea-page .bt-chip.is-gold { background: #FBE49D; }
+.bubbletea-page .bt-chip.is-pink { background: #F9D3DD; }
+.bubbletea-page .bt-chip.is-blue { background: var(--pblue); }
+.bubbletea-page .bt-chip.is-bad { background: #F6C9D0; color: #5C1822; }
+
+.bubbletea-page .bt-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.bubbletea-page .bt-compare-box {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .38);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: .82rem;
+}
+.bubbletea-page .bt-compare-box span {
+  display: block;
+  font-size: .64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #7A4A2E;
+  margin-bottom: 2px;
+}
+.bubbletea-page .bt-compare-box.is-miss {
+  border-color: #C04A5B;
+  background: #FFF2F4;
+}
+
+/* ---------- end-of-shift results screen ---------- */
+.bubbletea-page .bt-results {
+  text-align: center;
+}
+.bubbletea-page .bt-results-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.bubbletea-page .bt-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #FBE39E;
+  color: #3A2418;
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  animation: btPopIn .32s cubic-bezier(.2, 1.35, .5, 1) both;
+}
+.bubbletea-page .bt-ribbon.is-regular { background: var(--pblue); }
+.bubbletea-page .bt-results-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.bubbletea-page .bt-res-stat {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .45);
+  border-radius: 14px;
+  padding: 9px 8px;
+  animation: btRise .35s ease both;
+}
+.bubbletea-page .bt-res-stat:nth-child(2) { animation-delay: .06s; }
+.bubbletea-page .bt-res-stat:nth-child(3) { animation-delay: .12s; }
+.bubbletea-page .bt-res-stat:nth-child(4) { animation-delay: .18s; }
+.bubbletea-page .bt-res-stat span {
+  display: block;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #6B4433;
+}
+.bubbletea-page .bt-res-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #3A2418;
+  margin-top: 2px;
+}
+
+.bubbletea-page .bt-cup-parade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.bubbletea-page .bt-mini-cup-card {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .38);
+  border-radius: 14px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.bubbletea-page .bt-mini-cup-svg {
+  width: 58px;
+  height: 68px;
+}
+.bubbletea-page .bt-mini-cup-who {
+  font-weight: 900;
+  font-size: .78rem;
+  color: #3A2418;
+}
+.bubbletea-page .bt-mini-cup-drink {
+  font-size: .66rem;
+  color: #6B4433;
+  line-height: 1.2;
+}
+.bubbletea-page .bt-results .btn-row {
+  justify-content: center;
+  margin-top: 14px;
+}
+.bubbletea-page .bt-results .bt-maggie-meters {
+  justify-content: center;
+}
+
+/* ---------- how-to-play overlay ---------- */
+.bubbletea-page .bt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(34, 18, 10, .64);
+  backdrop-filter: blur(3px);
+}
+.bubbletea-page .bt-overlay[hidden] { display: none; }
+.bubbletea-page .bt-help-box {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #FFF9EE, #F7E8D0);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 22px;
+  padding: 20px 20px 18px;
+  box-shadow: 0 8px 0 rgba(20, 10, 6, .35), 0 22px 44px rgba(20, 10, 6, .4);
+  animation: btPopIn .22s cubic-bezier(.2, 1.3, .5, 1) both;
+}
+.bubbletea-page .bt-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #F9D3DD;
+  color: #4B2A23;
+  font-weight: 900;
+  font-size: .95rem;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+}
+.bubbletea-page .bt-help-box h2 {
+  font-size: 1.42rem;
+  color: #3A2418;
+  padding-right: 40px;
+  margin-bottom: 10px;
+}
+.bubbletea-page .bt-help-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.bubbletea-page .bt-help-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #FFFDF8;
+  border: 1.5px solid rgba(42, 21, 12, .35);
+  border-radius: 14px;
+  padding: 9px 11px;
+  font-size: .86rem;
+  line-height: 1.4;
+}
+.bubbletea-page .bt-help-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pblue);
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: .78rem;
+  flex: none;
+}
+.bubbletea-page .bt-keys-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 14px;
+}
+.bubbletea-page .bt-key-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--pvio-t, #F1EAFC);
+  border: 1.5px solid rgba(42, 21, 12, .45);
+  font-size: .72rem;
+  font-weight: 800;
+  color: #3A2418;
+}
+.bubbletea-page .bt-key-pill kbd {
+  background: #FFFDF8;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  padding: 0 5px;
+  font-family: var(--font-body);
+  font-size: .68rem;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes btPopIn {
+  from { transform: scale(.92) translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes btRise {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes btTicketDrop {
+  from { transform: translateY(-10px) rotate(-1.5deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes btTicketFlip {
+  0% { transform: scaleY(.92); }
+  50% { transform: scaleY(.76); }
+  100% { transform: scaleY(1); }
+}
+@keyframes btCustomerPop {
+  0% { transform: scale(.94); }
+  55% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes btCupBob {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.03, .97) translateY(2px); }
+  100% { transform: scale(1); }
+}
+@keyframes btCupSquish {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.05, .94) translateY(3px); }
+  75% { transform: scale(.98, 1.03); }
+  100% { transform: scale(1); }
+}
+@keyframes btCupShake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  18% { transform: rotate(-6deg) translateY(-5px); }
+  36% { transform: rotate(6deg) translateY(-7px); }
+  56% { transform: rotate(-5deg) translateY(-4px); }
+  76% { transform: rotate(4deg) translateY(-2px); }
+}
+@keyframes btCupWrong {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-7px) rotate(-3deg); }
+  48% { transform: translateX(7px) rotate(3deg); }
+  74% { transform: translateX(-4px); }
+}
+@keyframes btStreamPour {
+  0% { opacity: .95; transform: scaleY(.2); }
+  50% { opacity: .95; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+@keyframes btLiquidRise {
+  from { transform: scaleY(.15); opacity: .65; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes btPearlFall {
+  0% { transform: translateY(-42px); opacity: 0; }
+  65% { transform: translateY(3px); opacity: 1; }
+  84% { transform: translateY(-3px); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes btFoamSettle {
+  0% { transform: translateY(-16px) scaleX(.9); opacity: 0; }
+  100% { transform: translateY(0) scaleX(1); opacity: 1; }
+}
+@keyframes btIceBob {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-3px) rotate(3deg); }
+}
+@keyframes btSteamRise {
+  0% { transform: translateY(5px); opacity: 0; }
+  40% { opacity: .72; }
+  100% { transform: translateY(-12px); opacity: 0; }
+}
+@keyframes btLidSnap {
+  0% { transform: translateY(-14px) scale(1.04); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes btStrawDrop {
+  0% { transform: translateY(-26px); opacity: 0; }
+  75% { transform: translateY(2px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes btSparklePop {
+  0% { transform: scale(.3) rotate(-18deg); opacity: 0; }
+  55% { transform: scale(1.15) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: .95; }
+}
+@keyframes btFloatUp {
+  0% { transform: translate(-50%, 10px) scale(.88); opacity: 0; }
+  20% { transform: translate(-50%, -2px) scale(1.04); opacity: 1; }
+  80% { transform: translate(-50%, -14px) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -22px) scale(.96); opacity: 0; }
+}
+
+/* ============================================================
+   RESPONSIVE — tablet & 390px phone
+   ============================================================ */
+@media (max-width: 860px) {
+  .bubbletea-page .bt-station {
+    grid-template-columns: 1fr;
+  }
+  .bubbletea-page .bt-ing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bubbletea-page .bt-bar-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px 12px 0;
+  }
+  .bubbletea-page .bt-customer-col {
+    padding-bottom: 4px;
+  }
+  .bubbletea-page .bt-cup-col {
+    min-height: 174px;
+    padding: 2px 4px 8px;
+  }
+  .bubbletea-page .bt-cup-stage {
+    width: 150px;
+    height: 168px;
+  }
+  .bubbletea-page .bt-intro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .bubbletea-page .game-card {
+    padding: 12px 11px 16px;
+  }
+  .bubbletea-page .bt-shell {
+    gap: 10px;
+  }
+  .bubbletea-page .bt-topbar {
+    gap: 6px;
+  }
+  .bubbletea-page .bt-status-pill {
+    font-size: .64rem;
+    padding: 4px 9px;
+  }
+  .bubbletea-page .bt-tool-btn {
+    padding: 5px 10px;
+    font-size: .72rem;
+    min-height: 34px;
+  }
+  .bubbletea-page .bt-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .bubbletea-page .bt-hud-tile {
+    padding: 6px 8px;
+    border-radius: 12px;
+  }
+  .bubbletea-page .bt-hud-label { font-size: .58rem; }
+  .bubbletea-page .bt-hud-val { font-size: .94rem; }
+  .bubbletea-page .bt-hud-sub { font-size: .6rem; }
+  .bubbletea-page .bt-parchment {
+    padding: 13px 12px;
+    border-radius: 15px;
+  }
+  .bubbletea-page .bt-rule-cards {
+    grid-template-columns: 1fr;
+  }
+  .bubbletea-page .bt-face-wrap {
+    width: 74px;
+    height: 82px;
+    border-radius: 12px;
+  }
+  .bubbletea-page .bt-speech {
+    padding: 8px 10px;
+    border-radius: 13px;
+  }
+  .bubbletea-page .bt-cust-name { font-size: .96rem; }
+  .bubbletea-page .bt-cust-line { font-size: .86rem; }
+  .bubbletea-page .bt-order-chip {
+    font-size: .82rem;
+    padding: 3px 8px;
+  }
+  .bubbletea-page .bt-cup-stage {
+    width: 138px;
+    height: 156px;
+  }
+  .bubbletea-page .bt-counter-top {
+    padding: 0 10px;
+    font-size: .58rem;
+  }
+  .bubbletea-page .bt-goose-peek { font-size: .66rem; }
+  .bubbletea-page .bt-panel {
+    padding: 10px 10px 11px;
+    border-radius: 14px;
+  }
+  .bubbletea-page .bt-ing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .bubbletea-page .bt-ing {
+    min-height: 44px;
+    padding: 6px 7px;
+    font-size: .76rem;
+    gap: 6px;
+  }
+  .bubbletea-page .bt-ing-swatch {
+    width: 22px;
+    height: 22px;
+    font-size: .72rem;
+  }
+  .bubbletea-page .bt-ing kbd { display: none; }
+  .bubbletea-page .bt-serve-bar {
+    padding: 10px 11px;
+    gap: 8px;
+  }
+  .bubbletea-page .bt-serve-actions {
+    width: 100%;
+  }
+  .bubbletea-page .bt-serve-actions .btn {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    font-size: .88rem;
+  }
+  .bubbletea-page .bt-react-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .bubbletea-page .bt-react-chips,
+  .bubbletea-page .bt-react-card .btn-row {
+    justify-content: center;
+  }
+  .bubbletea-page .bt-compare {
+    grid-template-columns: 1fr;
+  }
+  .bubbletea-page .bt-results-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bubbletea-page .bt-cup-parade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bubbletea-page .bt-results .btn-row .btn {
+    flex: 1 1 100%;
+    font-size: .88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubbletea-page .bt-hud-tile,
+  .bubbletea-page .bt-face-wrap,
+  .bubbletea-page .bt-ticket-card,
+  .bubbletea-page .bt-cup-svg,
+  .bubbletea-page .bt-stream,
+  .bubbletea-page .bt-liquid-fill,
+  .bubbletea-page .bt-boba-drop,
+  .bubbletea-page .bt-foam-drop,
+  .bubbletea-page .bt-ice-cube,
+  .bubbletea-page .bt-steam-path,
+  .bubbletea-page .bt-lid-snap,
+  .bubbletea-page .bt-straw-drop,
+  .bubbletea-page .bt-sparkle-burst,
+  .bubbletea-page .bt-float-fx,
+  .bubbletea-page .bt-ribbon,
+  .bubbletea-page .bt-res-stat,
+  .bubbletea-page .bt-help-box {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body data-page="bubbletea" data-place="bubble-tea">
+<header id="site-header"></header>
+
+<main class="page bubbletea-page">
+  <div class="crumbs"><a href="town.html?place=bubble-tea">← Bubble Tea</a></div>
+
+  <div class="page-head">
+    <h1>Bubble tea rush</h1>
+    <span class="hand">everyone has a usual — get the tea and the boba exactly right</span>
+    <p class="hand"><a href="bubble-tea-menu.html">Or buy a cup for yourself — $15 / $20 →</a></p>
+  </div>
+
+  <section class="game-card card stitched" aria-label="Bubble tea rush minigame">
+    <div id="bt-game" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/bubbletea.js?v=202"></script>
+</body>
+</html>

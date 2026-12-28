@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing rose — The Town of Nowhere</title>
+<meta name="description" content="One rose is missing from the Flower Shop window">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="police">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=police">← Police</a></div>
+
+  <div class="page-head">
+    <h1>The missing rose</h1>
+    <span class="hand">rewind the morning, get the order of footsteps right, then name who took the rose</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "detective",
+ "place": "Police",
+ "lead": "oliver",
+ "intro": {
+  "head": "One rose is missing from the Flower Shop window",
+  "paras": [
+   "Poe is the chief of police, and she does not laugh at this case. Oliver is the detective — smart like his dad Sirius, and able to <b>turn time back</b> a few seconds at a time.",
+   "Oliver closes his eyes and rewinds the morning. First, <b>repeat the order of who walked past the shop door</b>. Then look at the clues and name who took the rose.",
+   "Voidy, Oliver’s black cat, is sitting on the case file. Make of that what you will."
+  ],
+  "hand": "“No one panic,” Oliver says. “Time is on our side. Literally.”",
+  "btn": "Open the case file"
+ },
+ "build": [
+  {
+   "type": "sequence",
+   "badge": "rewind 1 of 3",
+   "prompt": "Who walked past the shop door, and in what order?",
+   "note": "Oliver closes his eyes and turns the morning back a few seconds. “Again,” he says.",
+   "tiles": [
+    {
+     "label": "Rosie",
+     "color": "#F3D6DC"
+    },
+    {
+     "label": "Violette",
+     "color": "#DCCBF0"
+    },
+    {
+     "label": "Voidy",
+     "color": "#D8D4DC"
+    },
+    {
+     "label": "Angel",
+     "color": "#FBE9C9"
+    }
+   ],
+   "cols": 4,
+   "seq": [
+    0,
+    1,
+    3
+   ],
+   "showMs": 560,
+   "watch": "Watch the doorway…",
+   "go": "Now — the same order.",
+   "okMsg": "“Exactly the order,” Oliver says.",
+   "badMsg": "The morning flickers. “Try again,” Oliver murmurs."
+  },
+  {
+   "type": "sequence",
+   "badge": "rewind 2 of 3",
+   "prompt": "Four people this time — same order round",
+   "note": "The doorway replays itself.",
+   "tiles": [
+    {
+     "label": "Rosie",
+     "color": "#F3D6DC"
+    },
+    {
+     "label": "Violette",
+     "color": "#DCCBF0"
+    },
+    {
+     "label": "Voidy",
+     "color": "#D8D4DC"
+    },
+    {
+     "label": "Angel",
+     "color": "#FBE9C9"
+    }
+   ],
+   "cols": 4,
+   "seq": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "showMs": 540,
+   "watch": "Watch…",
+   "go": "Your turn.",
+   "okMsg": "“Voidy flicks his tail,” Oliver notes.",
+   "badMsg": "The order slips."
+  },
+  {
+   "type": "sequence",
+   "badge": "rewind 3 of 3",
+   "prompt": "Last rewind — everyone again",
+   "note": "The sun jumps back across the window.",
+   "tiles": [
+    {
+     "label": "Rosie",
+     "color": "#F3D6DC"
+    },
+    {
+     "label": "Violette",
+     "color": "#DCCBF0"
+    },
+    {
+     "label": "Voidy",
+     "color": "#D8D4DC"
+    },
+    {
+     "label": "Angel",
+     "color": "#FBE9C9"
+    }
+   ],
+   "cols": 4,
+   "seq": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "showMs": 520,
+   "watch": "Watch…",
+   "go": "Same order.",
+   "okMsg": "“Got it. The whole morning,” Oliver says.",
+   "badMsg": "The morning blurs."
+  },
+  {
+   "type": "choice",
+   "badge": "the accusation",
+   "prompt": "So — who took the rose?",
+   "note": "Poe sharpens her pencil. Oliver looks at the clues.",
+   "clues": [
+    "the vase was knocked over, not lifted",
+    "there is black fur on the petals",
+    "the shop door was shut the whole time",
+    "Rosie was out front the entire morning"
+   ],
+   "options": [
+    {
+     "label": "Voidy the cat",
+     "ok": true,
+     "sub": "black fur, knocked vase, shut door"
+    },
+    {
+     "label": "the wind",
+     "ok": false,
+     "sub": "but the door was shut"
+    },
+    {
+     "label": "a passing dragon cub",
+     "ok": false,
+     "sub": "no footprints outside"
+    }
+   ],
+   "okMsg": "“Voidy,” Oliver sighs. “Again.” Rosie laughs from the counter.",
+   "badMsg": "“Look at the clues,” Oliver says. Black fur. Knocked over. The door was shut."
+  }
+ ],
+ "outro": {
+  "head": "Case closed",
+  "text": "Poe writes “VOIDY” in very large letters on the report and puts her pencil away.",
+  "btn": "Collect $25"
+ },
+ "reward": {
+  "amount": 25,
+  "lead": "oliver",
+  "friends": [
+   [
+    "poe",
+    2
+   ],
+   [
+    "oliver",
+    2
+   ]
+  ],
+  "head": "Oliver pays you from the case fund. Voidy looks entirely unrepentant.",
+  "line": "“You’d make a fine detective,” Oliver says. “Poe says you’d make a fine anything, which is high praise from Poe.”",
+  "back": "character.html?id=oliver",
+  "backLabel": "Back to Oliver"
+ }
+});
+</script>
+</body>
+</html>

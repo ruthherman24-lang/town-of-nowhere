@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open mic — The Town of Nowhere</title>
+<meta name="description" content="Anthony is handing you his guitar on open mic night">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="flinns-tavern">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=flinns-tavern">← Flynn’s Tavern</a></div>
+
+  <div class="page-head">
+    <h1>Open mic</h1>
+    <span class="hand">listen to Anthony’s chord sequence and play it straight back</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "openmic",
+ "place": "Flynn’s Tavern",
+ "lead": "anthony",
+ "intro": {
+  "head": "Anthony is handing you his guitar on open mic night",
+  "paras": [
+   "Anthony plays guitar at the bistro — and on open mic night he plays the same four chords all evening, which is the whole trick and nobody minds.",
+   "He plays a short sequence, then hands you the guitar. <b>Play the same chords in the same order.</b>",
+   "Five sequences. Flynn, behind the bar, is already tapping his foot."
+  ],
+  "hand": "“Just four chords,” Anthony grins. “How hard can it be?”",
+  "btn": "Take the guitar"
+ },
+ "build": [
+  {
+   "type": "sequence",
+   "badge": "tune 1 of 5",
+   "prompt": "Play the chord back",
+   "note": "Anthony nods at the strings.",
+   "tiles": [
+    {
+     "label": "Am",
+     "color": "#E6D7F0"
+    },
+    {
+     "label": "D",
+     "color": "#F7E2C0"
+    },
+    {
+     "label": "G",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "C",
+     "color": "#CFE4EF"
+    }
+   ],
+   "cols": 4,
+   "seq": [
+    0,
+    2,
+    1
+   ],
+   "showMs": 480,
+   "watch": "Listen to the chord…",
+   "go": "Your turn — play it back.",
+   "okMsg": "The crowd cheers. Anthony grins.",
+   "badMsg": "The chord dies in the strings."
+  },
+  {
+   "type": "sequence",
+   "badge": "tune 2 of 5",
+   "prompt": "Longer, and a little faster",
+   "note": "Flynn stops wiping glasses.",
+   "tiles": [
+    {
+     "label": "Am",
+     "color": "#E6D7F0"
+    },
+    {
+     "label": "D",
+     "color": "#F7E2C0"
+    },
+    {
+     "label": "G",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "C",
+     "color": "#CFE4EF"
+    }
+   ],
+   "cols": 4,
+   "seq": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "showMs": 460,
+   "watch": "Listen…",
+   "go": "Play it.",
+   "okMsg": "Someone whistles. That’s good.",
+   "badMsg": "Out of tune already."
+  },
+  {
+   "type": "sequence",
+   "badge": "tune 3 of 5",
+   "prompt": "Four chords again",
+   "note": "The room goes quiet.",
+   "tiles": [
+    {
+     "label": "Am",
+     "color": "#E6D7F0"
+    },
+    {
+     "label": "D",
+     "color": "#F7E2C0"
+    },
+    {
+     "label": "G",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "C",
+     "color": "#CFE4EF"
+    }
+   ],
+   "cols": 4,
+   "seq": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "showMs": 440,
+   "watch": "Listen…",
+   "go": "Play it.",
+   "okMsg": "Anthony nods in time.",
+   "badMsg": "A string buzzes its objection."
+  },
+  {
+   "type": "sequence",
+   "badge": "tune 4 of 5",
+   "prompt": "Five chords",
+   "note": "Jin starts humming harmony.",
+   "tiles": [
+    {
+     "label": "Am",
+     "color": "#E6D7F0"
+    },
+    {
+     "label": "D",
+     "color": "#F7E2C0"
+    },
+    {
+     "label": "G",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "C",
+     "color": "#CFE4EF"
+    }
+   ],
+   "cols": 4,
+   "seq": [
+    3,
+    2,
+    1,
+    0,
+    2
+   ],
+   "showMs": 420,
+   "watch": "Listen…",
+   "go": "Play it.",
+   "okMsg": "Jin’s harmony lands perfectly.",
+   "badMsg": "Wrong chord — the harmony collapses."
+  },
+  {
+   "type": "sequence",
+   "badge": "tune 5 of 5",
+   "prompt": "Last tune of the night",
+   "note": "Everyone is watching.",
+   "tiles": [
+    {
+     "label": "Am",
+     "color": "#E6D7F0"
+    },
+    {
+     "label": "D",
+     "color": "#F7E2C0"
+    },
+    {
+     "label": "G",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "C",
+     "color": "#CFE4EF"
+    }
+   ],
+   "cols": 4,
+   "seq": [
+    0,
+    1,
+    3,
+    2,
+    0
+   ],
+   "showMs": 400,
+   "watch": "Listen…",
+   "go": "Play it.",
+   "okMsg": "The whole room claps in time.",
+   "badMsg": "Almost — the last chord was wrong."
+  }
+ ],
+ "outro": {
+  "head": "Open mic is over",
+  "text": "Anthony puts the guitar to bed and Flynn starts stacking chairs.",
+  "btn": "Collect $16"
+ },
+ "reward": {
+  "amount": 16,
+  "lead": "anthony",
+  "friends": [
+   [
+    "anthony",
+    2
+   ]
+  ],
+  "head": "Anthony pays you out of his tips jar.",
+  "line": "“You’ve got the ear,” he says. “Come back Thursday — we’ll play something with five chords.”",
+  "back": "character.html?id=anthony",
+  "backLabel": "Back to Anthony"
+ }
+});
+</script>
+</body>
+</html>

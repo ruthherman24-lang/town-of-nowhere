@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your own bubble tea — The Town of Nowhere</title>
+<meta name="description" content="At Maggie's Bubble Tea shop: build your own cup. One tea + one boba is $15, two teas + two bobas is $20 — every flavour has its own effect.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+<style>
+/* ============================================================
+   MAKE YOUR OWN BUBBLE TEA — scoped indie menu polish
+   Strictly scoped under .teamenu-page / .tm-* so no other
+   page in The Town of Nowhere is affected.
+   ============================================================ */
+.teamenu-page .game-card {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- live layered cup bar counter preview ---------- */
+.teamenu-page .tm-preview-bar {
+  position: relative;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 26%, rgba(255, 240, 210, .38), transparent 44%),
+    linear-gradient(180deg, #FDE8E2 0%, #F7DFCF 56%, #E6C19D 100%);
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .24);
+  color: #3A2418;
+}
+.teamenu-page .tm-awning {
+  height: 20px;
+  background: repeating-linear-gradient(90deg, #F5B8C8 0 22px, #FFF8EC 22px 44px);
+  border-bottom: 2.5px solid var(--line);
+}
+.teamenu-page .tm-preview-body {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px 10px;
+}
+.teamenu-page .tm-cup-box {
+  width: 142px;
+  height: 164px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+.teamenu-page .tm-cup-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 5px 0 rgba(42, 21, 12, .18));
+}
+.teamenu-page .tm-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.teamenu-page .tm-preview-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.18rem;
+  color: #3A2418;
+  margin: 0;
+}
+.teamenu-page .tm-preview-recipe {
+  font-size: .92rem;
+  font-weight: 700;
+  color: #5C3828;
+  margin: 0;
+}
+.teamenu-page .tm-preview-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.teamenu-page .tm-preview-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFDF8;
+  color: #3A2418;
+  font-size: .74rem;
+  font-weight: 800;
+}
+.teamenu-page .tm-preview-chip.is-fx { background: var(--pvio-t, #F1EAFC); }
+.teamenu-page .tm-counter-strip {
+  height: 18px;
+  background: linear-gradient(180deg, #B57A4B 0%, #8C5730 100%);
+  border-top: 2.5px solid var(--line);
+}
+
+/* ---------- restyled interactive menu controls ---------- */
+.teamenu-page .tm-stage {
+  gap: 14px;
+}
+.teamenu-page .tm-wallet {
+  background: var(--paper);
+  border: 2px solid rgba(40, 22, 12, .55);
+  border-radius: 14px;
+  padding: 9px 13px;
+  font-size: .86rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.teamenu-page .tm-wallet b { color: #FBE6A2; }
+
+.teamenu-page .tm-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.teamenu-page .tm-mode {
+  background: linear-gradient(180deg, #FFF9EE, #F5E6CE);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+  touch-action: manipulation;
+  transition: transform .12s ease, background .14s ease, box-shadow .12s ease;
+}
+.teamenu-page .tm-mode:hover { transform: translateY(-2px); }
+.teamenu-page .tm-mode.is-on {
+  background: linear-gradient(180deg, #FDE3EA, #F9D3DD);
+  border-color: var(--line);
+  box-shadow: 0 0 0 2px #C2477A, 0 4px 0 var(--line);
+}
+.teamenu-page .tm-mode-title {
+  color: #3A2418;
+  font-size: 1.02rem;
+}
+.teamenu-page .tm-mode-sub {
+  color: #6B4433;
+  font-size: .8rem;
+}
+
+.teamenu-page .tm-picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.teamenu-page .tm-group {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F6E6CD 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 13px 13px;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+  gap: 9px;
+}
+.teamenu-page .tm-group .mini-title {
+  color: #3A2418;
+  margin: 0;
+  font-size: .96rem;
+}
+.teamenu-page .tm-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.teamenu-page .tm-opt {
+  width: auto;
+  min-height: 76px;
+  padding: 8px 6px;
+  border-radius: 13px;
+  border: 2px solid rgba(42, 21, 12, .62);
+  background: #FFFDF9;
+  color: #3A2418;
+  box-shadow: 0 3px 0 rgba(42, 21, 12, .2);
+  justify-content: center;
+  touch-action: manipulation;
+  transition: transform .1s ease, background .14s ease, box-shadow .12s ease;
+}
+.teamenu-page .tm-opt:hover {
+  transform: translateY(-2px);
+  background: #FFF6E8;
+}
+.teamenu-page .tm-opt.is-on {
+  background: #F9D3DD;
+  border-color: var(--line);
+  box-shadow: 0 0 0 2px #C2477A, 0 3px 0 var(--line);
+}
+.teamenu-page .tm-opt:focus-visible,
+.teamenu-page .tm-mode:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.teamenu-page .tm-name {
+  color: #3A2418;
+  font-size: .78rem;
+  line-height: 1.15;
+}
+.teamenu-page .tm-fx {
+  color: #7A4A2E;
+  font-size: .72rem;
+  line-height: 1.15;
+}
+
+.teamenu-page .tm-checkout {
+  background: var(--paper);
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.teamenu-page .tm-summary {
+  color: var(--ink);
+  font-size: .92rem;
+}
+.teamenu-page .tm-summary b { color: #FBE6A2; }
+.teamenu-page .tm-price {
+  color: #FBE6A2;
+  font-size: 1.28rem;
+}
+.teamenu-page .tm-result {
+  background: linear-gradient(180deg, #FFF9EE, #F7E8D0);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  max-width: none;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+}
+.teamenu-page .tm-result .section-title,
+.teamenu-page .tm-result .tm-cup-line,
+.teamenu-page .tm-result .about { color: #3A2418; }
+.teamenu-page .tm-result .tm-cup-line span,
+.teamenu-page .tm-result .bq-meta { color: #6B4433; }
+
+/* ---------- responsive: tablet & 390px phone ---------- */
+@media (max-width: 860px) {
+  .teamenu-page .tm-picks {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .teamenu-page .game-card {
+    padding: 12px 11px 16px;
+    gap: 10px;
+  }
+  .teamenu-page .tm-preview-body {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 10px 12px 8px;
+    gap: 8px;
+  }
+  .teamenu-page .tm-preview-chips { justify-content: center; }
+  .teamenu-page .tm-cup-box { width: 124px; height: 142px; }
+  .teamenu-page .tm-modes { grid-template-columns: 1fr; gap: 7px; }
+  .teamenu-page .tm-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .teamenu-page .tm-opt { min-height: 66px; min-width: 0; overflow-wrap: break-word; }
+  .teamenu-page .tm-buy-row { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+  .teamenu-page .tm-buy-row .btn { flex: 1 1 auto; font-size: .86rem; padding: 10px 12px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teamenu-page .tm-mode,
+  .teamenu-page .tm-opt { transition: none !important; }
+}
+</style>
+</head>
+<body data-page="teamenu" data-place="bubble-tea">
+<header id="site-header"></header>
+
+<main class="page teamenu-page">
+  <div class="crumbs"><a href="town.html?place=bubble-tea">← Bubble Tea</a></div>
+
+  <div class="page-head">
+    <h1>Make your own cup</h1>
+    <span class="hand">one tea &amp; one boba is $15 — two of each is $20 — and every flavour does something to you</span>
+    <p class="hand"><a href="bubble-tea.html">Or work a rush shift for Maggie — earn $15 →</a></p>
+  </div>
+
+  <section class="game-card card stitched" aria-label="Make your own bubble tea">
+    <div class="tm-preview-bar" id="tm-preview" aria-live="polite">
+      <div class="tm-awning" aria-hidden="true"></div>
+      <div class="tm-preview-body">
+        <div class="tm-cup-box" id="tm-cup-box"></div>
+        <div class="tm-preview-info">
+          <span class="rel-badge">Maggie's tasting counter</span>
+          <h2 class="tm-preview-title" id="tm-preview-title">Your custom cup</h2>
+          <p class="tm-preview-recipe" id="tm-preview-recipe">Choose a tea and a boba below to watch Maggie layer your cup.</p>
+          <div class="tm-preview-chips" id="tm-preview-chips"></div>
+        </div>
+      </div>
+      <div class="tm-counter-strip" aria-hidden="true"></div>
+    </div>
+    <div id="tm-game" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/bubbleteamenu.js?v=202"></script>
+<script>
+/* Progressive enhancement: live layered SVG cup preview for Maggie's menu */
+(() => {
+  const game = document.getElementById('tm-game');
+  const cupBox = document.getElementById('tm-cup-box');
+  const titleEl = document.getElementById('tm-preview-title');
+  const recipeEl = document.getElementById('tm-preview-recipe');
+  const chipsEl = document.getElementById('tm-preview-chips');
+  if (!game || !cupBox) return;
+
+  const TEA_COL = {
+    'Classic black':    ['#D49A62', '#8E4E24'],
+    'Jasmine green':    ['#E8F0B4', '#9CB258'],
+    'Oolong':           ['#E0AC6E', '#915A28'],
+    'Taro milk':        ['#D7BCEF', '#8F68B8'],
+    'Thai milk':        ['#F5A562', '#B5511E'],
+    'Matcha':           ['#A8D684', '#528238'],
+    'Peach green':      ['#FBC7A8', '#D47258'],
+    'Lychee green':     ['#F8E4E1', '#CCA09A'],
+    'Honey milk':       ['#F7DC8C', '#BE8C2D'],
+    'Strawberry milk':  ['#F9B8C8', '#CE607F'],
+    'Brown sugar milk': ['#F7EBD5', '#B67B3E'],
+    'Rose milk':        ['#F1B5C2', '#B55D74'],
+  };
+  const BOBA_COL = {
+    'Tapioca pearls':     '#2B1B15',
+    'Brown sugar pearls': '#5B2B12',
+    'Popping mango':      '#F7B52B',
+    'Lychee jelly':       '#F6ECEC',
+    'Red bean':           '#8E2836',
+    'Grass jelly':        '#243026',
+    'Coffee jelly':       '#52301C',
+    'Aloe vera':          '#B4E2B7',
+    'Rainbow pearls':     'rainbow',
+    'Cheese foam':        'foam',
+    'Mini mochi':         '#FCE3EA',
+    'Crystal boba':       '#DFF3FA',
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  let seq = 0;
+
+  function drawCup(teas, bobas, bought) {
+    const id = 'tmc' + (++seq);
+    const hasFoam = bobas.includes('Cheese foam');
+    const bottomBobas = bobas.filter(b => b !== 'Cheese foam');
+    const topY = hasFoam ? 82 : 70;
+    const t1 = teas[0] ? TEA_COL[teas[0]] : null;
+    const t2 = teas[1] ? TEA_COL[teas[1]] : null;
+    const sealed = bought || (teas.length > 0 && bobas.length > 0);
+    const rb = ['#F48AA6', '#F8CA56', '#8ED49E', '#8AC8EB', '#C8A8EA'];
+
+    let gradStops = '';
+    if (t1 && t2) {
+      gradStops = `<stop offset="0%" stop-color="${t1[0]}"/><stop offset="46%" stop-color="${t1[1]}"/><stop offset="56%" stop-color="${t2[0]}"/><stop offset="100%" stop-color="${t2[1]}"/>`;
+    } else if (t1) {
+      gradStops = `<stop offset="0%" stop-color="${t1[0]}"/><stop offset="100%" stop-color="${t1[1]}"/>`;
+    }
+
+    const pts = [[46,166],[59,169],[72,167],[85,169],[98,166],[52,155],[66,156],[80,155],[93,156],[60,145],[74,144],[87,146]];
+    const pearls = bottomBobas.length ? pts.map(([cx, cy], i) => {
+      const bName = bottomBobas[i % bottomBobas.length];
+      const c = BOBA_COL[bName] || '#3A241B';
+      const fill = c === 'rainbow' ? rb[i % rb.length] : c;
+      return `<circle cx="${cx}" cy="${cy}" r="6.2" fill="${fill}" stroke="#2A150C" stroke-width="1.4"/><circle cx="${cx - 2}" cy="${cy - 2}" r="1.8" fill="#FFF" opacity=".75"/>`;
+    }).join('') : '';
+
+    const foam = hasFoam
+      ? `<path d="M26 62 L118 62 L118 84 Q100 91 88 83 Q74 91 62 84 Q48 91 34 83 L26 83 Z" fill="#FFF7DE" stroke="#2A150C" stroke-width="1.6"/>`
+      : '';
+
+    const straw = sealed
+      ? `<path d="M84 10 L96 12 L80 154 L68 152 Z" fill="#F6AFC3" stroke="#2A150C" stroke-width="2.4" stroke-linejoin="round"/>`
+      : '';
+    const lid = sealed
+      ? `<path d="M30 56 C30 34, 114 34, 114 56 Z" fill="#FFF" fill-opacity=".46" stroke="#2A150C" stroke-width="2.5"/><rect x="24" y="54" width="96" height="10" rx="5" fill="#F9D3DD" stroke="#2A150C" stroke-width="2.5"/>`
+      : `<ellipse cx="72" cy="59" rx="45" ry="6.5" fill="#FFFDF8" fill-opacity=".65" stroke="#2A150C" stroke-width="2.5"/>`;
+    const sparkles = bought
+      ? `<g fill="#F7CE5B" stroke="#2A150C" stroke-width="1.2"><path d="M18 46 L21 53 L28 56 L21 59 L18 66 L15 59 L8 56 L15 53 Z"/><path d="M124 38 L126.5 44 L132.5 46.5 L126.5 49 L124 55 L121.5 49 L115.5 46.5 L121.5 44 Z"/></g>`
+      : '';
+
+    return `<svg viewBox="0 0 144 192" role="img" aria-label="Preview of your custom bubble tea cup">
+      <defs>
+        <clipPath id="${id}-c"><path d="M30 60 L114 60 L102 169 C101 174 96 177 90 177 L54 177 C48 177 43 174 42 169 Z"/></clipPath>
+        ${t1 ? `<linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1">${gradStops}</linearGradient>` : ''}
+      </defs>
+      <ellipse cx="72" cy="180" rx="44" ry="8" fill="#5A331C" opacity=".26"/>
+      <ellipse cx="72" cy="177" rx="37" ry="6" fill="#F9D3DD" stroke="#2A150C" stroke-width="2"/>
+      ${straw}
+      <path d="M30 60 L114 60 L102 169 C101 174 96 177 90 177 L54 177 C48 177 43 174 42 169 Z" fill="#FFFDF8" fill-opacity=".46" stroke="#2A150C" stroke-width="2.6"/>
+      <g clip-path="url(#${id}-c)">
+        ${t1 ? `<rect x="26" y="${topY}" width="92" height="${178 - topY}" fill="url(#${id}-g)"/>
+        <rect x="44" y="${topY + 9}" width="16" height="14" rx="3" transform="rotate(-10 52 ${topY + 16})" fill="#FFF" fill-opacity=".45" stroke="#FFF" stroke-width="1.3"/>
+        <rect x="74" y="${topY + 12}" width="16" height="14" rx="3" transform="rotate(8 82 ${topY + 19})" fill="#FFF" fill-opacity=".42" stroke="#FFF" stroke-width="1.3"/>` : ''}
+        ${pearls}
+        ${foam}
+      </g>
+      <path d="M30 60 L114 60 L102 169 C101 174 96 177 90 177 L54 177 C48 177 43 174 42 169 Z" fill="none" stroke="#2A150C" stroke-width="2.6"/>
+      <path d="M39 74 L48 162" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <g transform="translate(72 114)"><circle cx="0" cy="0" r="13" fill="#FFF9EE" fill-opacity=".9" stroke="#2A150C" stroke-width="1.7"/><path d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2 Z" fill="#F5A6BE" stroke="#2A150C" stroke-width="1.2"/></g>
+      ${lid}${sparkles}
+    </svg>`;
+  }
+
+  function sync() {
+    const teas = Array.from(game.querySelectorAll('#tm-teas .tm-opt.is-on .tm-name')).map(el => el.textContent.trim());
+    const bobas = Array.from(game.querySelectorAll('#tm-bobas .tm-opt.is-on .tm-name')).map(el => el.textContent.trim());
+    const fxs = Array.from(game.querySelectorAll('.tm-opt.is-on .tm-fx')).map(el => el.textContent.trim());
+    const isDouble = !!game.querySelector('.tm-mode[data-mode="double"].is-on');
+    const bought = !!game.querySelector('.tm-result');
+
+    cupBox.innerHTML = drawCup(teas, bobas, bought);
+    if (titleEl) {
+      titleEl.textContent = bought
+        ? (isDouble ? 'Freshly sealed double-flavour cup!' : 'Freshly sealed custom cup!')
+        : (isDouble ? 'Double-flavour cup ($20)' : 'Normal cup ($15)');
+    }
+    if (recipeEl) {
+      recipeEl.textContent = (teas.length || bobas.length)
+        ? `${teas.length ? teas.join(' + ') : 'Pick a tea'} · ${bobas.length ? bobas.join(' + ') : 'Pick a boba'}`
+        : 'Choose a tea and a boba below to watch Maggie layer your cup.';
+    }
+    if (chipsEl) {
+      chipsEl.innerHTML = fxs.map(f => `<span class="tm-preview-chip is-fx">✦ ${esc(f)}</span>`).join('');
+    }
+  }
+
+  const obs = new MutationObserver(sync);
+  obs.observe(game, { childList: true, subtree: true });
+  sync();
+})();
+</script>
+</body>
+</html>

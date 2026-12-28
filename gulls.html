@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gulls’ answer — The Town of Nowhere</title>
+<meta name="description" content="The Old Man of the Sea is listening to the gulls">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="beach">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=beach">← Beach</a></div>
+
+  <div class="page-head">
+    <h1>The gulls’ answer</h1>
+    <span class="hand">three words, three gulls, one order — get the order and you know what the sea wants</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "gulls",
+ "place": "Beach",
+ "lead": "old-man",
+ "intro": {
+  "head": "The Old Man of the Sea is listening to the gulls",
+  "paras": [
+   "Nobody knows where the Old Man of the Sea lives, or how old he is. Sometimes you find him on the shore with Kayl, listening to the gulls.",
+   "The gulls only ever repeat three words — <b>storm</b>, <b>west</b>, <b>fish</b> — and the order is the message. <b>Watch the three words flash, then repeat them in the same order.</b>",
+   "Four messages. Get the order right and the Old Man will tell you what it means."
+  ],
+  "hand": "“They’re not saying much today,” the Old Man mutters. “They’re always saying something.”",
+  "btn": "Listen"
+ },
+ "build": [
+  {
+   "type": "sequence",
+   "badge": "gulls 1 of 4",
+   "prompt": "What order did the gulls cry?",
+   "note": "The Old Man shuts his eyes and listens.",
+   "tiles": [
+    {
+     "label": "storm",
+     "color": "#C9D6E8"
+    },
+    {
+     "label": "west",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "fish",
+     "color": "#F7E2C0"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    0,
+    1,
+    2
+   ],
+   "showMs": 620,
+   "watch": "Listen…",
+   "go": "Your turn — the same order.",
+   "okMsg": "“Storm, west, fish,” the Old Man nods. “Storm, then fish to the west.”",
+   "badMsg": "The gulls scatter. “Listen again,” the Old Man says."
+  },
+  {
+   "type": "sequence",
+   "badge": "gulls 2 of 4",
+   "prompt": "Three words again",
+   "note": "A wave rolls in and out.",
+   "tiles": [
+    {
+     "label": "storm",
+     "color": "#C9D6E8"
+    },
+    {
+     "label": "west",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "fish",
+     "color": "#F7E2C0"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    2,
+    1,
+    0
+   ],
+   "showMs": 600,
+   "watch": "Listen…",
+   "go": "The same order.",
+   "okMsg": "“Fish west of the storm,” he translates. “So to speak.”",
+   "badMsg": "They didn’t say that."
+  },
+  {
+   "type": "sequence",
+   "badge": "gulls 3 of 4",
+   "prompt": "They’re arguing about it",
+   "note": "Two gulls on the post, one on the sand.",
+   "tiles": [
+    {
+     "label": "storm",
+     "color": "#C9D6E8"
+    },
+    {
+     "label": "west",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "fish",
+     "color": "#F7E2C0"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    1,
+    0,
+    2
+   ],
+   "showMs": 580,
+   "watch": "Listen…",
+   "go": "The same order.",
+   "okMsg": "“West of the storm, the fish,” he says. “Told you. Always something.”",
+   "badMsg": "The gulls shout over you."
+  },
+  {
+   "type": "sequence",
+   "badge": "gulls 4 of 4",
+   "prompt": "Last message of the morning",
+   "note": "The Old Man opens one eye.",
+   "tiles": [
+    {
+     "label": "storm",
+     "color": "#C9D6E8"
+    },
+    {
+     "label": "west",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "fish",
+     "color": "#F7E2C0"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    0,
+    2,
+    1
+   ],
+   "showMs": 560,
+   "watch": "Listen…",
+   "go": "The same order.",
+   "okMsg": "“Storm, fish, west. A long day for the boats,” he says.",
+   "badMsg": "Not what they said."
+  }
+ ],
+ "outro": {
+  "head": "The tide turns",
+  "text": "The Old Man throws a crust to the gulls, which is his way of saying thank you.",
+  "btn": "Collect $10"
+ },
+ "reward": {
+  "amount": 10,
+  "lead": "old-man",
+  "friends": [
+   [
+    "old-man",
+    2
+   ]
+  ],
+  "head": "The Old Man counts old, wet coins into your hand.",
+  "line": "“Nobody listens to gulls any more,” he says. “You did. That’s worth something.”",
+  "back": "town.html?place=beach",
+  "backLabel": "Back to the beach"
+ }
+});
+</script>
+</body>
+</html>

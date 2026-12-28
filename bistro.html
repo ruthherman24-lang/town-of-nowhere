@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barista for a day — The Town of Nowhere</title>
+<meta name="description" content="At the Bistro: Flynn asks you to be barista on a hard day. Read each order (5 seconds only), write it down right and give it to Flynn — wrong orders cost a customer's friendship, and chatting nicely earns a $2 tip. 20 customers, then collect $30 from Orion.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+<style>
+/* ============================================================
+   BARISTA FOR A DAY — scoped indie bistro polish
+   Strictly scoped under .bistro-page / .bi-* so no other
+   page in The Town of Nowhere is affected.
+   ============================================================ */
+.bistro-page .game-card {
+  padding: 18px 20px 22px;
+  overflow: visible;
+}
+.bistro-page .bi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.bistro-page .bi-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- top utility bar ---------- */
+.bistro-page .bi-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+.bistro-page .bi-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(40, 22, 12, .28);
+}
+.bistro-page .bi-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1.5px solid var(--line);
+  flex: none;
+}
+.bistro-page .bi-status-pill.is-live .bi-status-dot { background: #9FD99A; }
+.bistro-page .bi-status-pill.is-rush .bi-status-dot { background: #F5B862; }
+.bistro-page .bi-status-pill.is-alert .bi-status-dot { background: #F07B8B; }
+
+.bistro-page .bi-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.bistro-page .bi-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--pblue);
+  color: var(--pastel-ink, #3A2418);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: .78rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line);
+  touch-action: manipulation;
+  transition: transform .12s ease, background .15s ease, box-shadow .12s ease;
+}
+.bistro-page .bi-tool-btn:hover { background: var(--pblue-d); transform: translateY(-1px); }
+.bistro-page .bi-tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.bistro-page .bi-tool-btn[aria-pressed="true"] { background: var(--pvio); }
+.bistro-page .bi-tool-btn:focus-visible,
+.bistro-page .bi-item-btn:focus-visible,
+.bistro-page .bi-chat-btn:focus-visible,
+.bistro-page .bi-close-btn:focus-visible,
+.bistro-page .btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- 4-tile HUD ---------- */
+.bistro-page .bi-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.bistro-page .bi-hud-tile {
+  background: var(--paper);
+  border: 2px solid rgba(40, 22, 12, .62);
+  border-radius: 14px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 232, 200, .07);
+  transition: transform .18s ease, border-color .2s ease, background .2s ease;
+}
+.bistro-page .bi-hud-tile.is-pop { transform: scale(1.04); border-color: var(--gold); }
+.bistro-page .bi-hud-tile.is-hot { background: linear-gradient(180deg, #744626, #5E361E); border-color: var(--gold); }
+.bistro-page .bi-hud-label {
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bistro-page .bi-hud-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.04rem;
+  line-height: 1.15;
+  color: var(--ink);
+  min-width: 0;
+}
+.bistro-page .bi-hud-sub {
+  font-size: .66rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bistro-page .bi-shift-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 240, 214, .16);
+  border: 1px solid rgba(42, 21, 12, .5);
+  overflow: hidden;
+  margin-top: 2px;
+}
+.bistro-page .bi-shift-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), #F9D3DD);
+  transition: width .25s ease;
+}
+
+/* ---------- cream parchment cards ---------- */
+.bistro-page .bi-parchment {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F7E8D0 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .25);
+}
+.bistro-page .bi-parchment h2,
+.bistro-page .bi-parchment h3 { color: #3A2418; }
+.bistro-page .bi-parchment .about { color: #4B2A23; font-size: .95rem; margin: 8px 0; }
+.bistro-page .bi-parchment .hand { color: #8E3A26; }
+
+/* ---------- intro layout ---------- */
+.bistro-page .bi-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(210px, .82fr);
+  gap: 18px;
+  align-items: center;
+}
+.bistro-page .bi-flynn-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #FCEAD4 0%, #EFCFA8 100%);
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 12px 12px;
+  text-align: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55);
+}
+.bistro-page .bi-flynn-frame {
+  width: 112px;
+  height: 122px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--line);
+  background: #FFF9EE;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+}
+.bistro-page .bi-flynn-frame img,
+.bistro-page .bi-flynn-frame svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.bistro-page .bi-quote {
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: 1.04rem;
+  line-height: 1.3;
+  color: #6B341E;
+  margin: 0;
+}
+.bistro-page .bi-rule-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.bistro-page .bi-rule-card {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .4);
+  border-radius: 14px;
+  padding: 9px 10px;
+  font-size: .8rem;
+  line-height: 1.35;
+  color: #4B2A23;
+}
+.bistro-page .bi-rule-card b {
+  display: block;
+  font-size: .84rem;
+  color: #3A2418;
+  margin-bottom: 2px;
+}
+.bistro-page .bi-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.bistro-page .bi-meter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFDF8;
+  color: #3A2418;
+  font-size: .74rem;
+  font-weight: 800;
+}
+.bistro-page .bi-meter-pill.is-gold { background: #FBE6A2; }
+.bistro-page .bi-meter-pill.is-friend { background: var(--pblue); }
+.bistro-page .bi-meter-pill.is-vio { background: var(--pvio); }
+.bistro-page .bi-meter-pill.is-warn { background: #F9D3DD; }
+
+/* ============================================================
+   LIVE BISTRO COUNTER SCENE (Canvas backdrop + counter stage)
+   ============================================================ */
+.bistro-page .bi-scene {
+  position: relative;
+  border: 2.5px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #3B2014 0%, #56311D 56%, #744427 100%);
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .3);
+  color: #FFF9EE;
+}
+.bistro-page .bi-scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.bistro-page .bi-awning {
+  position: relative;
+  z-index: 2;
+  height: 22px;
+  background: repeating-linear-gradient(90deg, #8F3E2A 0 24px, #F6E4C8 24px 48px);
+  border-bottom: 2.5px solid var(--line);
+  box-shadow: 0 3px 0 rgba(20, 10, 6, .28);
+}
+.bistro-page .bi-scene-inner {
+  position: relative;
+  z-index: 2;
+  padding: 16px 18px 18px;
+}
+.bistro-page .bi-wood-ledge {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  background: linear-gradient(180deg, #A36A3F 0%, #7C4B28 100%);
+  border-top: 2.5px solid var(--line);
+  font-size: .72rem;
+  font-weight: 800;
+  color: #FFF4E2;
+  text-shadow: 0 1px 0 rgba(30, 14, 8, .55);
+}
+.bistro-page .bi-guitar-note {
+  font-style: italic;
+  opacity: .92;
+}
+
+/* ---------- order memorize stage ---------- */
+.bistro-page .bi-order-grid {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.bistro-page .bi-guest-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+.bistro-page .bi-guest-portrait {
+  width: 122px;
+  height: 134px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+  background: #FFF9EE;
+  box-shadow: 0 5px 0 rgba(20, 10, 6, .4), 0 0 0 2px var(--line);
+  animation: bi-pop-in .28s cubic-bezier(.2, 1.3, .5, 1);
+}
+.bistro-page .bi-guest-portrait img,
+.bistro-page .bi-guest-portrait svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.bistro-page .bi-guest-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #FFF9EE;
+  text-shadow: 0 2px 4px rgba(20, 10, 6, .6);
+}
+.bistro-page .bi-guest-seat {
+  font-size: .7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(42, 21, 12, .65);
+  border: 1.5px solid rgba(223, 174, 95, .55);
+  color: #FBE6B4;
+}
+
+.bistro-page .bi-ticket-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFDF7 0%, #F8EBD4 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px 14px;
+  box-shadow: 0 6px 0 rgba(20, 10, 6, .35);
+  animation: bi-ticket-drop .24s cubic-bezier(.2, 1.3, .5, 1);
+}
+.bistro-page .bi-ticket-pin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F4CA74, #C48A32);
+  border: 2px solid var(--line);
+  box-shadow: 0 2px 0 rgba(20, 10, 6, .3);
+}
+.bistro-page .bi-ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.bistro-page .bi-ticket-tag {
+  font-size: .68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #8E4A26;
+}
+.bistro-page .bi-ticket-sec {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .84rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #FBE6A2;
+  border: 1.5px solid var(--line);
+  color: #3A2418;
+}
+.bistro-page .bi-ticket-sec.is-urgent {
+  background: #F9C6D0;
+  color: #7A1E2E;
+}
+.bistro-page .bi-ticket-quip {
+  font-style: italic;
+  font-size: .92rem;
+  color: #6B422E;
+  margin: 0 0 10px;
+}
+.bistro-page .bi-order-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bistro-page .bi-order-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: #FFF9EE;
+  border: 2px solid rgba(42, 21, 12, .35);
+  box-shadow: inset 0 -3px 0 rgba(42, 21, 12, .07);
+}
+.bistro-page .bi-order-art {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #F5E4C8;
+  border: 1.5px solid rgba(42, 21, 12, .25);
+}
+.bistro-page .bi-order-art svg { width: 38px; height: 38px; display: block; }
+.bistro-page .bi-order-txt { min-width: 0; }
+.bistro-page .bi-order-kind {
+  display: block;
+  font-size: .62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: #8E5B3A;
+}
+.bistro-page .bi-order-name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  color: #2E1910;
+}
+.bistro-page .bi-timer-track {
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #E8D5B7;
+  overflow: hidden;
+}
+.bistro-page .bi-timer-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #98C97E, #F2C14E);
+  transform-origin: left center;
+}
+.bistro-page .bi-timer-fill.is-urgent {
+  background: linear-gradient(90deg, #E86A7D, #F5A35C);
+}
+.bistro-page .bi-ticket-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* ---------- write-down stage ---------- */
+.bistro-page .bi-write-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(42, 21, 12, .52);
+  border: 2px solid rgba(223, 174, 95, .42);
+  margin-bottom: 12px;
+}
+.bistro-page .bi-mini-face {
+  width: 52px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  background: #FFF9EE;
+  flex: none;
+}
+.bistro-page .bi-mini-face img,
+.bistro-page .bi-mini-face svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.bistro-page .bi-write-head {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: #FFF9EE;
+  margin: 0;
+}
+.bistro-page .bi-write-sub {
+  font-size: .8rem;
+  color: #F2D7B4;
+  margin: 2px 0 0;
+}
+
+.bistro-page .bi-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.bistro-page .bi-panel {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F6E6CD 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 12px 13px;
+  box-shadow: 0 4px 0 rgba(20, 10, 6, .28);
+}
+.bistro-page .bi-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+.bistro-page .bi-panel-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .96rem;
+  color: #3A2418;
+  margin: 0;
+}
+.bistro-page .bi-panel-hint {
+  font-size: .68rem;
+  font-weight: 800;
+  color: #7D543C;
+}
+.bistro-page .bi-item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.bistro-page .bi-item-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 2px solid rgba(42, 21, 12, .42);
+  background: #FFFDF8;
+  color: #3A2418;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(42, 21, 12, .22);
+  touch-action: manipulation;
+  transition: transform .1s ease, background .14s ease, border-color .14s ease, box-shadow .1s ease;
+}
+.bistro-page .bi-item-btn:hover {
+  transform: translateY(-1px);
+  background: #F4F9FD;
+  border-color: var(--line);
+}
+.bistro-page .bi-item-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(42, 21, 12, .22);
+}
+.bistro-page .bi-item-btn.is-on {
+  background: #F9D3DD;
+  border-color: var(--line);
+  box-shadow: 0 0 0 2px #B55470, 0 3px 0 var(--line);
+}
+.bistro-page .bi-item-ico {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #F6E8D0;
+  border: 1.5px solid rgba(42, 21, 12, .24);
+}
+.bistro-page .bi-item-ico svg { width: 24px; height: 24px; display: block; }
+.bistro-page .bi-item-label {
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #3A2418;
+  min-width: 0;
+  padding-right: 14px;
+}
+.bistro-page .bi-item-btn kbd {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-family: var(--font-body);
+  font-size: .56rem;
+  font-weight: 900;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #EFE2CC;
+  border: 1px solid rgba(42, 21, 12, .35);
+  color: #6B4534;
+}
+
+/* ---------- tray checkout bar ---------- */
+.bistro-page .bi-tray-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFF9EE 0%, #F4E1C2 100%);
+  border: 2.5px solid var(--line);
+  color: #3A2418;
+  box-shadow: 0 4px 0 rgba(20, 10, 6, .28);
+}
+.bistro-page .bi-tray-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.bistro-page .bi-tray-slots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bistro-page .bi-tray-mini {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 2px dashed rgba(42, 21, 12, .35);
+  background: rgba(255, 255, 255, .6);
+  display: grid;
+  place-items: center;
+}
+.bistro-page .bi-tray-mini.is-filled {
+  border-style: solid;
+  border-color: var(--line);
+  background: #FFFDF8;
+  animation: bi-pop-in .2s ease;
+}
+.bistro-page .bi-tray-mini svg { width: 28px; height: 28px; display: block; }
+.bistro-page .bi-tray-text {
+  font-size: .86rem;
+  font-weight: 800;
+  color: #3A2418;
+  margin: 0;
+}
+.bistro-page .bi-tray-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- reaction / chat / wrong / end screens ---------- */
+.bistro-page .bi-react-grid {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.bistro-page .bi-react-face {
+  width: 116px;
+  height: 126px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--line);
+  background: #FFF9EE;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .25);
+  margin: 0 auto;
+}
+.bistro-page .bi-react-face img,
+.bistro-page .bi-react-face svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.bistro-page .bi-chat-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.bistro-page .bi-chat-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: #FFFDF8;
+  color: #3A2418;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line);
+  transition: transform .12s ease, background .15s ease;
+}
+.bistro-page .bi-chat-btn:hover { background: #FCE1E8; transform: translateY(-2px); }
+.bistro-page .bi-chat-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.bistro-page .bi-chat-line { font-weight: 800; font-size: .86rem; line-height: 1.25; }
+.bistro-page .bi-chat-tag { font-size: .68rem; font-weight: 800; color: #8E3A26; }
+
+.bistro-page .bi-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+.bistro-page .bi-comp-box {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid rgba(42, 21, 12, .35);
+  background: #FFFDF8;
+}
+.bistro-page .bi-comp-box.is-want { border-color: #5D8E58; background: #F1FAEE; }
+.bistro-page .bi-comp-box.is-got { border-color: #C75D6E; background: #FDF0F2; }
+.bistro-page .bi-comp-k {
+  display: block;
+  font-size: .64rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: #6B4534;
+  margin-bottom: 4px;
+}
+.bistro-page .bi-comp-v { font-weight: 800; font-size: .88rem; color: #3A2418; }
+
+.bistro-page .bi-results-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.bistro-page .bi-res-stat {
+  background: #FFFDF8;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.bistro-page .bi-res-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #3A2418;
+  line-height: 1.1;
+}
+.bistro-page .bi-res-stat span {
+  font-size: .66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #7D543C;
+}
+.bistro-page .bi-rank-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #FBE6A2;
+  color: #3A2418;
+  font-size: .76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 6px;
+}
+
+/* ---------- floating toast fx ---------- */
+.bistro-page .bi-float-fx {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #FBE6A2;
+  color: #3A2418;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .95rem;
+  box-shadow: 0 4px 0 rgba(20, 10, 6, .35);
+  pointer-events: none;
+  animation: bi-float-up .95s ease-out forwards;
+}
+
+/* ---------- how-to-play overlay ---------- */
+.bistro-page .bi-help-back {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(24, 12, 8, .66);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.bistro-page .bi-help-box {
+  position: relative;
+  width: min(500px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #FFF9EE 0%, #F7E8D0 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 10px 0 rgba(20, 10, 6, .35);
+}
+.bistro-page .bi-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--pvio);
+  color: #3A2418;
+  font-weight: 900;
+  cursor: pointer;
+}
+.bistro-page .bi-help-list {
+  margin: 10px 0 14px;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  font-size: .9rem;
+  color: #4B2A23;
+}
+.bistro-page .bi-kbd-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.bistro-page .bi-kbd-pill {
+  font-size: .72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #EFE2CC;
+  border: 1.5px solid rgba(42, 21, 12, .35);
+  color: #3A2418;
+}
+
+@keyframes bi-pop-in {
+  from { transform: scale(.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes bi-ticket-drop {
+  from { transform: translateY(-8px) scale(.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes bi-float-up {
+  0% { transform: translate(-50%, -20%) scale(.85); opacity: 0; }
+  20% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+  100% { transform: translate(-50%, -135%) scale(.98); opacity: 0; }
+}
+@keyframes bi-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  48% { transform: translateX(6px); }
+  74% { transform: translateX(-4px); }
+}
+.bistro-page .is-shake { animation: bi-shake .36s ease; }
+
+/* ---------- responsive down to 390px ---------- */
+@media (max-width: 780px) {
+  .bistro-page .bi-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bistro-page .bi-intro-grid { grid-template-columns: 1fr; }
+  .bistro-page .bi-rule-cards { grid-template-columns: 1fr; }
+  .bistro-page .bi-order-grid { grid-template-columns: 1fr; }
+  .bistro-page .bi-panels { grid-template-columns: 1fr; }
+  .bistro-page .bi-results-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .bistro-page .game-card { padding: 12px 12px 18px; }
+  .bistro-page .bi-tool-btn { min-height: 40px; }
+  .bistro-page .bi-hud-tile { min-width: 0; }
+  .bistro-page .bi-parchment { padding: 14px 13px; }
+  .bistro-page .bi-scene-inner { padding: 12px 11px 14px; }
+  .bistro-page .bi-order-pair { grid-template-columns: 1fr; }
+  .bistro-page .bi-item-btn { padding: 6px 6px; min-height: 44px; }
+  .bistro-page .bi-item-btn kbd { display: none; }
+  .bistro-page .bi-item-label { padding-right: 0; font-size: .74rem; }
+  .bistro-page .bi-react-grid { grid-template-columns: 1fr; text-align: center; }
+  .bistro-page .bi-compare { grid-template-columns: 1fr; }
+  .bistro-page .bi-tray-actions { width: 100%; }
+  .bistro-page .bi-tray-actions .btn { flex: 1 1 auto; }
+  .bistro-page .bi-wood-ledge { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .bistro-page .bi-help-box { max-height: calc(100dvh - 24px); padding: 18px 16px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bistro-page .bi-guest-portrait,
+  .bistro-page .bi-ticket-card,
+  .bistro-page .bi-tray-mini,
+  .bistro-page .bi-float-fx,
+  .bistro-page .is-shake,
+  .bistro-page .bi-hud-tile,
+  .bistro-page .bi-item-btn,
+  .bistro-page .bi-chat-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body data-page="bistro" data-place="flinns-tavern">
+<header id="site-header"></header>
+
+<main class="page bistro-page">
+  <div class="crumbs"><a href="town.html?place=flinns-tavern">← Flynn's Tavern</a></div>
+
+  <div class="page-head">
+    <h1>Barista for a day</h1>
+    <span class="hand">read the order, write it down, give it to Flynn — and be nice to get tipped</span>
+  </div>
+
+  <section class="game-card card stitched" aria-label="Barista for a day minigame">
+    <div id="bi-game" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=204"></script>
+<script src="js/bistro.js?v=204"></script>
+</body>
+</html>

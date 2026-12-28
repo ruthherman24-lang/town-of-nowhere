@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Apartment — The Town of Nowhere</title>
+<meta name="description" content="The Town of Nowhere: a Sweet Amoris-style storybook town with a clickable map, residents, soul flames and relationship meters.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="apartment">
+<header id="site-header"></header>
+
+<main class="page">
+  <section class="home-hero">
+    <figure class="room-photo">
+      <span class="tape t1"></span><span class="tape t2"></span>
+      <img src="assets/room.jpg" width="736" height="1308" alt="My room: a carved dark wood bed in gold brocade, a pink velvet sofa, a black-framed arched mirror with polaroids stuck to the glass, a chandelier with pink ruffled shades and a vase of pink lilies.">
+      <figcaption class="room-caption">My Room</figcaption>
+    </figure>
+
+    <div class="home-intro card stitched">
+      <p class="hand">welcome home,</p>
+      <h1>You live in Nowhere now.</h1>
+      <p class="lead">Your apartment is the little green-shuttered house by the fountain. From here you can wander the town map, meet everyone who lives in it, and earn your way into their rooms — one friendship at a time.</p>
+      <div class="stats">
+        <div class="stat"><b id="stat-rooms">0</b><span>rooms unlocked</span></div>
+        <div class="stat"><b id="stat-people">42</b><span>people in town</span></div>
+        <div class="stat"><b id="stat-places">23</b><span>places on the map</span></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="town.html">Open the town map</a>
+        <a class="btn ghost" href="characters.html">Meet the residents</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section" id="cork-section">
+    <h2>On my cork board</h2>
+    <p class="sec-note">little things you picked up around town</p>
+    <div class="cork-board" id="cork-board" role="group" aria-label="Cork board"></div>
+  </section>
+
+  <section class="home-section" id="face-section">
+    <h2>Your face</h2>
+    <p class="sec-note" id="face-note-line">pick the face you want to wear around town — save it and it becomes your profile picture</p>
+    <div class="face-picker card stitched">
+      <figure class="face-now">
+        <div class="face-avatar" id="face-avatar"></div>
+        <figcaption class="hand">this is you</figcaption>
+      </figure>
+      <div class="face-picker-main">
+        <div class="face-grid" id="face-grid" role="group" aria-label="Pick a face"></div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="face-save">Save this face</button>
+          <button class="btn ghost" type="button" id="face-change" hidden>Change face</button>
+        </div>
+        <p class="hand face-note" id="face-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <h2>Around town today</h2>
+    <p class="sec-note">a few faces you might run into — click a name to say hello</p>
+    <div class="around-list" id="around-list"></div>
+  </section>
+
+  <section class="home-section">
+    <h2>How Nowhere works</h2>
+    <p class="sec-note">three little rules, the same ones the town has always had</p>
+    <div class="steps">
+      <article class="step card stitched">
+        <div class="step-num">1</div>
+        <h3>Pick a place on the map</h3>
+        <p>Every house, shop, lake and tree can be clicked. A little card pops up to tell you what it is and who lives there.</p>
+      </article>
+      <article class="step card stitched">
+        <div class="step-num">2</div>
+        <h3>Say hello</h3>
+        <p>Open a resident to see their portrait, their soul flame, their birthday and their job — and to find out where they live.</p>
+      </article>
+      <article class="step card stitched">
+        <div class="step-num">3</div>
+        <h3>Earn the meters</h3>
+        <p>Love, hate and friendship all start at 0 and move independently — and they can't be dragged by hand. Play minigames or answer questions in an episode: right answers lift a meter, wrong ones lower it. Push friendship past +50% and their room opens to you.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/petsgift.js?v=202"></script>
+</body>
+</html>

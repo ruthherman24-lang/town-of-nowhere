@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baking with Mittens — The Town of Nowhere</title>
+<meta name="description" content="Miss Possie is baking, and Mittens is “helping”">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="vanessas-house">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=vanessas-house">← Vanessa’s House</a></div>
+
+  <div class="page-head">
+    <h1>Baking with Mittens</h1>
+    <span class="hand">follow Miss Possie’s recipe — fast — while Mittens tries to sit in the bowl</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "possie",
+ "place": "Vanessa’s House",
+ "lead": "miss-possie",
+ "intro": {
+  "head": "Miss Possie is baking, and Mittens is “helping”",
+  "paras": [
+   "Miss Possie is Vanessa, Flynn and Nyx’s grandmother. She likes to bake — and she has fire manipulation, so the oven is never really a problem.",
+   "Mittens, her fluffy cat, has decided the bowl is a bed. <b>Answer each step of the recipe before the timer runs out</b>, and <b>shoo Mittens</b> when she’s on the recipe card.",
+   "Five steps. One cake. Keep up."
+  ],
+  "hand": "“Mind the whisk, dear,” Miss Possie says. “And mind the cat.”",
+  "btn": "Wash your hands"
+ },
+ "build": [
+  {
+   "type": "choice",
+   "badge": "step 1 of 5",
+   "card": {
+    "head": "the recipe so far",
+    "text": "Step 1 — the butter and the sugar are creamed."
+   },
+   "prompt": "What goes in next?",
+   "note": "Mittens the fluffy cat is watching the bowl.",
+   "options": [
+    {
+     "label": "the eggs, one at a time",
+     "ok": true,
+     "sub": "so the batter stays smooth"
+    },
+    {
+     "label": "the flour and the baking powder",
+     "ok": false,
+     "sub": "dry things go in last"
+    },
+    {
+     "label": "the icing",
+     "ok": false,
+     "sub": "that comes at the end"
+    }
+   ],
+   "timer": 7,
+   "slowMsg": "“Too slow, dear!” — Mittens got to the bowl.",
+   "okMsg": "“Just right, dear,” Miss Possie beams.",
+   "badMsg": "“Not quite,” Miss Possie says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "step 2 of 5",
+   "card": {
+    "head": "the recipe so far",
+    "text": "Step 2 — the eggs are in, and it smells of vanilla."
+   },
+   "prompt": "Now the dry ingredients?",
+   "note": "Mittens has one paw on the counter.",
+   "options": [
+    {
+     "label": "the flour, baking powder and a pinch of salt",
+     "ok": true,
+     "sub": "sifted, twice"
+    },
+    {
+     "label": "the cherries",
+     "ok": false,
+     "sub": "they go on top"
+    },
+    {
+     "label": "the oven",
+     "ok": false,
+     "sub": "patience"
+    }
+   ],
+   "timer": 7,
+   "slowMsg": "“Too slow, dear!” — Mittens got to the bowl.",
+   "okMsg": "“Perfect, dear.”",
+   "badMsg": "“Not quite,” Miss Possie says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "step 3 of 5",
+   "card": {
+    "head": "the recipe so far",
+    "text": "The batter is smooth and smells of vanilla."
+   },
+   "prompt": "Where does the bowl go now?",
+   "note": "Mittens is sitting on the recipe card — shoo her first!",
+   "options": [
+    {
+     "label": "the cold pantry, to rest for an hour",
+     "ok": true,
+     "sub": "so it bakes flat and light"
+    },
+    {
+     "label": "the oven, straight away",
+     "ok": false,
+     "sub": "it hasn’t rested"
+    },
+    {
+     "label": "the garden",
+     "ok": false,
+     "sub": "no"
+    }
+   ],
+   "timer": 7,
+   "shoo": "Mittens",
+   "slowMsg": "“Too slow, dear!” — Mittens got to the bowl.",
+   "okMsg": "“That’s the way,” Miss Possie nods.",
+   "badMsg": "“Not quite,” Miss Possie says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "step 4 of 5",
+   "card": {
+    "head": "the recipe so far",
+    "text": "An hour later it comes out of the oven, golden and proud."
+   },
+   "prompt": "What goes on top?",
+   "note": "Mittens has discovered the icing bowl.",
+   "options": [
+    {
+     "label": "the icing and a cherry",
+     "ok": true,
+     "sub": "one cherry, in the middle"
+    },
+    {
+     "label": "gravy",
+     "ok": false,
+     "sub": "please no"
+    },
+    {
+     "label": "nothing — it’s already perfect",
+     "ok": false,
+     "sub": "it’s not"
+    }
+   ],
+   "timer": 7,
+   "slowMsg": "“Too slow, dear!” — Mittens got to the bowl.",
+   "okMsg": "“Lovely!”",
+   "badMsg": "“Not quite,” Miss Possie says kindly."
+  },
+  {
+   "type": "choice",
+   "badge": "step 5 of 5",
+   "card": {
+    "head": "the recipe so far",
+    "text": "Tea is poured, the plates are out, the family is at the table."
+   },
+   "prompt": "Who gets the first slice?",
+   "note": "Mittens is on the table — shoo her first!",
+   "options": [
+    {
+     "label": "Vanessa, then the rest of the family",
+     "ok": true,
+     "sub": "she did help with the oven"
+    },
+    {
+     "label": "Mittens",
+     "ok": false,
+     "sub": "she gets the crumbs"
+    },
+    {
+     "label": "the dog",
+     "ok": false,
+     "sub": "there is no dog"
+    }
+   ],
+   "timer": 7,
+   "shoo": "Mittens",
+   "slowMsg": "“Too slow, dear!” — Mittens got to the bowl.",
+   "okMsg": "“That’s my girl,” Miss Possie laughs.",
+   "badMsg": "“Not quite,” Miss Possie says kindly."
+  }
+ ],
+ "outro": {
+  "head": "The cake is out, a slice is already gone",
+  "text": "Miss Possie wraps a second slice in paper for you.",
+  "btn": "Collect $15"
+ },
+ "reward": {
+  "amount": 15,
+  "lead": "miss-possie",
+  "friends": [
+   [
+    "miss-possie",
+    2
+   ]
+  ],
+  "head": "Miss Possie puts the coins in your hand and closes your fingers round them.",
+  "line": "“You bake like family,” she says. “Do come again before it goes stale.”",
+  "back": "character.html?id=miss-possie",
+  "backLabel": "Back to Miss Possie"
+ }
+});
+</script>
+</body>
+</html>

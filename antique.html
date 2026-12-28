@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The appraiser’s eye — The Town of Nowhere</title>
+<meta name="description" content="Every antique in the shop carries a magic — and a price tag">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="antique-shop">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=antique-shop">← Antique Shop</a></div>
+
+  <div class="page-head">
+    <h1>The appraiser’s eye</h1>
+    <span class="hand">Violette’s rule: cheap if the world could do it anyway, dear if it couldn’t — and never trust Angel’s price</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "antique",
+ "place": "Antique Shop",
+ "lead": "violette",
+ "intro": {
+  "head": "Every antique in the shop carries a magic — and a price tag",
+  "paras": [
+   "Violette watches you over the counter while her bat Spooky hangs upside down from the till. “An antique is dear,” she says, “only if it does something the world cannot do by itself.”",
+   "Her twin sister Angel helps out in the shop — and she is far too kind to price anything properly. “I’d give you five dollars for it, darling,” she whispers about every single thing.",
+   "Eight antiques. Is it <b>everyday magic</b> or <b>impossible magic</b>? And please ignore Angel."
+  ],
+  "hand": "“Spooky knows when you guess,” Violette adds. “He tells me.”",
+  "btn": "Start appraising"
+ },
+ "build": [
+  {
+   "type": "choice",
+   "badge": "item 1 of 8",
+   "card": {
+    "head": "the label tied to it",
+    "text": "a candle that lights itself when the room goes dark"
+   },
+   "prompt": "What is it worth?",
+   "note": "Angel, holding it up to the lamp: “I’d give you five dollars for it, darling.”",
+   "options": [
+    {
+     "label": "$5 — everyday magic",
+     "ok": true,
+     "sub": "a clever person could do it by hand"
+    },
+    {
+     "label": "$100 — impossible magic",
+     "ok": false,
+     "sub": "no one alive could do that by hand"
+    }
+   ],
+   "okMsg": "“Exactly,” Violette says, and Spooky flutters once.",
+   "badMsg": "“Look again,” Violette says. “Could a clever person do that by hand?”"
+  },
+  {
+   "type": "choice",
+   "badge": "item 2 of 8",
+   "card": {
+    "head": "the label tied to it",
+    "text": "a mirror that shows what the room looked like a hundred years ago"
+   },
+   "prompt": "What is it worth?",
+   "note": "Angel, holding it up to the lamp: “I’d give you five dollars for it, darling.”",
+   "options": [
+    {
+     "label": "$5 — everyday magic",
+     "ok": false,
+     "sub": "a clever person could do it by hand"
+    },
+    {
+     "label": "$100 — impossible magic",
+     "ok": true,
+     "sub": "no one alive could do that by hand"
+    }
+   ],
+   "okMsg": "“Exactly,” Violette says, and Spooky flutters once.",
+   "badMsg": "“Look again,” Violette says. “Could a clever person do that by hand?”"
+  },
+  {
+   "type": "choice",
+   "badge": "item 3 of 8",
+   "card": {
+    "head": "the label tied to it",
+    "text": "a music box that plays when the lid is lifted"
+   },
+   "prompt": "What is it worth?",
+   "note": "Angel, holding it up to the lamp: “I’d give you five dollars for it, darling.”",
+   "options": [
+    {
+     "label": "$5 — everyday magic",
+     "ok": true,
+     "sub": "a clever person could do it by hand"
+    },
+    {
+     "label": "$100 — impossible magic",
+     "ok": false,
+     "sub": "no one alive could do that by hand"
+    }
+   ],
+   "okMsg": "“Exactly,” Violette says, and Spooky flutters once.",
+   "badMsg": "“Look again,” Violette says. “Could a clever person do that by hand?”"
+  },
+  {
+   "type": "choice",
+   "badge": "item 4 of 8",
+   "card": {
+    "head": "the label tied to it",
+    "text": "a key that opens any door, if you ask it nicely"
+   },
+   "prompt": "What is it worth?",
+   "note": "Angel, holding it up to the lamp: “I’d give you five dollars for it, darling.”",
+   "options": [
+    {
+     "label": "$5 — everyday magic",
+     "ok": false,
+     "sub": "a clever person could do it by hand"
+    },
+    {
+     "label": "$100 — impossible magic",
+     "ok": true,
+     "sub": "no one alive could do that by hand"
+    }
+   ],
+   "okMsg": "“Exactly,” Violette says, and Spooky flutters once.",
+   "badMsg": "“Look again,” Violette says. “Could a clever person do that by hand?”"
+  },
+  {
+   "type": "choice",
+   "badge": "item 5 of 8",
+   "card": {
+    "head": "the label tied to it",
+    "text": "a kettle that sings when the water boils"
+   },
+   "prompt": "What is it worth?",
+   "note": "Angel, holding it up to the lamp: “I’d give you five dollars for it, darling.”",
+   "options": [
+    {
+     "label": "$5 — everyday magic",
+     "ok": true,
+     "sub": "a clever person could do it by hand"
+    },
+    {
+     "label": "$100 — impossible magic",
+     "ok": false,
+     "sub": "no one alive could do that by hand"
+    }
+   ],
+   "okMsg": "“Exactly,” Violette says, and Spooky flutters once.",
+   "badMsg": "“Look again,” Violette says. “Could a clever person do that by hand?”"
+  },
+  {
+   "type": "choice",
+   "badge": "item 6 of 8",
+   "card": {
+    "head": "the label tied to it",
+    "text": "a locket that keeps the voice of whoever last wore it"
+   },
+   "prompt": "What is it worth?",
+   "note": "Angel, holding it up to the lamp: “I’d give you five dollars for it, darling.”",
+   "options": [
+    {
+     "label": "$5 — everyday magic",
+     "ok": false,
+     "sub": "a clever person could do it by hand"
+    },
+    {
+     "label": "$100 — impossible magic",
+     "ok": true,
+     "sub": "no one alive could do that by hand"
+    }
+   ],
+   "okMsg": "“Exactly,” Violette says, and Spooky flutters once.",
+   "badMsg": "“Look again,” Violette says. “Could a clever person do that by hand?”"
+  },
+  {
+   "type": "choice",
+   "badge": "item 7 of 8",
+   "card": {
+    "head": "the label tied to it",
+    "text": "a lamp that dims when you turn the knob"
+   },
+   "prompt": "What is it worth?",
+   "note": "Angel, holding it up to the lamp: “I’d give you five dollars for it, darling.”",
+   "options": [
+    {
+     "label": "$5 — everyday magic",
+     "ok": true,
+     "sub": "a clever person could do it by hand"
+    },
+    {
+     "label": "$100 — impossible magic",
+     "ok": false,
+     "sub": "no one alive could do that by hand"
+    }
+   ],
+   "okMsg": "“Exactly,” Violette says, and Spooky flutters once.",
+   "badMsg": "“Look again,” Violette says. “Could a clever person do that by hand?”"
+  },
+  {
+   "type": "choice",
+   "badge": "item 8 of 8",
+   "card": {
+    "head": "the label tied to it",
+    "text": "a spoon that stirs itself and tastes the soup"
+   },
+   "prompt": "What is it worth?",
+   "note": "Angel, holding it up to the lamp: “I’d give you five dollars for it, darling.”",
+   "options": [
+    {
+     "label": "$5 — everyday magic",
+     "ok": false,
+     "sub": "a clever person could do it by hand"
+    },
+    {
+     "label": "$100 — impossible magic",
+     "ok": true,
+     "sub": "no one alive could do that by hand"
+    }
+   ],
+   "okMsg": "“Exactly,” Violette says, and Spooky flutters once.",
+   "badMsg": "“Look again,” Violette says. “Could a clever person do that by hand?”"
+  }
+ ],
+ "outro": {
+  "head": "The till is closed for the night",
+  "text": "Violette pins a little “appraiser” ribbon to your coat.",
+  "btn": "Collect $22"
+ },
+ "reward": {
+  "amount": 22,
+  "lead": "violette",
+  "friends": [
+   [
+    "violette",
+    2
+   ],
+   [
+    "angel",
+    2
+   ]
+  ],
+  "head": "Violette slides the coins across the counter.",
+  "line": "“You have an eye,” she says, with the faintest smile. “Spooky approves. Angel, stop giving things away.”",
+  "back": "character.html?id=violette",
+  "backLabel": "Back to Violette"
+ }
+});
+</script>
+</body>
+</html>

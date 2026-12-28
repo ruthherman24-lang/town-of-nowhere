@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bucket drop — The Town of Nowhere</title>
+<meta name="description" content="Jason has a bucket. Chris has a rope. Jin has a hum.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="school">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=school">← School</a></div>
+
+  <div class="page-head">
+    <h1>The bucket drop</h1>
+    <span class="hand">drop the bucket exactly as Sirius walks under the door</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "recess",
+ "place": "School",
+ "lead": "jason",
+ "intro": {
+  "head": "Jason has a bucket. Chris has a rope. Jin has a hum.",
+  "paras": [
+   "Jason is the class clown, and Jason is always up to no good. Today: a bucket of confetti, a rope, and one doorway that Sirius walks through on his way to the staffroom.",
+   "Jin can hum so persuasively that nobody hears a rope creak — but he can’t make the bucket fall <b>at the right moment</b>. That’s on you: <b>click when the marker is in the green.</b>",
+   "Four drops, and the window gets narrower each time."
+  ],
+  "hand": "“Just don’t hit him with the actual bucket,” Chris whispers. “Again.”",
+  "btn": "Take hold of the rope"
+ },
+ "build": [
+  {
+   "type": "timing",
+   "badge": "drop 1 of 4",
+   "prompt": "Drop the bucket as Sirius walks under the door",
+   "note": "Jin starts humming.",
+   "zone": [
+    46,
+    54
+   ],
+   "speed": 80,
+   "btn": "Drop it!",
+   "okMsg": "SPLASH — confetti everywhere. Jason falls over laughing.",
+   "badMsg": "Too early. The bucket lands on the floor. “Plan B,” Jason whispers."
+  },
+  {
+   "type": "timing",
+   "badge": "drop 2 of 4",
+   "prompt": "He’s coming back",
+   "note": "The rope is slipping a little.",
+   "zone": [
+    47,
+    53
+   ],
+   "speed": 95,
+   "btn": "Drop it!",
+   "okMsg": "Confetti on the coffee mug. Sirius doesn’t even look up.",
+   "badMsg": "Late — the bucket misses by a hair."
+  },
+  {
+   "type": "timing",
+   "badge": "drop 3 of 4",
+   "prompt": "Narrower window",
+   "note": "Jin hums louder.",
+   "zone": [
+    48,
+    52
+   ],
+   "speed": 110,
+   "btn": "Drop it!",
+   "okMsg": "Right on the shoulder. Perfect timing.",
+   "badMsg": "The bucket swings and clips the doorframe."
+  },
+  {
+   "type": "timing",
+   "badge": "drop 4 of 4",
+   "prompt": "Last drop — don’t miss",
+   "note": "Chris is mouthing “NOW” far too early.",
+   "zone": [
+    48.5,
+    51.5
+   ],
+   "speed": 125,
+   "btn": "Drop it!",
+   "okMsg": "Dead on. Sirius walks on, covered in confetti, sipping his coffee.",
+   "badMsg": "Missed. Jason is already blaming Chris."
+  }
+ ],
+ "outro": {
+  "head": "The staffroom door opens",
+  "text": "Sirius is wearing most of the confetti.",
+  "btn": "Collect $12"
+ },
+ "reward": {
+  "amount": 12,
+  "lead": "jason",
+  "friends": [
+   [
+    "jason",
+    2
+   ],
+   [
+    "chris",
+    1
+   ],
+   [
+    "jin",
+    1
+   ]
+  ],
+  "head": "Jason takes a bow. Chris hides the rope. Jin takes the money and splits it.",
+  "line": "“Best Tuesday ever,” Jason says. “We’ll do the fire alarm next week.”",
+  "back": "character.html?id=jason",
+  "backLabel": "Back to Jason"
+ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug hunt — The Town of Nowhere</title>
+<meta name="description" content="Vanessa built a game for Nina and it keeps crashing">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="vanessas-house">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=vanessas-house">← Vanessa’s House</a></div>
+
+  <div class="page-head">
+    <h1>Bug hunt</h1>
+    <span class="hand">a pair of brackets is broken and Daedalus keeps moving it</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "vanessa",
+ "place": "Vanessa’s House",
+ "lead": "vanessa",
+ "intro": {
+  "head": "Vanessa built a game for Nina and it keeps crashing",
+  "paras": [
+   "Vanessa is a tech girlie — websites, games, gadgets, everything. Tonight she pushes a laptop across the table. “There’s a bug in it. Five of them, really.”",
+   "Her robot helper Daedalus is very proud of himself and keeps rearranging the code every time you look at it. The bug looks like <b>}{</b>, the wrong way round. The rest of the grid shows <b>{ }</b>.",
+   "Five bugs to squash — the grid gets faster, and you need more catches each time."
+  ],
+  "hand": "“I’d fix it myself,” Vanessa says, “but Daedalus is being unhelpful.”",
+  "btn": "Open the laptop"
+ },
+ "build": [
+  {
+   "type": "hunt",
+   "badge": "bug 1 of 5",
+   "prompt": "Find the bug before Daedalus moves it",
+   "note": "Daedalus is “helping”. Every couple of seconds he shuffles the grid.",
+   "size": 4,
+   "symbol": "{ }",
+   "bug": "}{",
+   "moveMs": 1300,
+   "need": 2,
+   "note2": "Click the broken pair.",
+   "okMsg": "“Got it!” Vanessa cheers. Daedalus beeps, apologetically."
+  },
+  {
+   "type": "hunt",
+   "badge": "bug 2 of 5",
+   "prompt": "Find the bug before Daedalus moves it",
+   "note": "Daedalus is “helping”. Every couple of seconds he shuffles the grid.",
+   "size": 4,
+   "symbol": "{ }",
+   "bug": "}{",
+   "moveMs": 1100,
+   "need": 2,
+   "note2": "Click the broken pair.",
+   "okMsg": "“Got it!” Vanessa cheers. Daedalus beeps, apologetically."
+  },
+  {
+   "type": "hunt",
+   "badge": "bug 3 of 5",
+   "prompt": "Find the bug before Daedalus moves it",
+   "note": "Daedalus is “helping”. Every couple of seconds he shuffles the grid.",
+   "size": 4,
+   "symbol": "{ }",
+   "bug": "}{",
+   "moveMs": 950,
+   "need": 3,
+   "note2": "Click the broken pair.",
+   "okMsg": "“Got it!” Vanessa cheers. Daedalus beeps, apologetically."
+  },
+  {
+   "type": "hunt",
+   "badge": "bug 4 of 5",
+   "prompt": "Find the bug before Daedalus moves it",
+   "note": "Daedalus is “helping”. Every couple of seconds he shuffles the grid.",
+   "size": 4,
+   "symbol": "{ }",
+   "bug": "}{",
+   "moveMs": 800,
+   "need": 3,
+   "note2": "Click the broken pair.",
+   "okMsg": "“Got it!” Vanessa cheers. Daedalus beeps, apologetically."
+  },
+  {
+   "type": "hunt",
+   "badge": "bug 5 of 5",
+   "prompt": "Find the bug before Daedalus moves it",
+   "note": "Daedalus is “helping”. Every couple of seconds he shuffles the grid.",
+   "size": 4,
+   "symbol": "{ }",
+   "bug": "}{",
+   "moveMs": 700,
+   "need": 3,
+   "note2": "Click the broken pair.",
+   "okMsg": "“Got it!” Vanessa cheers. Daedalus beeps, apologetically."
+  }
+ ],
+ "outro": {
+  "head": "The game runs without crashing",
+  "text": "Daedalus plays a small tune that sounds suspiciously like an apology.",
+  "btn": "Collect $18"
+ },
+ "reward": {
+  "amount": 18,
+  "lead": "vanessa",
+  "friends": [
+   [
+    "vanessa",
+    2
+   ]
+  ],
+  "head": "Vanessa shuts the laptop with a snap.",
+  "line": "“Fixed it before I did. Annoying. Brilliant.” She hands you the coins.",
+  "back": "character.html?id=vanessa",
+  "backLabel": "Back to Vanessa"
+ }
+});
+</script>
+</body>
+</html>

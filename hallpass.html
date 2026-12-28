@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall pass — The Town of Nowhere</title>
+<meta name="description" content="Linette needs a note passed across the classroom">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="school">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=school">← School</a></div>
+
+  <div class="page-head">
+    <h1>Hall pass</h1>
+    <span class="hand">slip the note across while Sirius is looking down</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "hallpass",
+ "place": "School",
+ "lead": "linette",
+ "intro": {
+  "head": "Linette needs a note passed across the classroom",
+  "paras": [
+   "Sirius is teaching, which is hard, because Sirius is very tired. He wrote the whole lesson onto a portal on his enormous coffee mug and reads from it.",
+   "Linette has a <b>mind palace</b> — she can see the whole room in her head, every blink and every glance. She nods when the coast is clear. <b>Click “Pass it” when the marker is in the green.</b>",
+   "Anika builds paper cranes out of the note if it goes wrong."
+  ],
+  "hand": "“Anika’s already got the glue out,” Linette whispers. “Don’t drop it.”",
+  "btn": "Open your notebook"
+ },
+ "build": [
+  {
+   "type": "timing",
+   "badge": "pass 1 of 4",
+   "prompt": "Slip the note across while Sirius is looking down",
+   "note": "Watch Linette’s nod.",
+   "zone": [
+    30,
+    50
+   ],
+   "speed": 60,
+   "btn": "Pass it!",
+   "okMsg": "The note lands in Anika’s hand. Sirius sips from the mug.",
+   "badMsg": "Sirius looks up. “…What was that?”"
+  },
+  {
+   "type": "timing",
+   "badge": "pass 2 of 4",
+   "prompt": "He’s reading from the mug again",
+   "note": "The mug portal flickers.",
+   "zone": [
+    36,
+    52
+   ],
+   "speed": 75,
+   "btn": "Pass it!",
+   "okMsg": "Perfect. Anika writes something back.",
+   "badMsg": "Too early — the note slides down a desk."
+  },
+  {
+   "type": "timing",
+   "badge": "pass 3 of 4",
+   "prompt": "Faster now",
+   "note": "Linette’s nod gets quicker.",
+   "zone": [
+    40,
+    52
+   ],
+   "speed": 90,
+   "btn": "Pass it!",
+   "okMsg": "Anika has folded a crane out of it already.",
+   "badMsg": "Caught halfway."
+  },
+  {
+   "type": "timing",
+   "badge": "pass 4 of 4",
+   "prompt": "One more pass, no mistakes",
+   "note": "Sirius turns a page.",
+   "zone": [
+    44,
+    52
+   ],
+   "speed": 105,
+   "btn": "Pass it!",
+   "okMsg": "It reaches the back corner just in time.",
+   "badMsg": "The note ends up in the fish tank."
+  }
+ ],
+ "outro": {
+  "head": "The bell rings",
+  "text": "The note survives — mostly.",
+  "btn": "Collect $14"
+ },
+ "reward": {
+  "amount": 14,
+  "lead": "linette",
+  "friends": [
+   [
+    "linette",
+    2
+   ],
+   [
+    "anika",
+    2
+   ]
+  ],
+  "head": "Linette folds the note into a little envelope and Anika hands you the coins.",
+  "line": "“An excellent pass,” Linette says. “Anika built a crane for you. And one for me.”",
+  "back": "character.html?id=linette",
+  "backLabel": "Back to Linette"
+ }
+});
+</script>
+</body>
+</html>

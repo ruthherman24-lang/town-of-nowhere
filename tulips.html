@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tulip rows — The Town of Nowhere</title>
+<meta name="description" content="Nina wants the tulips planted by soul colour">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="ninas-house">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=ninas-house">← Nina’s House</a></div>
+
+  <div class="page-head">
+    <h1>Tulip rows</h1>
+    <span class="hand">watch which soul colours bloom, then plant the bulbs in that order</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "tulips",
+ "place": "Nina’s House",
+ "lead": "nina",
+ "intro": {
+  "head": "Nina wants the tulips planted by soul colour",
+  "paras": [
+   "Nina is the goddess of souls — she sees the colours of people the way other people see faces, and she is convinced tulips have them too.",
+   "The seed packet shows which colours bloom first. <b>Watch the bed</b>, then <b>plant the bulbs in the same order</b>.",
+   "Kaylyn reads over your shoulder and says nothing helpful, at all."
+  ],
+  "hand": "“Aren’t they lovely?” Nina beams. “Oh — I planted nine before you came.”",
+  "btn": "Take the trowel"
+ },
+ "build": [
+  {
+   "type": "sequence",
+   "badge": "row 1 of 4",
+   "prompt": "Plant the bulbs in the order they bloom",
+   "note": "The soul colours glow in the soil.",
+   "tiles": [
+    {
+     "label": "purple",
+     "color": "#C9B4E6"
+    },
+    {
+     "label": "turquoise",
+     "color": "#A7E3DC"
+    },
+    {
+     "label": "slate blue",
+     "color": "#B9C9D9"
+    },
+    {
+     "label": "silver",
+     "color": "#E4E6EA"
+    },
+    {
+     "label": "forest green",
+     "color": "#BFDCC4"
+    },
+    {
+     "label": "amber",
+     "color": "#F5D69C"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    0,
+    2,
+    4
+   ],
+   "showMs": 600,
+   "watch": "Watch which colour blooms first…",
+   "go": "Plant them in that order.",
+   "okMsg": "“Perfect row!” Nina claps.",
+   "badMsg": "A colour comes up in the wrong place."
+  },
+  {
+   "type": "sequence",
+   "badge": "row 2 of 4",
+   "prompt": "Four colours this time",
+   "note": "Kaylyn hums a song you almost know.",
+   "tiles": [
+    {
+     "label": "purple",
+     "color": "#C9B4E6"
+    },
+    {
+     "label": "turquoise",
+     "color": "#A7E3DC"
+    },
+    {
+     "label": "slate blue",
+     "color": "#B9C9D9"
+    },
+    {
+     "label": "silver",
+     "color": "#E4E6EA"
+    },
+    {
+     "label": "forest green",
+     "color": "#BFDCC4"
+    },
+    {
+     "label": "amber",
+     "color": "#F5D69C"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    1,
+    3,
+    5,
+    0
+   ],
+   "showMs": 600,
+   "watch": "Watch…",
+   "go": "Your turn.",
+   "okMsg": "“Lovely!”",
+   "badMsg": "Wrong order — the row tilts."
+  },
+  {
+   "type": "sequence",
+   "badge": "row 3 of 4",
+   "prompt": "Four again, and faster",
+   "note": "Nina is practically bouncing.",
+   "tiles": [
+    {
+     "label": "purple",
+     "color": "#C9B4E6"
+    },
+    {
+     "label": "turquoise",
+     "color": "#A7E3DC"
+    },
+    {
+     "label": "slate blue",
+     "color": "#B9C9D9"
+    },
+    {
+     "label": "silver",
+     "color": "#E4E6EA"
+    },
+    {
+     "label": "forest green",
+     "color": "#BFDCC4"
+    },
+    {
+     "label": "amber",
+     "color": "#F5D69C"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    4,
+    2,
+    1,
+    3
+   ],
+   "showMs": 560,
+   "watch": "Watch…",
+   "go": "Plant.",
+   "okMsg": "“Exactly that!”",
+   "badMsg": "Wrong order."
+  },
+  {
+   "type": "sequence",
+   "badge": "row 4 of 4",
+   "prompt": "A full row of five",
+   "note": "All six colours hum.",
+   "tiles": [
+    {
+     "label": "purple",
+     "color": "#C9B4E6"
+    },
+    {
+     "label": "turquoise",
+     "color": "#A7E3DC"
+    },
+    {
+     "label": "slate blue",
+     "color": "#B9C9D9"
+    },
+    {
+     "label": "silver",
+     "color": "#E4E6EA"
+    },
+    {
+     "label": "forest green",
+     "color": "#BFDCC4"
+    },
+    {
+     "label": "amber",
+     "color": "#F5D69C"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "showMs": 540,
+   "watch": "Watch…",
+   "go": "Plant them all.",
+   "okMsg": "The whole bed blooms at once.",
+   "badMsg": "Nearly — the row goes crooked."
+  }
+ ],
+ "outro": {
+  "head": "The bed is planted",
+  "text": "Nina stands back with her hands on her cheeks.",
+  "btn": "Collect $15"
+ },
+ "reward": {
+  "amount": 15,
+  "lead": "nina",
+  "friends": [
+   [
+    "nina",
+    2
+   ],
+   [
+    "kaylyn",
+    2
+   ]
+  ],
+  "head": "Nina hugs you, and Kaylyn puts the trowel away.",
+  "line": "“They’re exactly the right colours!” Nina says. Kaylyn gives you a nod, which is her version of a speech.",
+  "back": "character.html?id=nina",
+  "backLabel": "Back to Nina"
+ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Development / scratch artifacts
+_cutouts_new/
+
+# OS and editor cruft
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Agent / tooling files
+.agent/
+.claude/
+.gemini/
+AGENTS.md
+
+# Python / tooling caches
+__pycache__/
+*.pyc

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The right shelf — The Town of Nowhere</title>
+<meta name="description" content="The returned books are piled on Talia’s desk">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="library">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=library">← Library</a></div>
+
+  <div class="page-head">
+    <h1>The right shelf</h1>
+    <span class="hand">ordinary shelves or behind the gate — and shoo Mimi off the spine first</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "talia",
+ "place": "Library",
+ "lead": "talia",
+ "intro": {
+  "head": "The returned books are piled on Talia’s desk",
+  "paras": [
+   "Talia guards the Forbidden section, so she decides which returned books go back on the ordinary shelves and which go behind the gate.",
+   "Her rule is simple, and a little unsettling: <b>“If the title makes you want to open it — it’s forbidden.”</b>",
+   "Mimi her mouse keeps sitting on the books you need to read. Shoo her off — <b>click Mimi</b> — before you sort. You have ten seconds a book, or Mimi nibbles the spine."
+  ],
+  "hand": "“Quiet in the stacks, please,” Talia says.",
+  "btn": "Pick up the first book"
+ },
+ "build": [
+  {
+   "type": "choice",
+   "badge": "book 1 of 8",
+   "card": {
+    "head": "the spine reads",
+    "text": "A Year of Soup Recipes"
+   },
+   "prompt": "Ordinary shelves, or behind the gate?",
+   "note": "Talia is watching you, quietly.",
+   "options": [
+    {
+     "label": "The ordinary shelves",
+     "ok": true,
+     "sub": "it belongs with the others"
+    },
+    {
+     "label": "Behind the gate",
+     "ok": false,
+     "sub": "it wants to be opened"
+    }
+   ],
+   "timer": 10,
+   "slowMsg": "Mimi nibbles the spine while you think. Too slow!",
+   "okMsg": "“Yes,” Talia says softly. “You’d make a decent librarian.”",
+   "badMsg": "Talia shakes her head. “Would you open it? Then it’s forbidden.”"
+  },
+  {
+   "type": "choice",
+   "badge": "book 2 of 8",
+   "card": {
+    "head": "the spine reads",
+    "text": "How to Open a Door That Isn’t There"
+   },
+   "prompt": "Ordinary shelves, or behind the gate?",
+   "note": "Mimi the mouse is sitting on the spine — shoo her first.",
+   "options": [
+    {
+     "label": "The ordinary shelves",
+     "ok": false,
+     "sub": "it belongs with the others"
+    },
+    {
+     "label": "Behind the gate",
+     "ok": true,
+     "sub": "it wants to be opened"
+    }
+   ],
+   "timer": 10,
+   "slowMsg": "Mimi nibbles the spine while you think. Too slow!",
+   "okMsg": "“Yes,” Talia says softly. “You’d make a decent librarian.”",
+   "badMsg": "Talia shakes her head. “Would you open it? Then it’s forbidden.”",
+   "shoo": "Mimi"
+  },
+  {
+   "type": "choice",
+   "badge": "book 3 of 8",
+   "card": {
+    "head": "the spine reads",
+    "text": "Knitting for Beginners"
+   },
+   "prompt": "Ordinary shelves, or behind the gate?",
+   "note": "Talia is watching you, quietly.",
+   "options": [
+    {
+     "label": "The ordinary shelves",
+     "ok": true,
+     "sub": "it belongs with the others"
+    },
+    {
+     "label": "Behind the gate",
+     "ok": false,
+     "sub": "it wants to be opened"
+    }
+   ],
+   "timer": 10,
+   "slowMsg": "Mimi nibbles the spine while you think. Too slow!",
+   "okMsg": "“Yes,” Talia says softly. “You’d make a decent librarian.”",
+   "badMsg": "Talia shakes her head. “Would you open it? Then it’s forbidden.”"
+  },
+  {
+   "type": "choice",
+   "badge": "book 4 of 8",
+   "card": {
+    "head": "the spine reads",
+    "text": "Instructions for Stealing a Shadow"
+   },
+   "prompt": "Ordinary shelves, or behind the gate?",
+   "note": "Mimi the mouse is sitting on the spine — shoo her first.",
+   "options": [
+    {
+     "label": "The ordinary shelves",
+     "ok": false,
+     "sub": "it belongs with the others"
+    },
+    {
+     "label": "Behind the gate",
+     "ok": true,
+     "sub": "it wants to be opened"
+    }
+   ],
+   "timer": 10,
+   "slowMsg": "Mimi nibbles the spine while you think. Too slow!",
+   "okMsg": "“Yes,” Talia says softly. “You’d make a decent librarian.”",
+   "badMsg": "Talia shakes her head. “Would you open it? Then it’s forbidden.”",
+   "shoo": "Mimi"
+  },
+  {
+   "type": "choice",
+   "badge": "book 5 of 8",
+   "card": {
+    "head": "the spine reads",
+    "text": "The History of the Fountain"
+   },
+   "prompt": "Ordinary shelves, or behind the gate?",
+   "note": "Talia is watching you, quietly.",
+   "options": [
+    {
+     "label": "The ordinary shelves",
+     "ok": true,
+     "sub": "it belongs with the others"
+    },
+    {
+     "label": "Behind the gate",
+     "ok": false,
+     "sub": "it wants to be opened"
+    }
+   ],
+   "timer": 10,
+   "slowMsg": "Mimi nibbles the spine while you think. Too slow!",
+   "okMsg": "“Yes,” Talia says softly. “You’d make a decent librarian.”",
+   "badMsg": "Talia shakes her head. “Would you open it? Then it’s forbidden.”"
+  },
+  {
+   "type": "choice",
+   "badge": "book 6 of 8",
+   "card": {
+    "head": "the spine reads",
+    "text": "The Book That Reads You Back"
+   },
+   "prompt": "Ordinary shelves, or behind the gate?",
+   "note": "Mimi the mouse is sitting on the spine — shoo her first.",
+   "options": [
+    {
+     "label": "The ordinary shelves",
+     "ok": false,
+     "sub": "it belongs with the others"
+    },
+    {
+     "label": "Behind the gate",
+     "ok": true,
+     "sub": "it wants to be opened"
+    }
+   ],
+   "timer": 10,
+   "slowMsg": "Mimi nibbles the spine while you think. Too slow!",
+   "okMsg": "“Yes,” Talia says softly. “You’d make a decent librarian.”",
+   "badMsg": "Talia shakes her head. “Would you open it? Then it’s forbidden.”",
+   "shoo": "Mimi"
+  },
+  {
+   "type": "choice",
+   "badge": "book 7 of 8",
+   "card": {
+    "head": "the spine reads",
+    "text": "Taxes, and How to File Them"
+   },
+   "prompt": "Ordinary shelves, or behind the gate?",
+   "note": "Talia is watching you, quietly.",
+   "options": [
+    {
+     "label": "The ordinary shelves",
+     "ok": true,
+     "sub": "it belongs with the others"
+    },
+    {
+     "label": "Behind the gate",
+     "ok": false,
+     "sub": "it wants to be opened"
+    }
+   ],
+   "timer": 10,
+   "slowMsg": "Mimi nibbles the spine while you think. Too slow!",
+   "okMsg": "“Yes,” Talia says softly. “You’d make a decent librarian.”",
+   "badMsg": "Talia shakes her head. “Would you open it? Then it’s forbidden.”"
+  },
+  {
+   "type": "choice",
+   "badge": "book 8 of 8",
+   "card": {
+    "head": "the spine reads",
+    "text": "A Hundred Ways to Wake the Dead"
+   },
+   "prompt": "Ordinary shelves, or behind the gate?",
+   "note": "Mimi the mouse is sitting on the spine — shoo her first.",
+   "options": [
+    {
+     "label": "The ordinary shelves",
+     "ok": false,
+     "sub": "it belongs with the others"
+    },
+    {
+     "label": "Behind the gate",
+     "ok": true,
+     "sub": "it wants to be opened"
+    }
+   ],
+   "timer": 10,
+   "slowMsg": "Mimi nibbles the spine while you think. Too slow!",
+   "okMsg": "“Yes,” Talia says softly. “You’d make a decent librarian.”",
+   "badMsg": "Talia shakes her head. “Would you open it? Then it’s forbidden.”",
+   "shoo": "Mimi"
+  }
+ ],
+ "outro": {
+  "head": "The desk is clear",
+  "text": "Talia stacks the forbidden ones on a cart with a little brass chain.",
+  "btn": "Collect $16"
+ },
+ "reward": {
+  "amount": 16,
+  "lead": "talia",
+  "friends": [
+   [
+    "talia",
+    2
+   ]
+  ],
+  "head": "Talia slips the coins into your hand, no fuss about it.",
+  "line": "“You listened to the rule. Most people don’t.” She goes back to her book.",
+  "back": "character.html?id=talia",
+  "backLabel": "Back to Talia"
+ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wendy's pharmacy — The Town of Nowhere</title>
+<meta name="description" content="The Doctor's Office minigame: Wendy asks you to tell medicine from poison, pick the right ingredients and grind them in the pestle — while Opium the butterfly lies about every jar. Then collect $69 from Orion.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+<style>
+/* ============================================================
+   WENDY'S PHARMACY — Doctor's Office apothecary (scoped styles)
+   Strictly scoped under .doctor-page so no other page is affected.
+   ============================================================ */
+.doctor-page .game-card {
+  padding: 18px 20px 22px;
+  overflow: visible;
+}
+
+.doctor-page .doc-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- top utility bar ---------- */
+.doctor-page .doc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+.doctor-page .doc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(40, 22, 12, .28);
+}
+.doctor-page .doc-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1.5px solid var(--line);
+  flex: none;
+}
+.doctor-page .doc-status-pill.is-live .doc-status-dot { background: #9FD99A; }
+.doctor-page .doc-status-pill.is-warn .doc-status-dot { background: #D79CF2; }
+.doctor-page .doc-status-pill.is-done .doc-status-dot { background: #F5CE62; }
+
+.doctor-page .doc-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.doctor-page .doc-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--pblue);
+  color: var(--pastel-ink, #3A2418);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: .78rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line);
+  touch-action: manipulation;
+  transition: transform .12s ease, background .15s ease, box-shadow .12s ease;
+}
+.doctor-page .doc-tool-btn:hover { background: var(--pblue-d); transform: translateY(-1px); }
+.doctor-page .doc-tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.doctor-page .doc-tool-btn[aria-pressed="true"] { background: var(--pvio); }
+.doctor-page .doc-tool-btn:focus-visible,
+.doctor-page .doc-jar-card:focus-visible,
+.doctor-page .doc-mortar-btn:focus-visible,
+.doctor-page .doc-close-btn:focus-visible,
+.doctor-page .btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- 4-tile HUD ---------- */
+.doctor-page .doc-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.doctor-page .doc-hud-tile {
+  background: var(--paper);
+  border: 2px solid rgba(40, 22, 12, .62);
+  border-radius: 14px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 232, 200, .07);
+}
+.doctor-page .doc-hud-label {
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doctor-page .doc-hud-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.doctor-page .doc-hud-sub {
+  font-size: .65rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- cream storybook parchment card ---------- */
+.doctor-page .doc-parchment {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F7E8D0 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .25);
+}
+.doctor-page .doc-parchment h2,
+.doctor-page .doc-parchment h3 { color: #3A2418; }
+.doctor-page .doc-parchment .about { color: #4B2A23; font-size: .95rem; margin: 8px 0; }
+.doctor-page .doc-parchment .hand { color: #6E3422; }
+
+/* ---------- intro grid ---------- */
+.doctor-page .doc-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(210px, .82fr);
+  gap: 18px;
+  align-items: center;
+}
+.doctor-page .doc-wendy-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #E8F3E4 0%, #D4E6CF 100%);
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 12px 12px;
+  text-align: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6);
+}
+.doctor-page .doc-wendy-frame {
+  width: 112px;
+  height: 122px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--line);
+  background: #FFF9EE;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+}
+.doctor-page .doc-wendy-frame img,
+.doctor-page .doc-wendy-frame svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.doctor-page .doc-quote {
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.32;
+  color: #2E4B32;
+  margin: 0;
+}
+.doctor-page .doc-rule-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.doctor-page .doc-rule-card {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .38);
+  border-radius: 14px;
+  padding: 9px 10px;
+  font-size: .8rem;
+  line-height: 1.35;
+  color: #4B2A23;
+}
+.doctor-page .doc-rule-card b {
+  display: block;
+  font-size: .84rem;
+  color: #3A2418;
+  margin-bottom: 2px;
+}
+.doctor-page .doc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.doctor-page .doc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFDF8;
+  color: #3A2418;
+  font-size: .74rem;
+  font-weight: 800;
+}
+.doctor-page .doc-pill.is-friend { background: var(--pblue); }
+.doctor-page .doc-pill.is-hate { background: var(--pvio); }
+.doctor-page .doc-pill.is-gold { background: #FBE6A2; }
+
+/* ============================================================
+   APOTHECARY SCENE — patient chart + animated Opium canvas
+   ============================================================ */
+.doctor-page .doc-apothecary {
+  position: relative;
+  border: 2.5px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(252, 224, 146, .24), transparent 46%),
+    radial-gradient(circle at 82% 24%, rgba(190, 222, 185, .24), transparent 44%),
+    linear-gradient(180deg, #4B2E1E 0%, #5B3824 52%, #3D2316 100%);
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .28);
+  color: var(--ink);
+}
+.doctor-page .doc-stage-canvas {
+  display: block;
+  width: 100%;
+  height: 136px;
+}
+.doctor-page .doc-patient-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #FFF9EE 0%, #F5E4C8 100%);
+  border-top: 2.5px solid var(--line);
+  color: #3A2418;
+}
+.doctor-page .doc-patient-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.doctor-page .doc-patient-pic {
+  width: 48px;
+  height: 52px;
+  flex: none;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  background: #FFFDF8;
+}
+.doctor-page .doc-patient-pic img,
+.doctor-page .doc-patient-pic svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.doctor-page .doc-patient-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .96rem;
+  color: #3A2418;
+  line-height: 1.15;
+}
+.doctor-page .doc-patient-sub {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #6B4433;
+}
+.doctor-page .doc-opium-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--pvio);
+  border: 2px solid var(--line);
+  color: #3A2418;
+  font-size: .74rem;
+  font-weight: 800;
+}
+
+/* ---------- apothecary jar shelf ---------- */
+.doctor-page .doc-shelf-deck {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F7E8D0 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 15px 16px 16px;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+}
+.doctor-page .doc-shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.doctor-page .doc-shelf-head h3 {
+  margin: 0;
+  font-size: 1.14rem;
+  color: #3A2418;
+}
+.doctor-page .doc-shelf-hint {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #7A4C36;
+}
+.doctor-page .doc-jars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.doctor-page .doc-jar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 10px 11px;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  background: #FFFDF8;
+  color: #3A2418;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 4px 0 rgba(42, 21, 12, .2);
+  touch-action: manipulation;
+  transition: transform .13s ease, box-shadow .13s ease, background .15s ease, border-color .15s ease;
+}
+.doctor-page .doc-jar-card:hover {
+  transform: translateY(-2px);
+  background: #FEF6E8;
+  box-shadow: 0 6px 0 rgba(42, 21, 12, .24);
+}
+.doctor-page .doc-jar-card.is-on {
+  background: linear-gradient(180deg, #E8F6E5 0%, #D5ECCF 100%);
+  border-color: #2E6B38;
+  box-shadow: 0 0 0 3px rgba(96, 168, 102, .36), 0 4px 0 var(--line);
+}
+.doctor-page .doc-jar-kbd {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  font-size: .64rem;
+  font-weight: 900;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #F4E6CF;
+  border: 1.5px solid var(--line);
+  color: #3A2418;
+}
+.doctor-page .doc-jar-check {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #FFFDF8;
+  display: grid;
+  place-items: center;
+  font-size: .74rem;
+  font-weight: 900;
+  color: transparent;
+}
+.doctor-page .doc-jar-card.is-on .doc-jar-check {
+  background: #4E9A5A;
+  color: #FFFDF8;
+}
+.doctor-page .doc-bottle-svg {
+  width: 64px;
+  height: 76px;
+  display: block;
+  filter: drop-shadow(0 3px 4px rgba(42, 21, 12, .16));
+}
+.doctor-page .doc-jar-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .94rem;
+  line-height: 1.15;
+  text-transform: capitalize;
+  color: #3A2418;
+}
+.doctor-page .doc-jar-note {
+  font-size: .72rem;
+  font-weight: 700;
+  color: #7A543E;
+}
+.doctor-page .doc-opium-bubble {
+  margin-top: 2px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 11px;
+  background: var(--pvio-t);
+  border: 1.5px solid rgba(42, 21, 12, .35);
+  font-size: .76rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #3A2418;
+}
+.doctor-page .doc-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed rgba(42, 21, 12, .22);
+}
+.doctor-page .doc-tray-slots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.doctor-page .doc-slot-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(42, 21, 12, .4);
+  background: rgba(255, 253, 248, .7);
+  font-size: .76rem;
+  font-weight: 800;
+  color: #7A543E;
+}
+.doctor-page .doc-slot-chip.is-filled {
+  border-style: solid;
+  border-color: var(--line);
+  background: #DFF0D8;
+  color: #274D2C;
+  text-transform: capitalize;
+}
+.doctor-page .doc-msg {
+  min-height: 1.3em;
+  margin: 8px 0 0;
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: .96rem;
+  font-weight: 700;
+  color: #8E2C36;
+}
+.doctor-page .doc-msg.is-good { color: #2E6B38; }
+
+/* ---------- interactive pestle workbench ---------- */
+.doctor-page .doc-pestle-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, .95fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: center;
+}
+.doctor-page .doc-mortar-btn {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  border-radius: 18px;
+  border: 2.5px solid var(--line);
+  background: radial-gradient(circle at 50% 42%, #FFF9EE 0%, #EAD6B6 100%);
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(42, 21, 12, .24);
+  touch-action: manipulation;
+  transition: transform .1s ease;
+}
+.doctor-page .doc-mortar-btn:active { transform: translateY(2px); }
+.doctor-page .doc-mortar-canvas {
+  display: block;
+  width: 100%;
+  height: 210px;
+}
+.doctor-page .doc-grind-meter {
+  height: 18px;
+  border-radius: 999px;
+  border: 2.5px solid var(--line);
+  background: #E8D5B7;
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.doctor-page .doc-grind-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7BAE7F, #DFAE5F);
+  transition: width .16s ease;
+}
+.doctor-page .doc-grind-fill.is-tainted {
+  background: linear-gradient(90deg, #9C6EC9, #D87FA2);
+}
+
+/* ---------- results & Orion.flow compatibility ---------- */
+.doctor-page .doc-res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.doctor-page .doc-res-tile {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .45);
+  border-radius: 13px;
+  padding: 8px 9px;
+  text-align: center;
+}
+.doctor-page .doc-res-tile b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: #3A2418;
+}
+.doctor-page .doc-res-tile span {
+  font-size: .64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #7A543E;
+}
+.doctor-page .doc-recap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.doctor-page .doc-recap-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+.doctor-page .doc-recap-chip.is-good { background: #DFF0D8; color: #244C28; }
+.doctor-page .doc-recap-chip.is-bad { background: #F5D4E2; color: #6B2038; }
+
+.doctor-page .bq-stage.bq-react {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F7E8D0 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  max-width: none;
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .25);
+}
+.doctor-page .bq-stage.bq-react .section-title,
+.doctor-page .bq-stage.bq-react .about { color: #3A2418; }
+.doctor-page .bq-stage.bq-react .bq-gossip { color: #6B2A3E; font-size: 1.12rem; margin: 8px 0 12px; }
+.doctor-page .bq-stage.bq-react .bq-echo { color: #2E5A36; font-weight: 700; margin-top: 8px; }
+.doctor-page .bq-stage.bq-react .bq-opt { background: var(--pblue); color: #3A2418; }
+.doctor-page .bq-stage.bq-react .bq-opt:hover { background: var(--pblue-d); }
+.doctor-page .bq-stage.bq-react .bq-opt.is-on { background: #F9D3DD; color: #3A2418; }
+
+/* ---------- how-to-play modal ---------- */
+.doctor-page .doc-help-back {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(28, 15, 8, .64);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.doctor-page .doc-help-box {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #FFF9EE 0%, #F6E6CD 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 8px 0 rgba(24, 12, 6, .35), 0 24px 44px rgba(0, 0, 0, .4);
+}
+.doctor-page .doc-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--pvio);
+  color: #3A2418;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+}
+.doctor-page .doc-help-list {
+  margin: 10px 0 12px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: .9rem;
+  color: #4B2A23;
+}
+
+/* ---------- responsive down to 390px phones ---------- */
+@media (max-width: 860px) {
+  .doctor-page .doc-intro-grid,
+  .doctor-page .doc-pestle-grid {
+    grid-template-columns: 1fr;
+  }
+  .doctor-page .doc-jars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .doctor-page .game-card {
+    padding: 12px 11px 16px;
+  }
+  .doctor-page .doc-tool-btn {
+    min-height: 40px;
+  }
+  .doctor-page .doc-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .doctor-page .doc-hud-tile {
+    padding: 6px 8px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .doctor-page .doc-help-box {
+    max-height: calc(100dvh - 24px);
+    padding: 18px 16px 16px;
+  }
+  .doctor-page .doc-parchment,
+  .doctor-page .doc-shelf-deck,
+  .doctor-page .bq-stage.bq-react {
+    padding: 13px 12px;
+    border-radius: 15px;
+  }
+  .doctor-page .doc-rule-cards {
+    grid-template-columns: 1fr;
+  }
+  .doctor-page .doc-jars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .doctor-page .doc-jar-card {
+    padding: 10px 7px 9px;
+  }
+  .doctor-page .doc-bottle-svg {
+    width: 52px;
+    height: 62px;
+  }
+  .doctor-page .doc-jar-kbd { display: none; }
+  .doctor-page .doc-stage-canvas { height: 112px; }
+  .doctor-page .doc-res-grid {
+    grid-template-columns: 1fr;
+  }
+  .doctor-page .bq-scene {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .doctor-page .bq-reactions,
+  .doctor-page .btn-row {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctor-page .doc-jar-card,
+  .doctor-page .doc-mortar-btn,
+  .doctor-page .doc-grind-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body data-page="doctor" data-place="doctor">
+<header id="site-header"></header>
+
+<main class="page doctor-page">
+  <div class="crumbs"><a href="town.html?place=doctor">← The Doctor's Office</a></div>
+
+  <div class="page-head">
+    <h1>Wendy's pharmacy</h1>
+    <span class="hand">Opium lies about every jar — do the opposite of what he says</span>
+  </div>
+
+  <section class="game-card card stitched" aria-label="Wendy's pharmacy minigame">
+    <div id="doc-game" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/doctor.js?v=202"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roots &amp; songs — The Town of Nowhere</title>
+<meta name="description" content="Iris is teaching the roots a new song">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+</head>
+<body data-page="mg" data-place="ancient-tree">
+<header id="site-header"></header>
+
+<main class="page mg-page">
+  <div class="crumbs"><a href="town.html?place=mermaid-lake">← Mermaid Lake</a></div>
+
+  <div class="page-head">
+    <h1>Roots &amp; songs</h1>
+    <span class="hand">Iris sings, Quinn steadies the board, Icy freezes what she doesn’t like — repeat the song</span>
+  </div>
+
+  <section class="game-card card stitched">
+    <div id="gm-root" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=202"></script>
+<script src="js/mg.js?v=202"></script>
+<script>
+MG.start('#gm-root', {
+ "theme": "roots",
+ "place": "Mermaid Lake",
+ "lead": "iris",
+ "intro": {
+  "head": "Iris is teaching the roots a new song",
+  "paras": [
+   "Iris is the Titan of Nature and Rebirth, and she is found at Mermaid Lake, where Linette and Anika come to learn from her.",
+   "Here the roots, leaves and stones hum along to whatever she sings. <b>Watch the song</b> — then <b>sing it back</b> in the same order.",
+   "Her sister Icy freezes a few tiles she doesn’t like the look of, and Quinn steadies the board with her pink hands of magic. The frozen tiles won’t make a sound."
+  ],
+  "hand": "“Listen to the roots,” Iris says. “They’re better at this than most people.”",
+  "btn": "Stand by the water"
+ },
+ "build": [
+  {
+   "type": "sequence",
+   "badge": "verse 1 of 4",
+   "prompt": "Repeat the song the roots sing",
+   "note": "Iris hums a note. The lake hums back.",
+   "tiles": [
+    {
+     "label": "root",
+     "color": "#C9B4A0"
+    },
+    {
+     "label": "leaf",
+     "color": "#BFDCC4"
+    },
+    {
+     "label": "stone",
+     "color": "#D9D6D0"
+    },
+    {
+     "label": "lily",
+     "color": "#F3D6DC"
+    },
+    {
+     "label": "reed",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "bud",
+     "color": "#F5D69C"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    0,
+    1,
+    2
+   ],
+   "showMs": 600,
+   "watch": "Listen to the song…",
+   "go": "Sing it back.",
+   "okMsg": "The roots hum in tune.",
+   "badMsg": "A wrong note — the roots fall quiet."
+  },
+  {
+   "type": "sequence",
+   "badge": "verse 2 of 4",
+   "prompt": "Four notes now",
+   "note": "Icy’s breath frosts two tiles.",
+   "tiles": [
+    {
+     "label": "root",
+     "color": "#C9B4A0"
+    },
+    {
+     "label": "leaf",
+     "color": "#BFDCC4"
+    },
+    {
+     "label": "stone",
+     "color": "#D9D6D0"
+    },
+    {
+     "label": "lily",
+     "color": "#F3D6DC"
+    },
+    {
+     "label": "reed",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "bud",
+     "color": "#F5D69C"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    3,
+    4,
+    5,
+    0
+   ],
+   "showMs": 580,
+   "freeze": 1,
+   "watch": "Listen…",
+   "go": "Sing it back.",
+   "okMsg": "Iris smiles. The reeds sway.",
+   "badMsg": "Wrong note."
+  },
+  {
+   "type": "sequence",
+   "badge": "verse 3 of 4",
+   "prompt": "Four notes, with more ice",
+   "note": "Quinn plants her feet and steadies the board.",
+   "tiles": [
+    {
+     "label": "root",
+     "color": "#C9B4A0"
+    },
+    {
+     "label": "leaf",
+     "color": "#BFDCC4"
+    },
+    {
+     "label": "stone",
+     "color": "#D9D6D0"
+    },
+    {
+     "label": "lily",
+     "color": "#F3D6DC"
+    },
+    {
+     "label": "reed",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "bud",
+     "color": "#F5D69C"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    2,
+    4,
+    0,
+    5
+   ],
+   "showMs": 560,
+   "freeze": 2,
+   "watch": "Listen…",
+   "go": "Sing it back.",
+   "okMsg": "“Beautiful,” Iris says.",
+   "badMsg": "The note cracks like ice."
+  },
+  {
+   "type": "sequence",
+   "badge": "verse 4 of 4",
+   "prompt": "Five notes for the last verse",
+   "note": "Everything that can hum, hums.",
+   "tiles": [
+    {
+     "label": "root",
+     "color": "#C9B4A0"
+    },
+    {
+     "label": "leaf",
+     "color": "#BFDCC4"
+    },
+    {
+     "label": "stone",
+     "color": "#D9D6D0"
+    },
+    {
+     "label": "lily",
+     "color": "#F3D6DC"
+    },
+    {
+     "label": "reed",
+     "color": "#DCE6C8"
+    },
+    {
+     "label": "bud",
+     "color": "#F5D69C"
+    }
+   ],
+   "cols": 3,
+   "seq": [
+    5,
+    3,
+    1,
+    0,
+    2
+   ],
+   "showMs": 540,
+   "freeze": 1,
+   "watch": "Listen…",
+   "go": "Sing it back.",
+   "okMsg": "The whole lake answers.",
+   "badMsg": "Almost. The last note slipped."
+  }
+ ],
+ "outro": {
+  "head": "The song settles into the water",
+  "text": "Quinn wipes frost off the stones and Icy pretends not to care.",
+  "btn": "Collect $18"
+ },
+ "reward": {
+  "amount": 18,
+  "lead": "iris",
+  "friends": [
+   [
+    "icy",
+    1
+   ],
+   [
+    "quinn",
+    1
+   ],
+   [
+    "iris",
+    1
+   ]
+  ],
+  "head": "Iris gives you the coins, and the lake gives you a little ripple.",
+  "line": "“Not bad,” says Icy. “The ice didn’t fool you,” says Quinn. “Come and sing again,” says Iris.",
+  "back": "character.html?id=iris",
+  "backLabel": "Back to Iris"
+ }
+});
+</script>
+</body>
+</html>

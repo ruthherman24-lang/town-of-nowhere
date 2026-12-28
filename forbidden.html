@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The forbidden section — The Town of Nowhere</title>
+<meta name="description" content="Blake's night mission: sneak past Talia into the Forbidden section of the library, stay behind the book piles while she is awake, hold RUN while she sleeps, find the humming book — and get paid $100 at the Triplets Mansion.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=260">
+<style>
+/* ============================================================
+   THE FORBIDDEN SECTION — Blake's night library heist (scoped)
+   Strictly scoped under .forbidden-page so no other page is affected.
+   ============================================================ */
+.forbidden-page .game-card {
+  padding: 18px 20px 22px;
+  overflow: visible;
+}
+
+.forbidden-page .fb-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- top utility bar ---------- */
+.forbidden-page .fb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+.forbidden-page .fb-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(40, 22, 12, .28);
+}
+.forbidden-page .fb-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1.5px solid var(--line);
+  flex: none;
+}
+.forbidden-page .fb-status-pill.is-sleep .fb-status-dot { background: #9FD99A; }
+.forbidden-page .fb-status-pill.is-awake .fb-status-dot { background: #F07B8B; }
+.forbidden-page .fb-status-pill.is-done .fb-status-dot { background: #F5CE62; }
+
+.forbidden-page .fb-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.forbidden-page .fb-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--pblue);
+  color: var(--pastel-ink, #3A2418);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: .78rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line);
+  touch-action: manipulation;
+  transition: transform .12s ease, background .15s ease, box-shadow .12s ease;
+}
+.forbidden-page .fb-tool-btn:hover { background: var(--pblue-d); transform: translateY(-1px); }
+.forbidden-page .fb-tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.forbidden-page .fb-tool-btn[aria-pressed="true"] { background: var(--pvio); }
+.forbidden-page .fb-tool-btn:focus-visible,
+.forbidden-page .fb-pad:focus-visible,
+.forbidden-page .fb-tome:focus-visible,
+.forbidden-page .fb-close-btn:focus-visible,
+.forbidden-page .btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- 4-tile HUD ---------- */
+.forbidden-page .fb-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.forbidden-page .fb-hud-tile {
+  background: var(--paper);
+  border: 2px solid rgba(40, 22, 12, .62);
+  border-radius: 14px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 232, 200, .07);
+}
+.forbidden-page .fb-hud-label {
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.forbidden-page .fb-hud-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.forbidden-page .fb-hud-sub {
+  font-size: .65rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.forbidden-page .fb-pips {
+  display: inline-flex;
+  gap: 4px;
+}
+.forbidden-page .fb-pip {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 240, 214, .18);
+}
+.forbidden-page .fb-pip.is-done { background: #9FD99A; }
+.forbidden-page .fb-pip.is-now { background: #F5CE62; }
+
+/* ---------- cream parchment card ---------- */
+.forbidden-page .fb-parchment {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F7E8D0 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .25);
+}
+.forbidden-page .fb-parchment h2,
+.forbidden-page .fb-parchment h3 { color: #3A2418; }
+.forbidden-page .fb-parchment .about { color: #4B2A23; font-size: .95rem; margin: 8px 0; }
+.forbidden-page .fb-parchment .hand { color: #6E3422; }
+
+/* ---------- intro grid ---------- */
+.forbidden-page .fb-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(210px, .82fr);
+  gap: 18px;
+  align-items: center;
+}
+.forbidden-page .fb-blake-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #E3DCF5 0%, #CFC3EB 100%);
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 12px 12px;
+  text-align: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6);
+}
+.forbidden-page .fb-blake-frame {
+  width: 112px;
+  height: 122px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--line);
+  background: #FFF9EE;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+}
+.forbidden-page .fb-blake-frame img,
+.forbidden-page .fb-blake-frame svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.forbidden-page .fb-quote {
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.32;
+  color: #352452;
+  margin: 0;
+}
+.forbidden-page .fb-rule-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.forbidden-page .fb-rule-card {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .38);
+  border-radius: 14px;
+  padding: 9px 10px;
+  font-size: .8rem;
+  line-height: 1.35;
+  color: #4B2A23;
+}
+.forbidden-page .fb-rule-card b {
+  display: block;
+  font-size: .84rem;
+  color: #3A2418;
+  margin-bottom: 2px;
+}
+.forbidden-page .fb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.forbidden-page .fb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFDF8;
+  color: #3A2418;
+  font-size: .74rem;
+  font-weight: 800;
+}
+.forbidden-page .fb-pill.is-gold { background: #FBE6A2; }
+.forbidden-page .fb-pill.is-friend { background: var(--pblue); }
+.forbidden-page .fb-pill.is-night { background: var(--pvio); }
+
+/* ============================================================
+   60FPS MIDNIGHT LIBRARY CANVAS STAGE
+   ============================================================ */
+.forbidden-page .fb-viewport {
+  position: relative;
+  border: 2.5px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1B182E;
+  box-shadow: 0 5px 0 rgba(40, 22, 12, .32);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.forbidden-page .fb-viewport.is-shake {
+  animation: fbShake .36s ease;
+}
+.forbidden-page .fb-canvas {
+  display: block;
+  width: 100%;
+  height: 272px;
+}
+.forbidden-page .fb-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .82rem;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(20, 10, 6, .4);
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+}
+.forbidden-page .fb-banner.is-awake {
+  background: #FCE0E4;
+  color: #5C1A24;
+}
+.forbidden-page .fb-banner.is-sleep {
+  background: #DFF3DC;
+  color: #1D4B24;
+}
+.forbidden-page .fb-banner-time {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(42, 21, 12, .12);
+  font-size: .74rem;
+}
+
+/* Talia portrait badge anchored over her desk */
+.forbidden-page .fb-talia-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 48px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+}
+.forbidden-page .fb-talia-pic {
+  width: 50px;
+  height: 54px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  background: #2C223D;
+  box-shadow: 0 3px 0 rgba(16, 8, 6, .45);
+  transition: filter .2s ease, transform .2s ease;
+}
+.forbidden-page .fb-talia-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.forbidden-page .fb-talia-badge.is-sleep .fb-talia-pic {
+  filter: brightness(.72) saturate(.8);
+  transform: translateY(3px) rotate(-4deg);
+}
+.forbidden-page .fb-talia-chip {
+  font-size: .64rem;
+  font-weight: 900;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFF9EE;
+  color: #3A2418;
+}
+
+/* bars below canvas */
+.forbidden-page .fb-meters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #FFF9EE 0%, #F5E4C8 100%);
+  border-top: 2.5px solid var(--line);
+  color: #3A2418;
+}
+.forbidden-page .fb-meter-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6B4433;
+  margin-bottom: 4px;
+}
+.forbidden-page .fb-bar {
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #E8D5B8;
+  overflow: hidden;
+}
+.forbidden-page .fb-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6EB67A, #EBB84D);
+}
+.forbidden-page .fb-bar-fill.is-danger {
+  background: linear-gradient(90deg, #E88B5A, #D94856);
+}
+
+/* big tactile hold pads */
+.forbidden-page .fb-control-deck {
+  background: linear-gradient(180deg, #FFF9EE 0%, #F7E8D0 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 0 rgba(40, 22, 12, .22);
+}
+.forbidden-page .fb-pads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.forbidden-page .fb-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 76px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 2.5px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.04rem;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  box-shadow: 0 5px 0 var(--line);
+  transition: transform .08s ease, box-shadow .08s ease, background .15s ease, opacity .15s ease;
+}
+.forbidden-page .fb-pad small {
+  font-family: var(--font-body);
+  font-size: .72rem;
+  font-weight: 700;
+  opacity: .85;
+}
+.forbidden-page .fb-pad-crouch {
+  background: var(--pvio);
+  color: #2E1F47;
+}
+.forbidden-page .fb-pad-run {
+  background: #C7E8C2;
+  color: #1D4522;
+}
+.forbidden-page .fb-pad-run:disabled {
+  opacity: .52;
+  cursor: not-allowed;
+  filter: grayscale(.25);
+}
+.forbidden-page .fb-pad.is-hold {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--line);
+  outline: 3px solid var(--gold);
+}
+.forbidden-page .fb-msg {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: .98rem;
+  font-weight: 700;
+  color: #7A2E24;
+}
+
+/* ============================================================
+   THE FORBIDDEN SHELF — 16 arcane tomes + harmonic hum
+   ============================================================ */
+.forbidden-page .fb-books-case {
+  position: relative;
+  border: 2.5px solid var(--line);
+  border-radius: 20px;
+  padding: 16px 14px 18px;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(243, 194, 77, .14), transparent 55%),
+    linear-gradient(180deg, #332018 0%, #241612 100%);
+  box-shadow: inset 0 4px 18px rgba(0, 0, 0, .45), 0 5px 0 rgba(40, 22, 12, .28);
+}
+.forbidden-page .fb-books-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px 7px;
+  align-items: end;
+}
+.forbidden-page .fb-tome {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  height: 126px;
+  touch-action: manipulation;
+  transition: transform .16s cubic-bezier(.2, 1.35, .5, 1);
+}
+.forbidden-page .fb-tome:hover,
+.forbidden-page .fb-tome:focus-visible {
+  transform: translateY(-9px);
+}
+.forbidden-page .fb-tome.is-wrong {
+  animation: fbShake .34s ease;
+}
+.forbidden-page .fb-spine {
+  position: relative;
+  width: 100%;
+  border-radius: 6px 6px 3px 3px;
+  border: 2px solid #1E0F0A;
+  box-shadow: inset 4px 0 0 rgba(255, 255, 255, .16), inset -4px 0 0 rgba(0, 0, 0, .26), 0 4px 8px rgba(0, 0, 0, .38);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 4px;
+  color: #FFF7E4;
+}
+.forbidden-page .fb-spine-band {
+  width: 72%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(248, 222, 146, .75);
+}
+.forbidden-page .fb-spine-glyph {
+  font-size: .95rem;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+}
+.forbidden-page .fb-tome.is-glow .fb-spine {
+  box-shadow: 0 0 14px rgba(178, 152, 245, .68), inset 4px 0 0 rgba(255, 255, 255, .24);
+}
+.forbidden-page .fb-tome.is-hum .fb-spine {
+  box-shadow: 0 0 18px rgba(252, 212, 102, .9), 0 0 32px rgba(248, 180, 96, .45), inset 4px 0 0 rgba(255, 250, 220, .35);
+  animation: fbHumPulse 1.35s ease-in-out infinite;
+}
+.forbidden-page .fb-hum-waves {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 18px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FCE38A;
+  font-size: .78rem;
+  font-weight: 900;
+  text-shadow: 0 0 8px rgba(252, 227, 138, .9);
+  animation: fbWaveFloat 1.35s ease-in-out infinite;
+}
+.forbidden-page .fb-shelf-plank {
+  margin-top: 6px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #8A5833, #5C381E);
+  border: 2px solid #1E0F0A;
+}
+.forbidden-page .fb-inspect-bar {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFF9EE 0%, #F5E4C8 100%);
+  border: 2px solid var(--line);
+  color: #3A2418;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.forbidden-page .fb-inspect-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .95rem;
+}
+.forbidden-page .fb-inspect-sense {
+  font-size: .82rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--pblue);
+  color: #3A2418;
+}
+.forbidden-page .fb-inspect-sense.is-hum {
+  background: #FBE6A2;
+}
+
+/* ---------- results stats ---------- */
+.forbidden-page .fb-res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.forbidden-page .fb-res-tile {
+  background: #FFFDF8;
+  border: 2px solid rgba(42, 21, 12, .45);
+  border-radius: 13px;
+  padding: 8px 9px;
+  text-align: center;
+}
+.forbidden-page .fb-res-tile b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: #3A2418;
+}
+.forbidden-page .fb-res-tile span {
+  font-size: .64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #7A543E;
+}
+
+/* ---------- how-to-play modal ---------- */
+.forbidden-page .fb-help-back {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(20, 12, 24, .68);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.forbidden-page .fb-help-box {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #FFF9EE 0%, #F6E6CD 100%);
+  color: #3A2418;
+  border: 2.5px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 8px 0 rgba(24, 12, 6, .35), 0 24px 44px rgba(0, 0, 0, .4);
+}
+.forbidden-page .fb-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--pvio);
+  color: #3A2418;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+}
+.forbidden-page .fb-help-list {
+  margin: 10px 0 12px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: .9rem;
+  color: #4B2A23;
+}
+
+@keyframes fbShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  45% { transform: translateX(7px); }
+  70% { transform: translateX(-4px); }
+}
+@keyframes fbHumPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.03); }
+}
+@keyframes fbWaveFloat {
+  0%, 100% { opacity: .65; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+}
+
+/* ---------- responsive down to 390px phones ---------- */
+@media (max-width: 860px) {
+  .forbidden-page .fb-intro-grid {
+    grid-template-columns: 1fr;
+  }
+  .forbidden-page .fb-books-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .forbidden-page .game-card {
+    padding: 12px 11px 16px;
+  }
+  .forbidden-page .fb-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .forbidden-page .fb-hud-tile {
+    padding: 6px 8px;
+    border-radius: 12px;
+  }
+  .forbidden-page .fb-parchment,
+  .forbidden-page .fb-control-deck {
+    padding: 13px 12px;
+    border-radius: 15px;
+  }
+  .forbidden-page .fb-rule-cards,
+  .forbidden-page .fb-meters,
+  .forbidden-page .fb-res-grid {
+    grid-template-columns: 1fr;
+  }
+  .forbidden-page .fb-canvas {
+    height: 224px;
+  }
+  .forbidden-page .fb-talia-pic {
+    width: 40px;
+    height: 44px;
+  }
+  .forbidden-page .fb-banner {
+    font-size: .72rem;
+    padding: 4px 10px;
+  }
+  .forbidden-page .fb-pad {
+    min-height: 70px;
+    font-size: .92rem;
+    padding: 10px 8px;
+  }
+  .forbidden-page .fb-tome {
+    height: 108px;
+  }
+  .forbidden-page .bq-scene {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .forbidden-page .btn-row {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forbidden-page .fb-viewport,
+  .forbidden-page .fb-tome,
+  .forbidden-page .fb-tome.is-hum .fb-spine,
+  .forbidden-page .fb-hum-waves,
+  .forbidden-page .fb-talia-pic {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body data-page="forbidden" data-place="library">
+<header id="site-header"></header>
+
+<main class="page forbidden-page">
+  <div class="crumbs"><a href="town.html?place=library">← The Library</a></div>
+
+  <div class="page-head">
+    <h1>The forbidden section</h1>
+    <span class="hand">Blake's night mission — run when Talia sleeps, stay behind the books when she wakes</span>
+  </div>
+
+  <section class="game-card card stitched" aria-label="The forbidden section minigame">
+    <div id="fb-game" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js?v=206"></script>
+<script src="js/app.js?v=227"></script>
+<script src="js/orion.js?v=204"></script>
+<script src="js/forbidden.js?v=204"></script>
+</body>
+</html>
