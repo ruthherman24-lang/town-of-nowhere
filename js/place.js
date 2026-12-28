@@ -123,8 +123,8 @@
   };
   const SCHOOL_UNIFORM = ['anika', 'linette'];
   const cutoutOf = (id) => {
-    if (s.id === 'school' && SCHOOL_UNIFORM.includes(id)) return `assets/cutouts/${id}-school.webp?v=261`;
-    return `assets/cutouts/${id}${isActivator(id) ? '-full' : ''}.webp?v=261`;
+    if (s.id === 'school' && SCHOOL_UNIFORM.includes(id)) return `assets/cutouts/${id}-school.webp?v=262`;
+    return `assets/cutouts/${id}${isActivator(id) ? '-full' : ''}.webp?v=262`;
   };
 
   function pickWeighted(list, k) {

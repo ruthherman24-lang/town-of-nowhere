@@ -52,7 +52,7 @@ const SPOTS = [
     desc:'A dress studio: mannequins in blue gowns, one oval mirror, a sewing table and a BARBIE\'S BOUTIQUE banner. Barbie owns the boutique — it is in her house, and her dad Poe lives there with her.',
     game:{ href:'boutique.html', label:'Play: Tailor an outfit' } },
   { id:'my-house', name:'My House', x:58, y:33, kind:'home', player:true,
-    arts:['assets/places/my-house-downstairs.jpg', 'assets/places/my-house-upstairs.jpg'],
+    arts:['assets/places/my-house-downstairs.jpg', 'assets/places/my-house-upstairs-2.jpg'],
     desc:'Your own little house by the fountain. You can see the fountain from the upstairs window.' },
   { id:'school', name:'School', x:69.5, y:34, kind:'civic', games:[{ href:'hallpass.html', label:"Play: Hall pass" }, { href:'recess.html', label:"Play: The bucket drop" }, { href:'quiz.html', label:"Play: Magical science" }], art:'assets/places/school.jpg',
     desc:'One big vaulted classroom with a CLASSROOM banner, rows of desks and a blackboard. Sirius teaches here, Prof Figg is the principal, and Anika, Linette, Anthony, Jin, Chris and Jason all study at the same desks.' },
