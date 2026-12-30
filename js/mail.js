@@ -85,6 +85,7 @@
     { id: 'town-hall',     name: 'Town Hall',     price: '50¢', img: 'assets/stamps/town-hall.png' },
   ];
   const stampById = Object.fromEntries(STAMPS.map(s => [s.id, s]));
+  const ROUND_SIZE = 8;   /* Ruth: 8 people per round, mixed fresh every playthrough */
 
   /* ---------------- Nowhere stationery: 12 decorative envelopes ---------------- */
   const ENVELOPES = [
@@ -363,7 +364,7 @@
 
   /* ---------------- shell chrome: topbar + HUD + help ---------------- */
   function shellHTML(statusText, statusClass, bodyHTML, showHud = true) {
-    const total = state.letters.length || 42;
+    const total = state.letters.length || ROUND_SIZE;
     const pct = Math.round((Math.min(state.idx, total) / total) * 100);
     const hud = showHud ? `
       <div class="co-hud" aria-label="Mail round progress">
@@ -411,10 +412,10 @@
           <button class="co-close-btn" type="button" id="co-help-close" aria-label="Close help">✕</button>
           <h2 id="co-help-title" class="section-title">How to play · Corey's Mail Round</h2>
           <ol class="co-help-list">
-            <li><b>42 letters, 3 quiet steps each:</b> Choose one of the 12 decorative envelopes and fold the letter into it → press a Nowhere Post stamp onto the corner → pick the right address cubby.</li>
+            <li><b>8 letters, 3 quiet steps each:</b> Choose one of the 12 decorative envelopes and fold the letter into it → press a Nowhere Post stamp onto the corner → pick the right address cubby.</li>
             <li><b>No address hints:</b> The envelope won't tell you where to send it — look at who the letter is for and choose the right cubby from the three options!</li>
             <li><b>Envelope preferences:</b> Some people have a favorite envelope. Give them theirs and they'll love it — <b>+1% friendship</b> with them!</li>
-            <li><b>Finish all 42 letters:</b> Visit Orion at the Town Hall to collect <b>$56</b>, then report back to Corey for <b>+1% friendship</b>.</li>
+            <li><b>Finish all 8 letters:</b> Visit Orion at the Town Hall to collect <b>$56</b>, then report back to Corey for <b>+1% friendship</b>.</li>
           </ol>
           <div class="co-kbd-row">
             <span class="co-kbd-pill">Space / Enter : Envelope &amp; Stamp</span>
@@ -457,7 +458,7 @@
 
   /* ---------------- start round ---------------- */
   function newRound() {
-    state.letters = shuffle(CHARACTERS.map(c => ({ id: c.id, name: c.name, addr: addressOf(c) })));
+    state.letters = shuffle(CHARACTERS.map(c => ({ id: c.id, name: c.name, addr: addressOf(c) }))).slice(0, ROUND_SIZE);
     state.idx = 0;
     state.step = 'envelope';
     state.mistakes = 0;
@@ -642,7 +643,7 @@
 
   /* ---------------- DONE → TOWN HALL ($56) → COREY (+1% + trackPlay) ---------------- */
   function mailRank() {
-    if (state.mistakes === 0) return { badge: '★ Master Lighthouse Postman', note: 'Forty-two out of forty-two without a single slip.' };
+    if (state.mistakes === 0) return { badge: '★ Master Lighthouse Postman', note: 'Eight out of eight without a single slip.' };
     if (state.mistakes <= 3) return { badge: '✦ Swift Courier of Nowhere', note: 'Clean, calm, and ready before nightfall.' };
     return { badge: '✉ Steady Lantern Hand', note: 'Every last letter found its proper cubby.' };
   }
@@ -651,7 +652,7 @@
     stopCanvas();
     SFX.done();
     const rk = mailRank();
-    const total = state.letters.length || 42;
+    const total = state.letters.length || ROUND_SIZE;
     const body = `
       <div class="co-parchment">
         <span class="co-ribbon" style="background:#FBE6A2">${esc(rk.badge)}</span>
@@ -669,7 +670,7 @@
         </div>
       </div>`;
 
-    root.innerHTML = shellHTML('All 42 Sorted!', 'is-done', body, false);
+    root.innerHTML = shellHTML(`All ${total} Sorted!`, 'is-done', body, false);
     bindChrome();
     $('#co-hall').addEventListener('click', () => {
       Orion.flow(root, {
@@ -705,7 +706,7 @@
             <div class="co-meta-pills">
               <span class="co-pill is-gold">Your purse: $${getWallet()}</span>
               <span class="co-pill is-blue">Corey Friendship: ${after > 0 ? '+' : ''}${after}%</span>
-              <span class="co-pill is-vio">42 Letters · ${state.mistakes} Mistakes</span>
+              <span class="co-pill is-vio">${state.letters.length || ROUND_SIZE} Letters · ${state.mistakes} Mistakes</span>
             </div>
             <div class="btn-row" style="margin-top:16px">
               <button class="btn primary" type="button" id="co-again">Sort another round</button>
@@ -728,13 +729,13 @@
       <div class="co-parchment">
         <div class="co-intro-grid">
           <div>
-            <span class="co-ribbon">✉ The Lighthouse · 42 Residents</span>
+            <span class="co-ribbon">✉ The Lighthouse · 8 Letters</span>
             <h2 class="section-title">Corey has a quiet favour to ask</h2>
-            <p class="about">The lighthouse desk is piled high with letters — forty-two of them, one for every soul in Nowhere. Corey stands by the sea window with Wizard the Wise perched on his shoulder. “I know what's in all of them,” he says quietly. “But I have a round to walk. Fold, stamp, box. Please.”</p>
+            <p class="about">The lighthouse desk has a short stack of letters today — <b>eight</b> of them, a different mix of neighbours every round. Corey stands by the sea window with Wizard the Wise perched on his shoulder. “I know what's in all of them,” he says quietly. “But I have a round to walk. Fold, stamp, box. Please.”</p>
             <div class="co-rule-cards">
               <div class="co-rule-card"><b>1. Envelope</b>Choose one of the 12 decorative envelopes, then fold the letter into it. Some people have a favorite — matching it earns <b>+1% friendship</b>!</div>
               <div class="co-rule-card"><b>2. Stamp</b>Pick from 12 Nowhere Post stamps and thump it onto the corner.</div>
-              <div class="co-rule-card"><b>3. Right Cubby &amp; $56</b>No address hints — pick the cubby where they live from the 3 options. Finish 42 for <b>$56</b> &amp; <b>+1% Corey friendship</b>.</div>
+              <div class="co-rule-card"><b>3. Right Cubby &amp; $56</b>No address hints — pick the cubby where they live from the 3 options. Finish all 8 for <b>$56</b> &amp; <b>+1% Corey friendship</b>.</div>
             </div>
             <div class="btn-row">
               <button class="btn primary" type="button" id="co-start">Start the round ${arrowIcon()}</button>
