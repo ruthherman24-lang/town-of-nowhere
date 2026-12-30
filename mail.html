@@ -6,7 +6,7 @@
 <title>Corey's mail round — The Town of Nowhere</title>
 <meta name="description" content="The Lighthouse minigame: sort all 42 letters — fold each into an envelope, stamp it, drop it in the right box. Collect $56 from Orion, then tell Corey (+1% friendship).">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=263">
+<link rel="stylesheet" href="css/style.css?v=264">
 <style>
 /* ============================================================
    COREY'S MAIL ROUND — scoped twilight lighthouse post polish
@@ -448,6 +448,10 @@
   animation: co-stamp-thump .22s cubic-bezier(.2, 1.4, .5, 1);
 }
 .mail-page .co-stamp-slot svg { width: 60px; height: 68px; display: block; }
+.mail-page .co-stamp-slot { width: 78px; height: 82px; }
+.mail-page .co-stamp-slot .co-stamp-art { width: 74px; height: 76px; position: relative; display: block; }
+.mail-page .co-stamp-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mail-page .co-stamp-cancel { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .mail-page .co-addr-strip {
   margin-top: 12px;
@@ -513,6 +517,31 @@
   color: #3A2418;
 }
 .mail-page .co-stamp-choice svg { width: 22px; height: 26px; display: block; }
+.mail-page .co-stamp-choice .co-stamp-art { width: 28px; height: 30px; display: block; position: relative; }
+.mail-page .co-stamp-choice .co-stamp-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mail-page .co-stamp-tray {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+  width: 100%;
+  max-width: 320px;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+.mail-page .co-stamp-choice {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  min-width: 0;
+  min-height: 46px;
+  text-align: left;
+  font-size: .72rem;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mail-page .co-stamp-choice .co-stamp-art { width: 30px; height: 32px; flex: none; }
 
 /* ---------- wooden pigeonhole mail boxes ---------- */
 .mail-page .co-cubbies {
@@ -778,6 +807,6 @@
 <script src="js/data.js?v=263"></script>
 <script src="js/app.js?v=263"></script>
 <script src="js/orion.js?v=263"></script>
-<script src="js/mail.js?v=263"></script>
+<script src="js/mail.js?v=264"></script>
 </body>
 </html>

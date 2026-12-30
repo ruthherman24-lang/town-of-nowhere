@@ -69,44 +69,29 @@
     { label: 'a pen-pal dispatch',          style: 'airmail', peek: 'Travelled across two coasts to reach Nowhere.' },
   ];
 
-  /* ---------------- expanded Nowhere Post stamp collection (10 stamps) ---------------- */
+  /* ---------------- Nowhere Post stamp collection (12 illustrated stamps) ---------------- */
   const STAMPS = [
-    { id: 'beacon',   name: 'Lighthouse',   bg: '#2A4369', fg: '#FCE18A', price: '2¢', art: 'tower' },
-    { id: 'fish',     name: 'Pier Fish',    bg: '#3B7A8C', fg: '#F7D27A', price: '3¢', art: 'fish' },
-    { id: 'rose',     name: 'Rosie Rose',   bg: '#9E384E', fg: '#FBE3EB', price: '2¢', art: 'rose' },
-    { id: 'teacup',   name: 'Teacup',       bg: '#B86A42', fg: '#FFF4E0', price: '4¢', art: 'cup' },
-    { id: 'fountain', name: 'Fountain',     bg: '#4C7A68', fg: '#E9F7EE', price: '5¢', art: 'wave' },
-    { id: 'owl',      name: 'Wizard Owl',   bg: '#5B4378', fg: '#F2E5FF', price: '6¢', art: 'owl' },
-    { id: 'moon',     name: 'Crescent',     bg: '#2E2F54', fg: '#FCE39E', price: '3¢', art: 'moon' },
-    { id: 'maple',    name: 'Autumn Leaf',  bg: '#A64E28', fg: '#FDE4BA', price: '2¢', art: 'leaf' },
-    { id: 'star',     name: 'Nowhere Star', bg: '#7A3E52', fg: '#F9D678', price: '5¢', art: 'star' },
-    { id: 'compass',  name: 'Harbour Rose', bg: '#3E5B70', fg: '#E4F2FB', price: '4¢', art: 'star' },
+    { id: 'nowhere-star',  name: 'Nowhere Star',  price: '5¢',  img: 'assets/stamps/nowhere-star.png' },
+    { id: 'nautical-star', name: 'Nautical Star', price: '10¢', img: 'assets/stamps/nautical-star.png' },
+    { id: 'tea',           name: 'Tea',           price: '15¢', img: 'assets/stamps/tea.png' },
+    { id: 'coffee',        name: 'Coffee',        price: '20¢', img: 'assets/stamps/coffee.png' },
+    { id: 'rose',          name: 'Rose',          price: '25¢', img: 'assets/stamps/rose.png' },
+    { id: 'wizard',        name: 'Wizard the Wise', price: '30¢', img: 'assets/stamps/wizard.png' },
+    { id: 'ancient-ruins', name: 'Ancient Ruins', price: '10¢', img: 'assets/stamps/ancient-ruins.png' },
+    { id: 'mermaid-lake',  name: 'Mermaid Lake',  price: '15¢', img: 'assets/stamps/mermaid-lake.png' },
+    { id: 'lighthouse',    name: 'Lighthouse',    price: '25¢', img: 'assets/stamps/lighthouse.png' },
+    { id: 'ancient-tree',  name: 'Ancient Tree',  price: '5¢',  img: 'assets/stamps/ancient-tree.png' },
+    { id: 'bubble-tea',    name: 'Bubble Tea',    price: '20¢', img: 'assets/stamps/bubble-tea.png' },
+    { id: 'town-hall',     name: 'Town Hall',     price: '50¢', img: 'assets/stamps/town-hall.png' },
   ];
   const stampById = Object.fromEntries(STAMPS.map(s => [s.id, s]));
 
   function stampSVG(stampId, postmarked = false) {
     const s = stampById[stampId] || STAMPS[0];
-    let motif = `<path d="M30 18 L33 27 L42 29 L33 32 L30 41 L27 32 L18 29 L27 27 Z" fill="${s.fg}"/>`;
-    if (s.art === 'tower') motif = `<path d="M26 42 L28 21 H32 L34 42 Z" fill="${s.fg}"/><circle cx="30" cy="18" r="3.5" fill="#FFFDF8"/><path d="M16 18 L25 18 M35 18 L44 18" stroke="#FCE18A" stroke-width="2" stroke-linecap="round"/>`;
-    if (s.art === 'fish') motif = `<ellipse cx="28" cy="30" rx="10" ry="6" fill="${s.fg}"/><polygon points="36,30 44,24 44,36" fill="${s.fg}"/><circle cx="23" cy="29" r="1.5" fill="${s.bg}"/>`;
-    if (s.art === 'rose') motif = `<circle cx="30" cy="26" r="8" fill="${s.fg}"/><path d="M30 34 V43" stroke="#9FD99A" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="26" r="3.5" fill="${s.bg}" opacity=".35"/>`;
-    if (s.art === 'cup') motif = `<path d="M20 26 H38 C38 36 34 40 29 40 C24 40 20 36 20 26 Z" fill="${s.fg}"/><path d="M38 28 q5 0 5 4 t-5 4" fill="none" stroke="${s.fg}" stroke-width="2.2"/>`;
-    if (s.art === 'wave') motif = `<path d="M18 38 Q24 20 30 38 Q36 20 42 38" fill="none" stroke="${s.fg}" stroke-width="2.6" stroke-linecap="round"/><circle cx="30" cy="22" r="3" fill="${s.fg}"/>`;
-    if (s.art === 'owl') motif = `<ellipse cx="30" cy="31" rx="9" ry="11" fill="${s.fg}"/><circle cx="26.5" cy="27" r="2.6" fill="${s.bg}"/><circle cx="33.5" cy="27" r="2.6" fill="${s.bg}"/><polygon points="30,30 28,33 32,33" fill="#E89A3C"/>`;
-    if (s.art === 'moon') motif = `<path d="M34 19 A11 11 0 1 0 34 41 A8.5 8.5 0 1 1 34 19 Z" fill="${s.fg}"/>`;
-    if (s.art === 'leaf') motif = `<path d="M30 16 C38 23 39 34 30 41 C21 34 22 23 30 16 Z" fill="${s.fg}"/><path d="M30 20 V43" stroke="${s.bg}" stroke-width="1.6"/>`;
-
     const cancel = postmarked
-      ? `<g opacity=".78" stroke="#2A150C" fill="none"><circle cx="15" cy="52" r="11" stroke-width="1.4"/><path d="M4 46 q10-3 22 0M4 52 q10-3 22 0M4 58 q10-3 22 0" stroke-width="1.1"/></g>`
+      ? `<svg class="co-stamp-cancel" viewBox="0 0 60 68" aria-hidden="true"><g opacity=".8" stroke="#2A150C" fill="none"><circle cx="15" cy="50" r="11" stroke-width="1.4"/><path d="M4 44 q10-3 22 0M4 50 q10-3 22 0M4 56 q10-3 22 0" stroke-width="1.1"/></g></svg>`
       : '';
-
-    return `<svg viewBox="0 0 60 68" aria-hidden="true">
-      <rect x="3" y="3" width="54" height="62" rx="3" fill="#FFFDF6" stroke="#2A150C" stroke-width="2" stroke-dasharray="4 2"/>
-      <rect x="8" y="8" width="44" height="52" rx="2" fill="${s.bg}"/>
-      ${motif}
-      <text x="30" y="55" text-anchor="middle" fill="${s.fg}" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="8">${esc(s.price)} · NOWHERE</text>
-      ${cancel}
-    </svg>`;
+    return `<span class="co-stamp-art" role="img" aria-label="${esc(s.name)} stamp, ${esc(s.price)}"><img src="${esc(s.img)}?v=1" alt="" draggable="false">${cancel}</span>`;
   }
 
   function addressOf(c) {
@@ -319,7 +304,7 @@
     opts: [],
     subject: '',
     letterMeta: null,
-    stampId: 'beacon',
+    stampId: 'nowhere-star',
   };
 
   let helpOpen = false;
@@ -683,7 +668,7 @@
             <p class="about">The lighthouse desk is piled high with letters — forty-two of them, one for every soul in Nowhere. Corey stands by the sea window with Wizard the Wise perched on his shoulder. “I know what's in all of them,” he says quietly. “But I have a round to walk. Fold, stamp, box. Please.”</p>
             <div class="co-rule-cards">
               <div class="co-rule-card"><b>1. Envelope</b>Fold each of the 24 stationery varieties cleanly into its envelope.</div>
-              <div class="co-rule-card"><b>2. Stamp</b>Pick from 10 Nowhere Post stamps and thump it onto the corner.</div>
+              <div class="co-rule-card"><b>2. Stamp</b>Pick from 12 Nowhere Post stamps and thump it onto the corner.</div>
               <div class="co-rule-card"><b>3. Right Box &amp; $56</b>Drop into the right address cubby. Finish 42 for <b>$56</b> &amp; <b>+1% Corey friendship</b>.</div>
             </div>
             <div class="btn-row">
@@ -692,7 +677,7 @@
             <div class="co-meta-pills">
               <span class="co-pill is-gold">Your purse: $${getWallet()}</span>
               <span class="co-pill is-blue">Corey Friendship: ${cf > 0 ? '+' : ''}${cf}%</span>
-              <span class="co-pill is-vio">24 Letter Types · 10 Stamps</span>
+              <span class="co-pill is-vio">24 Letter Types · 12 Stamps</span>
             </div>
           </div>
           <div class="co-corey-hero">
