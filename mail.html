@@ -775,6 +775,105 @@
   .mail-page .co-desk-foot { flex-direction: column; align-items: flex-start; gap: 2px; }
   .mail-page .co-help-box { max-height: calc(100dvh - 24px); padding: 18px 16px 16px; }
 }
+
+/* ---------- choose an envelope (12 decorative stationery frames) ---------- */
+.mail-page .co-envelope-tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 10px;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+.mail-page .co-envelope-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 245, 224, .3);
+  background: rgba(250, 238, 220, .14);
+  color: #F7E8D0;
+  font-size: .7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mail-page .co-envelope-choice img {
+  width: 52px;
+  height: 37px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex: none;
+  display: block;
+}
+.mail-page .co-envelope-choice.is-on {
+  background: #FBE6A2;
+  border-color: var(--line);
+  color: #3A2418;
+}
+.mail-page .co-envelope-card.co-env-skin {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  aspect-ratio: 362 / 259;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.mail-page .co-envelope-card.co-env-skin .co-env-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 0 rgba(16, 10, 8, .3));
+}
+.mail-page .co-envelope-card.co-env-skin .co-flap { display: none; }
+.mail-page .co-envelope-card.co-env-skin .co-env-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 11% 13% 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mail-page .co-envelope-card.co-env-skin .co-env-inner::before {
+  content: '';
+  position: absolute;
+  inset: 8% 10%;
+  background: rgba(255, 251, 244, .82);
+  border-radius: 14px;
+  z-index: -1;
+  box-shadow: inset 0 1px 0 rgba(42, 21, 12, .08);
+}
+.mail-page .co-envelope-card.co-env-skin .co-env-top { gap: 8px; align-items: flex-start; }
+.mail-page .co-envelope-card.co-env-skin .co-recip-face { width: 42px; height: 46px; }
+.mail-page .co-envelope-card.co-env-skin .co-subj-tag { font-size: .58rem; padding: 2px 7px; }
+.mail-page .co-envelope-card.co-env-skin .co-to-line { font-size: .98rem; margin: 2px 0; }
+.mail-page .co-envelope-card.co-env-skin .co-peek-line { font-size: .72rem; line-height: 1.25; margin: 0; }
+.mail-page .co-envelope-card.co-env-skin .co-stamp-slot { width: 62px; height: 66px; }
+.mail-page .co-envelope-card.co-env-skin .co-stamp-slot .co-stamp-art { width: 58px; height: 62px; }
+.mail-page .co-envelope-card.co-env-skin .co-addr-strip {
+  margin-top: 0;
+  padding: 6px 9px;
+  font-size: .68rem;
+  background: rgba(255, 255, 255, .55);
+}
 @media (prefers-reduced-motion: reduce) {
   .mail-page .co-envelope-card,
   .mail-page .co-stamp-slot,
@@ -807,6 +906,6 @@
 <script src="js/data.js?v=263"></script>
 <script src="js/app.js?v=263"></script>
 <script src="js/orion.js?v=263"></script>
-<script src="js/mail.js?v=264"></script>
+<script src="js/mail.js?v=267"></script>
 </body>
 </html>

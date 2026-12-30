@@ -86,6 +86,36 @@
   ];
   const stampById = Object.fromEntries(STAMPS.map(s => [s.id, s]));
 
+  /* ---------------- Nowhere stationery: 12 decorative envelopes ---------------- */
+  const ENVELOPES = [
+    { id: 'rose-frame',       name: 'Rose Frame',       img: 'assets/envelopes/rose-frame.png' },
+    { id: 'lily-pond',        name: 'Lily Pond',        img: 'assets/envelopes/lily-pond.png' },
+    { id: 'nautical-anchors', name: 'Nautical Anchors', img: 'assets/envelopes/nautical-anchors.png' },
+    { id: 'cozy-cats',        name: 'Cozy Cats',        img: 'assets/envelopes/cozy-cats.png' },
+    { id: 'old-books',        name: 'Old Books & Ivy',  img: 'assets/envelopes/old-books.png' },
+    { id: 'autumn-acorns',    name: 'Autumn Acorns',    img: 'assets/envelopes/autumn-acorns.png' },
+    { id: 'starry-night',     name: 'Starry Night',     img: 'assets/envelopes/starry-night.png' },
+    { id: 'wildflowers',      name: 'Wildflowers',      img: 'assets/envelopes/wildflowers.png' },
+    { id: 'clockwork',        name: 'Clockwork',        img: 'assets/envelopes/clockwork.png' },
+    { id: 'tea-cake',         name: 'Tea & Cake',       img: 'assets/envelopes/tea-cake.png' },
+    { id: 'desert-sun',       name: 'Desert Sun',       img: 'assets/envelopes/desert-sun.png' },
+    { id: 'mystic-forest',    name: 'Mystic Forest',    img: 'assets/envelopes/mystic-forest.png' },
+  ];
+  const envelopeById = Object.fromEntries(ENVELOPES.map(e => [e.id, e]));
+
+  /* some residents have a favorite envelope — matching it earns +1% friendship */
+  const ENV_FAV = {
+    'rosie': 'rose-frame', 'angel': 'wildflowers', 'wendy': 'wildflowers', 'barbie': 'cozy-cats',
+    'maggie': 'tea-cake', 'nyx': 'starry-night', 'talia': 'old-books', 'nina': 'lily-pond',
+    'kaylyn': 'wildflowers', 'linette': 'cozy-cats', 'anika': 'clockwork', 'ken': 'old-books',
+    'jake': 'autumn-acorns', 'blake': 'nautical-anchors', 'poe': 'clockwork', 'flynn': 'autumn-acorns',
+    'kayl': 'nautical-anchors', 'corey': 'starry-night', 'sirius': 'starry-night', 'orion': 'starry-night',
+    'sebastian': 'old-books', 'anthony': 'nautical-anchors', 'remy': 'tea-cake', 'zapada': 'mystic-forest',
+    'iris': 'wildflowers', 'quinn': 'mystic-forest', 'astra': 'starry-night', 'leto': 'mystic-forest',
+    'artemis': 'starry-night', 'apollo': 'desert-sun', 'jin': 'clockwork', 'chris': 'autumn-acorns',
+    'miss-possie': 'tea-cake', 'prof-figg': 'old-books', 'old-man': 'nautical-anchors',
+  };
+
   function stampSVG(stampId, postmarked = false) {
     const s = stampById[stampId] || STAMPS[0];
     const cancel = postmarked
@@ -305,6 +335,8 @@
     subject: '',
     letterMeta: null,
     stampId: 'nowhere-star',
+    envelopeId: 'rose-frame',
+    favHits: 0,
   };
 
   let helpOpen = false;
@@ -314,6 +346,7 @@
     state.letterMeta = item;
     state.subject = item.label;
     state.stampId = STAMPS[rnd(STAMPS.length)].id;
+    state.envelopeId = ENVELOPES[rnd(ENVELOPES.length)].id;
   }
 
   function currentLetterMeta() {
@@ -378,8 +411,9 @@
           <button class="co-close-btn" type="button" id="co-help-close" aria-label="Close help">✕</button>
           <h2 id="co-help-title" class="section-title">How to play · Corey's Mail Round</h2>
           <ol class="co-help-list">
-            <li><b>42 letters, 3 quiet steps each:</b> Fold the letter into its envelope → press a Nowhere Post stamp onto the corner → drop it into the matching address box.</li>
-            <li><b>Read the sealed address:</b> Once stamped, the recipient's address appears clearly on the envelope. Pick the matching brass-labelled cubby!</li>
+            <li><b>42 letters, 3 quiet steps each:</b> Choose one of the 12 decorative envelopes and fold the letter into it → press a Nowhere Post stamp onto the corner → pick the right address cubby.</li>
+            <li><b>No address hints:</b> The envelope won't tell you where to send it — look at who the letter is for and choose the right cubby from the three options!</li>
+            <li><b>Envelope preferences:</b> Some people have a favorite envelope. Give them theirs and they'll love it — <b>+1% friendship</b> with them!</li>
             <li><b>Finish all 42 letters:</b> Visit Orion at the Town Hall to collect <b>$56</b>, then report back to Corey for <b>+1% friendship</b>.</li>
           </ol>
           <div class="co-kbd-row">
@@ -430,6 +464,7 @@
     state.streak = 0;
     state.bestStreak = 0;
     state.notice = '';
+    state.favHits = 0;
     pickLetterMeta();
     state.opts = boxOptions();
     state.phase = 'play';
@@ -450,9 +485,20 @@
     const stampIdx = STAMPS.findIndex(s => s.id === state.stampId);
     const stampChoiceList = [0, 1, 2, 3].map(off => STAMPS[(Math.max(0, stampIdx) + off) % STAMPS.length]);
 
+    /* all 12 envelopes are always available to choose from */
+    if (!envelopeById[state.envelopeId]) state.envelopeId = ENVELOPES[0].id;
+    const envObj = envelopeById[state.envelopeId];
+    const envChoiceList = ENVELOPES;
+
     let controlsHTML = '';
     if (state.step === 'envelope') {
       controlsHTML = `
+        <div class="co-envelope-tray" role="group" aria-label="Choose an envelope">
+          ${envChoiceList.map(en => `<button class="co-envelope-choice ${state.envelopeId === en.id ? 'is-on' : ''}" type="button" data-pick-envelope="${en.id}" aria-pressed="${state.envelopeId === en.id}">
+            <img src="${esc(en.img)}?v=1" alt="" draggable="false">
+            <span>${esc(en.name)}</span>
+          </button>`).join('')}
+        </div>
         <div class="co-action-center">
           <button class="btn primary" type="button" id="co-envelope">Fold into envelope <kbd>Space</kbd></button>
         </div>`;
@@ -489,26 +535,28 @@
           </div>
 
           <div class="co-mail-stage">
-            <div class="co-envelope-card co-style-${esc(meta.style)}">
-              ${isSealed ? '<div class="co-flap" aria-hidden="true"></div>' : ''}
-              <div class="co-env-top">
-                <div class="co-env-left">
-                  <div class="co-recip-face">${portraitOf(cObj, { variant: 'calm' })}</div>
-                  <div>
-                    <span class="co-subj-tag">${esc(meta.label)}</span>
-                    <p class="co-to-line">To: ${esc(l.name)}</p>
-                    <p class="co-peek-line">${esc(meta.peek)}</p>
+            <div class="co-envelope-card co-style-${esc(meta.style)} co-env-skin" data-envelope="${esc(envObj.id)}">
+              <img class="co-env-frame" src="${esc(envObj.img)}?v=1" alt="">
+              <div class="co-env-inner">
+                <div class="co-env-top">
+                  <div class="co-env-left">
+                    <div class="co-recip-face">${portraitOf(cObj, { variant: 'calm' })}</div>
+                    <div>
+                      <span class="co-subj-tag">${esc(meta.label)}</span>
+                      <p class="co-to-line">To: ${esc(l.name)}</p>
+                      <p class="co-peek-line">${esc(meta.peek)}</p>
+                    </div>
+                  </div>
+                  <div class="co-stamp-slot ${isStamped ? 'is-stamped' : ''}" aria-label="${isStamped ? 'Stamped with ' + stampById[state.stampId].name : 'Needs stamp'}">
+                    ${isStamped ? stampSVG(state.stampId, true) : (state.step === 'stamp' ? 'STAMP<br>HERE' : 'UNSEALED')}
                   </div>
                 </div>
-                <div class="co-stamp-slot ${isStamped ? 'is-stamped' : ''}" aria-label="${isStamped ? 'Stamped with ' + stampById[state.stampId].name : 'Needs stamp'}">
-                  ${isStamped ? stampSVG(state.stampId, true) : (state.step === 'stamp' ? 'STAMP<br>HERE' : 'UNSEALED')}
+                <div class="co-addr-strip">
+                  <span class="co-addr-label">Cubby</span>
+                  ${isStamped
+                    ? `<span class="co-addr-hidden">Pick ${esc(l.name)}'s cubby from the options below</span>`
+                    : `<span class="co-addr-hidden">Pick ${esc(l.name)}'s cubby after stamping</span>`}
                 </div>
-              </div>
-              <div class="co-addr-strip">
-                <span class="co-addr-label">Destination</span>
-                ${isStamped
-                  ? `<span class="co-addr-val">${esc(l.addr)}</span>`
-                  : `<span class="co-addr-hidden">Address revealed once sealed &amp; stamped</span>`}
               </div>
             </div>
           </div>
@@ -525,6 +573,12 @@
     root.innerHTML = shellHTML(`Letter ${state.idx + 1} of ${state.letters.length}`, 'is-live', deskHTML, true);
     bindChrome();
     mountLighthouseCanvas();
+
+    root.querySelectorAll('[data-pick-envelope]').forEach(b => b.addEventListener('click', () => {
+      state.envelopeId = b.dataset.pickEnvelope;
+      SFX.fold();
+      screenLetter();
+    }));
 
     const enBtn = $('#co-envelope');
     if (enBtn) enBtn.addEventListener('click', () => {
@@ -552,6 +606,15 @@
 
     root.querySelectorAll('.co-cubby').forEach(b => b.addEventListener('click', () => {
       if (b.dataset.a === l.addr) {
+        const favId = ENV_FAV[l.id];
+        const favMatch = favId && favId === state.envelopeId;
+        let favMsg = '';
+        if (favMatch) {
+          const beforeF = getMeter(l.id, 'friendship');
+          setMeter(l.id, 'friendship', beforeF + 1);
+          state.favHits = (state.favHits || 0) + 1;
+          favMsg = `★ ${l.name} loved the ${envObj.name} envelope — +1% friendship (now ${getMeter(l.id, 'friendship')}%)!`;
+        }
         state.idx++;
         state.streak = (state.streak || 0) + 1;
         if (state.streak > (state.bestStreak || 0)) state.bestStreak = state.streak;
@@ -562,12 +625,13 @@
         if (state.idx < state.letters.length) {
           pickLetterMeta();
           state.opts = boxOptions();
+          state.notice = favMsg;
         }
         screenLetter();
       } else {
         state.mistakes++;
         state.streak = 0;
-        state.notice = `That box is not ${l.name}'s — check the destination on the envelope.`;
+        state.notice = `That box is not ${l.name}'s — think about where ${l.name} lives.`;
         $('#co-msg').textContent = state.notice;
         b.classList.add('is-wrong', 'is-shake');
         SFX.slotWrong();
@@ -592,10 +656,11 @@
       <div class="co-parchment">
         <span class="co-ribbon" style="background:#FBE6A2">${esc(rk.badge)}</span>
         <h2 class="section-title">All ${total} letters are sorted into their boxes.</h2>
-        <p class="about">${state.mistakes ? `A few wrong boxes along the way (${state.mistakes}), but every envelope landed safely in the end.` : 'Every single one into the right box — not a single mistake.'} ${esc(rk.note)}</p>
+        <p class="about">${state.mistakes ? `A few wrong boxes along the way (${state.mistakes}), but every envelope landed safely in the end.` : 'Every single one into the right box — not a single mistake.'} ${esc(rk.note)}${state.favHits ? ` You also matched <b>${state.favHits}</b> favorite envelope${state.favHits === 1 ? '' : 's'} — <b>+${state.favHits}% friendship</b> around town!` : ''}</p>
         <div class="co-results-stats">
           <div class="co-res-stat"><b>${total}/${total}</b><span>Letters Sorted</span></div>
           <div class="co-res-stat"><b>${state.mistakes}</b><span>Wrong Boxes</span></div>
+          <div class="co-res-stat"><b>${state.favHits || 0}</b><span>Favorite Envelopes</span></div>
           <div class="co-res-stat"><b>${state.bestStreak || total}</b><span>Best Clean Streak</span></div>
         </div>
         <p class="about">The round's fee is <b>$56</b>, paid out at the <b>Town Hall</b> — Orion will want to gossip first.</p>
@@ -667,9 +732,9 @@
             <h2 class="section-title">Corey has a quiet favour to ask</h2>
             <p class="about">The lighthouse desk is piled high with letters — forty-two of them, one for every soul in Nowhere. Corey stands by the sea window with Wizard the Wise perched on his shoulder. “I know what's in all of them,” he says quietly. “But I have a round to walk. Fold, stamp, box. Please.”</p>
             <div class="co-rule-cards">
-              <div class="co-rule-card"><b>1. Envelope</b>Fold each of the 24 stationery varieties cleanly into its envelope.</div>
+              <div class="co-rule-card"><b>1. Envelope</b>Choose one of the 12 decorative envelopes, then fold the letter into it. Some people have a favorite — matching it earns <b>+1% friendship</b>!</div>
               <div class="co-rule-card"><b>2. Stamp</b>Pick from 12 Nowhere Post stamps and thump it onto the corner.</div>
-              <div class="co-rule-card"><b>3. Right Box &amp; $56</b>Drop into the right address cubby. Finish 42 for <b>$56</b> &amp; <b>+1% Corey friendship</b>.</div>
+              <div class="co-rule-card"><b>3. Right Cubby &amp; $56</b>No address hints — pick the cubby where they live from the 3 options. Finish 42 for <b>$56</b> &amp; <b>+1% Corey friendship</b>.</div>
             </div>
             <div class="btn-row">
               <button class="btn primary" type="button" id="co-start">Start the round ${arrowIcon()}</button>
@@ -677,7 +742,7 @@
             <div class="co-meta-pills">
               <span class="co-pill is-gold">Your purse: $${getWallet()}</span>
               <span class="co-pill is-blue">Corey Friendship: ${cf > 0 ? '+' : ''}${cf}%</span>
-              <span class="co-pill is-vio">24 Letter Types · 12 Stamps</span>
+              <span class="co-pill is-vio">12 Envelopes · 12 Stamps · 24 Letter Types</span>
             </div>
           </div>
           <div class="co-corey-hero">
