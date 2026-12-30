@@ -278,6 +278,7 @@
     bestStreak: 0,
     tips: 0,
     remadeCurrent: false,
+    hatePending: 0,
     orderLog: [],
     rewardApplied: false,
   };
@@ -627,7 +628,7 @@
           <ol class="bt-help-steps">
             <li><span class="bt-help-num">1</span><span><b>2-Second Order Peek:</b> Each customer's usual (<b>1 tea + 1 boba</b>) stays visible on the ticket rail for <b>2 seconds maximum</b>, then flips shut.</span></li>
             <li><span class="bt-help-num">2</span><span><b>Brew from Memory:</b> Tap or press the shortcut for the exact tea and topping to fill the cup layer by layer, then hit <b>Shake &amp; serve</b>.</span></li>
-            <li><span class="bt-help-num">3</span><span><b>Wrong Cup? Offer a Free Remake:</b> A wrong cup gives <b>+1 hate</b> with that customer — offering a free remake resets their hate back to <b>0</b> and flashes their ticket for 2 seconds again.</span></li>
+            <li><span class="bt-help-num">3</span><span><b>Wrong Cup? Offer a Free Remake:</b> A wrong cup gives <b>+1 hate</b> with that customer — make the free remake <b>right</b> and that hate is taken back (the ticket flashes for 2 seconds again). A first-try exact cup gives <b>+2 friendship</b> with that customer!</span></li>
             <li><span class="bt-help-num">4</span><span><b>Perfect Shift Payout:</b> Serve all 4 orders with <b>zero mistakes</b> to earn <b>+1 Love, +3 Friendship, −1 Hate</b> on Maggie and collect <b>$15</b> from Orion at the Town Hall!</span></li>
           </ol>
           <div class="bt-keys-grid" aria-label="Keyboard shortcuts">
@@ -708,6 +709,7 @@
     state.bestStreak = 0;
     state.tips = 0;
     state.remadeCurrent = false;
+    state.hatePending = 0;
     state.orderLog = [];
     state.rewardApplied = false;
     state.phase = 'order';
@@ -823,7 +825,7 @@
               <p class="about">Everybody in Nowhere takes their bubble tea one exact way: <b>one tea</b> and <b>one boba</b>, no substitutions.</p>
               <div class="bt-rule-cards">
                 <div class="bt-rule-card"><b>⏱ 2-Second Peek</b>The order ticket stays visible for 2 seconds max, then hides.</div>
-                <div class="bt-rule-card"><b>🧋 Exact Match</b>Wrong cup gives +1 hate — offer a free remake to reset hate to 0.</div>
+                <div class="bt-rule-card"><b>🧋 Exact Match</b>First-try exact cup = +2 friendship with that customer. Wrong cup adds +1 hate — a correct free remake takes it back.</div>
                 <div class="bt-rule-card"><b>✦ Perfect Shift</b>All 4 right = Maggie +1 love, +3 friendship, −1 hate &amp; <b>$15</b> at Town Hall!</div>
               </div>
               <div class="btn-row">
@@ -873,7 +875,7 @@
       : `"${CUSTOMER_QUIPS[(hash(c.id) + state.idx) % CUSTOMER_QUIPS.length]}"`;
 
     const statusText = isRemake
-      ? `Remaking ${c.name}'s cup · forgiven (hate 0)`
+      ? `Remaking ${c.name}'s cup · get it right to clear the hate`
       : `Shift live · Order ${state.idx + 1} of ${ROUND_SIZE}`;
 
     root.innerHTML = `
@@ -897,7 +899,7 @@
                 <div class="bt-speech">
                   <div class="bt-cust-name">
                     <span>${esc(c.name)}'s usual</span>
-                    ${isRemake ? '<span class="bt-remake-pill">Free remake · hate 0</span>' : ''}
+                    ${isRemake ? '<span class="bt-remake-pill">Free remake · get it right to clear hate</span>' : ''}
                   </div>
                   <p class="bt-cust-line">${esc(quip)}</p>
                 </div>
@@ -1149,6 +1151,16 @@
         state.streak += 1;
         state.bestStreak = Math.max(state.bestStreak, state.streak);
       }
+      /* Ruth: first-try exact cup = +2 friendship with the customer; a remake served right takes the pending hate back */
+      let friendGain = 0, hateRefunded = 0;
+      if (!state.remadeCurrent) {
+        setMeter(c.id, 'friendship', getMeter(c.id, 'friendship') + 2);
+        friendGain = 2;
+      } else if ((state.hatePending || 0) > 0) {
+        setMeter(c.id, 'hate', getMeter(c.id, 'hate') - state.hatePending);
+        hateRefunded = state.hatePending;
+        state.hatePending = 0;
+      }
       const mult = streakMultiplier(state.streak);
       let speedLabel = 'Careful pour';
       let speedBonus = 10;
@@ -1173,6 +1185,8 @@
         streak: state.streak,
         mult,
         wasRemake: state.remadeCurrent,
+        friendGain,
+        hateRefunded,
       };
       state.orderLog.push({
         name: c.name,
@@ -1199,6 +1213,7 @@
       state.streak = 0;
       const curHate = getMeter(c.id, 'hate');
       setMeter(c.id, 'hate', curHate + 1);
+      state.hatePending = (state.hatePending || 0) + 1;
       state.last = {
         customer: c.name,
         pickTea: state.pickTea,
@@ -1248,6 +1263,8 @@
                 <span class="bt-chip is-gold">★ +${info.earned} tip pts</span>
                 <span class="bt-chip is-blue">${esc(o.tea)} + ${esc(o.boba)}</span>
                 ${!info.wasRemake ? `<span class="bt-chip is-pink">${esc(info.speedLabel)} (${info.elapsedSec}s)</span>` : '<span class="bt-chip">Free remake served</span>'}
+                ${info.friendGain ? `<span class="bt-chip is-blue">◆ +${info.friendGain} friendship with ${esc(c.name)}</span>` : ''}
+                ${info.hateRefunded ? `<span class="bt-chip is-blue">☁ +${info.hateRefunded} hate taken back</span>` : ''}
                 ${info.streak >= 2 ? `<span class="bt-chip is-gold">🔥 ${info.streak} streak (×${info.mult})</span>` : ''}
               </div>
               <div class="btn-row">
@@ -1267,6 +1284,7 @@
       if (isLast) finishRound();
       else {
         state.idx += 1;
+        state.hatePending = 0;
         state.phase = 'order';
         screenOrder();
       }
@@ -1300,7 +1318,7 @@
             <div>
               <span class="rel-badge soon">not the usual</span>
               <h2 class="section-title" style="margin-top:6px">"This isn't my usual," ${esc(c.name)} says.</h2>
-              <p class="about">The cup goes down on the counter. <b>+1 hate with ${esc(c.name)}</b> (now ${curHate > 0 ? '+' : ''}${curHate}%). Offer to make another one <b>free</b> — they will forgive you, and their hate goes back to <b>0</b>.</p>
+              <p class="about">The cup goes down on the counter. <b>+1 hate with ${esc(c.name)}</b> (now ${curHate > 0 ? '+' : ''}${curHate}%). Offer to make another one <b>free</b> — get the remake <b>right</b> and that hate is taken back.</p>
               <div class="bt-compare">
                 <div class="bt-compare-box ${teaWrong ? 'is-miss' : ''}">
                   <span>Tea you poured</span>
@@ -1312,7 +1330,7 @@
                 </div>
               </div>
               <div class="bt-react-chips">
-                <span class="bt-chip is-bad">☁ +1 hate with ${esc(c.name)}</span>
+                <span class="bt-chip is-bad">☁ +1 hate with ${esc(c.name)} (taken back if the remake is right)</span>
                 <span class="bt-chip">Streak reset</span>
               </div>
               <div class="btn-row">
@@ -1328,8 +1346,7 @@
     bindChrome();
     const remakeBtn = $('#bt-remake');
     remakeBtn.addEventListener('click', () => {
-      /* HARD RULE: offering a free remake resets customer hate back to 0 */
-      setMeter(c.id, 'hate', 0);
+      /* Ruth: hate is only taken back once the remake is actually served right (handled in serveOrder) */
       SFX.forgive();
       state.phase = 'remake';
       screenRemake(c);
@@ -1533,6 +1550,7 @@
       bestStreak: 0,
       tips: 0,
       remadeCurrent: false,
+      hatePending: 0,
       orderLog: [],
       rewardApplied: false,
     }, savedRun, { timer: null });

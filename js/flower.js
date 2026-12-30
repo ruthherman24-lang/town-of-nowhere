@@ -648,7 +648,7 @@
             <li><b>3 customer orders per shift &amp; quick peek:</b> Each customer flashes their full order for only <b>2.9–3.6 seconds</b> (~25% shorter than before!) — memorize their <b>4–5 flowers</b>, their requested <b>antique vase</b>, and their <b>home address</b> before the ticket hides.</li>
             <li><b>Recreate it exactly with look-alike decoys:</b> All 16 flower varieties cycle across the counter, and every requested flower sits beside its look-alike decoy (e.g. <i>Rose / Wild Rose</i>, <i>Daffodil / Tulip</i>, <i>Iris / Lavender</i>, <i>Peony / Cherry Blossom</i>). Tap stems in the bouquet to take them back before wrapping.</li>
             <li><b>Match the antique vase:</b> At Violette's Antique Shop, pick the <b>exact vase</b> out of all <b>16 antique vases</b> that the customer asked for.</li>
-            <li><b>Wrong picks cost extra hate:</b> Each mismatched flower on a wrapped bouquet, a wrong vase, or a wrong delivery door adds <b>+2% hate</b> with that customer (you can re-peek briefly to remake and finish the order).</li>
+            <li><b>Mistakes are forgiven if you fix them:</b> Each mismatched flower, wrong vase or wrong door adds <b>+2% hate</b> with that customer — but finish the order right (remake it) and that hate is taken back. A first-try clean order earns <b>+2% friendship</b> with that customer!</li>
             <li><b>Get paid &amp; boost Rosie:</b> Finish all 3 deliveries, collect <b>$20</b> from Orion at the Town Hall, and return to Rosie for <b>+3% friendship</b> (5 plays in a day earns +2% love!).</li>
           </ol>
           <div class="fl-kbd-row">
@@ -989,7 +989,7 @@
                 </div>
               </div>
               <div class="fl-hidden-note">
-                Ticket folded away! Recreate all <b>${state.targetTotal} stems</b> from memory — look-alike twins are mixed into the 8 piles below. Wrong picks add <b>+2% hate each</b> with ${esc(state.customer.name)}.
+                Ticket folded away! Recreate all <b>${state.targetTotal} stems</b> from memory — look-alike twins are mixed into the 8 piles below. Wrong picks add <b>+2% hate each</b> with ${esc(state.customer.name)} — fix them on the remake and the hate is taken back; first try clean gives <b>+2% friendship</b>!
               </div>
               <p class="fl-stage-note" style="margin:8px 0 0">Stems placed: <b>${totalBq} / ${state.targetTotal}</b> · Tap any stem in the wrap to remove it.</p>
             </div>
@@ -1109,9 +1109,9 @@
         <div class="fl-react-grid">
           <div class="fl-react-face">${portraitOf(cObj, { variant: 'calm' })}</div>
           <div>
-            <span class="fl-ribbon" style="background:#F9D3DD">✗ Not Quite Right · +${mm.pen}% Hate</span>
+            <span class="fl-ribbon" style="background:#F9D3DD">✗ Not Quite Right · +${mm.pen}% Hate (taken back if you remake it right)</span>
             <h2 class="section-title">${esc(state.customer.name)} spots ${mm.bad === 1 ? 'a wrong bloom' : `${mm.bad} wrong blooms`}!</h2>
-            <p class="about">Those look-alike petals can be tricky! ${esc(state.customer.name)}'s hate rises by <b>+${mm.pen}%</b> (${mm.beforeH > 0 ? '+' : ''}${mm.beforeH}% → ${mm.afterH > 0 ? '+' : ''}${mm.afterH}%).</p>
+            <p class="about">Those look-alike petals can be tricky! ${esc(state.customer.name)}'s hate rises by <b>+${mm.pen}%</b> (${mm.beforeH > 0 ? '+' : ''}${mm.beforeH}% → ${mm.afterH > 0 ? '+' : ''}${mm.afterH}%) — but if you <b>remake it right</b>, that hate is taken back.</p>
             <div class="fl-diff-row" aria-label="What you wrapped">
               ${Object.entries(pickedCounts).map(([fid, have]) => {
                 const want = (state.order && state.order[fid]) || 0;
@@ -1158,7 +1158,7 @@
               <div>
                 <h2 class="fl-stage-title">Violette's Antique Shop · Match the Vase</h2>
                 <span class="fl-stage-note" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  ${miniPortraitOf(cObj)} Which vase did <b>${esc(state.customer.name)}</b> ask for? (Wrong vase = +2% hate)
+                  ${miniPortraitOf(cObj)} Which vase did <b>${esc(state.customer.name)}</b> ask for? (Wrong vase = +2% hate, taken back if you finish the order right)
                 </span>
               </div>
             </div>
@@ -1267,7 +1267,7 @@
               <p class="about" style="margin:6px 0">
                 ${entries.map(([fid, q]) => `<b>${q}</b> ${esc(many(fid, q))}`).join(' + ')} in <b>${esc(v.name)}</b>.
               </p>
-              <p class="fl-stage-note" style="margin:0">Pick the door from the ticket (wrong door = +2% hate).</p>
+              <p class="fl-stage-note" style="margin:0">Pick the door from the ticket (wrong door = +2% hate, taken back if you finish the order right).</p>
             </div>
             <div class="fl-vase-stage" style="min-height:170px;padding:8px">
               ${arrangementHTML(state.bouquet, v.id, true)}
@@ -1319,6 +1319,23 @@
       SFX.deliverBell();
       spawnPetalBurst('#9FD99A');
       const ord = curShiftOrder();
+      /* Ruth: clean first-try order = +2 friendship with the customer; a mistake fixed by finishing the order right takes its hate back */
+      let firstTryGain = 0, hateRefunded = 0;
+      if (ord) {
+        if (ord.clean) {
+          const cid = state.customer.id;
+          setMeter(cid, 'friendship', getMeter(cid, 'friendship') + 2);
+          ord.firstTryGain = 2;
+          firstTryGain = 2;
+        } else if (ord.hateDelta > 0) {
+          const cid = state.customer.id;
+          setMeter(cid, 'hate', getMeter(cid, 'hate') - ord.hateDelta);
+          state.hateAdded = Math.max(0, (state.hateAdded || 0) - ord.hateDelta);
+          ord.hateRefunded = ord.hateDelta;
+          hateRefunded = ord.hateDelta;
+          ord.hateDelta = 0;
+        }
+      }
       state.completedOrders.push({
         customer: state.customer,
         address: state.address,
@@ -1326,6 +1343,8 @@
         vaseId: state.vase,
         clean: ord ? ord.clean : true,
         hateDelta: ord ? ord.hateDelta : 0,
+        firstTryGain,
+        hateRefunded,
       });
       state.notice = '';
 
@@ -1358,7 +1377,7 @@
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0">
               ${arrangementHTML(rec.bouquet, rec.vaseId, true)}
               <div class="fl-meta-pills" style="margin-top:0">
-                <span class="fl-pill ${rec.clean ? 'is-sage' : 'is-hate'}">${rec.clean ? '★ First-try exact match' : `☁ +${rec.hateDelta}% hate on this order`}</span>
+                <span class="fl-pill ${rec.clean ? 'is-sage' : (rec.hateRefunded ? 'is-sage' : 'is-hate')}">${rec.clean ? `★ First-try exact match · +${rec.firstTryGain || 2}% ${esc(rec.customer.name)} friendship` : (rec.hateRefunded ? `☁ fixed on remake · +${rec.hateRefunded}% hate taken back` : `☁ +${rec.hateDelta}% hate on this order`)}</span>
                 <span class="fl-pill is-gold">Next: Order ${nextNum} of ${SHIFT_ORDERS} (${(PEEK_MS[nextNum - 1] / 1000).toFixed(1)}s peek)</span>
               </div>
             </div>
@@ -1394,7 +1413,7 @@
               <div class="fl-log-meta">
                 <b>${esc(v.short)}</b><br>
                 ${esc(rec.address)}<br>
-                ${rec.clean ? '★ Clean delivery' : `☁ +${rec.hateDelta}% hate`}
+                ${rec.clean ? `★ Clean delivery · +${rec.firstTryGain || 2}% friendship` : (rec.hateRefunded ? `☁ remade right · +${rec.hateRefunded}% hate removed` : `☁ +${rec.hateDelta}% hate`)}
               </div>
             </div>`;
         }).join('')}
@@ -1412,7 +1431,7 @@
           <div>
             <span class="fl-ribbon" style="background:#DFF0D8">✓ All ${SHIFT_ORDERS} Orders Delivered</span>
             <h2 class="section-title">What a shift! Every bouquet arrived unbruised.</h2>
-            <p class="about">You delivered <b>${SHIFT_ORDERS} exact bouquets</b> in their matching antique vases (${cleanCount}/${SHIFT_ORDERS} clean on the first try${state.hateAdded > 0 ? `, +${state.hateAdded}% total customer hate` : ', zero mistakes!'}).</p>
+            <p class="about">You delivered <b>${SHIFT_ORDERS} exact bouquets</b> in their matching antique vases (${cleanCount}/${SHIFT_ORDERS} clean on the first try — each first-try order gave <b>+2% friendship</b> with that customer${state.hateAdded > 0 ? `, +${state.hateAdded}% customer hate left` : ', no hate left on anyone!'}).</p>
             <p class="about">Rosie's shift fee is <b>$20</b>, paid out at the <b>Town Hall</b> (Orion will want his gossip first).</p>
           </div>
         </div>

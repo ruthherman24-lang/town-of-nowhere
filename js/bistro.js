@@ -424,6 +424,7 @@
     streak: 0,
     bestStreak: 0,
     notice: '',
+    friendGain: null,
     timer: null,
   };
 
@@ -492,7 +493,7 @@
           <ol class="bi-help-list">
             <li><b>Read fast (5 seconds):</b> Each of the 20 customers orders <b>1 drink</b> and <b>1 dish</b>. The ticket vanishes after 5 seconds (or tap <i>Got it!</i> early).</li>
             <li><b>Write it down from memory:</b> Pick their exact drink and dish, then hand the ticket to Flynn.</li>
-            <li><b>Earn tips or mind the meters:</b> Right order? Say something kind to earn a <b>$2 tip</b> immediately! Wrong order? That customer loses <b>1% friendship</b>.</li>
+            <li><b>Earn tips or mind the meters:</b> Right order on the first try? <b>+2% friendship</b> with that customer, and say something kind to earn a <b>$2 tip</b> immediately! Wrong order? That customer loses <b>1% friendship</b>.</li>
             <li><b>Collect your shift pay:</b> Finish all 20 customers, visit Orion at the Town Hall for <b>$30</b>, and get <b>+2% friendship</b> with Flynn.</li>
           </ol>
           <div class="bi-kbd-row">
@@ -779,6 +780,11 @@
       state.right++;
       state.streak = (state.streak || 0) + 1;
       if (state.streak > (state.bestStreak || 0)) state.bestStreak = state.streak;
+      /* Ruth: exact order right first time = +2 friendship with that customer */
+      const beforeF = getMeter(c.id, 'friendship');
+      setMeter(c.id, 'friendship', beforeF + 2);
+      const afterF = getMeter(c.id, 'friendship');
+      state.friendGain = { name: c.name, before: beforeF, after: afterF };
       state.phase = 'happy';
       SFX.serveRight(state.streak);
       spawnBurst('right');
@@ -810,6 +816,7 @@
                 <span class="bi-rank-ribbon">✓ Order Right ${state.streak >= 2 ? `· ★ ${state.streak} Streak` : ''}</span>
                 <h2 class="section-title">Flynn slides it over. ${esc(c.name)} beams!</h2>
                 <p class="about">“<b>${esc(state.order.drink)}</b> and <b>${esc(state.order.food)}</b> — spot on!”</p>
+                ${state.friendGain ? `<p class="about" style="margin:4px 0 0"><b>+2% friendship</b> with ${esc(state.friendGain.name)} (${state.friendGain.before > 0 ? '+' : ''}${state.friendGain.before}% → ${state.friendGain.after > 0 ? '+' : ''}${state.friendGain.after}%)</p>` : ''}
                 <p class="hand">Say something kind while you hand it across to earn a <b>$2 tip</b>:</p>
               </div>
             </div>
