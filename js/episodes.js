@@ -103,7 +103,7 @@
   const crownEl = document.getElementById('ep-crown');
 
   const isActivator = (id) => { const c = CHAR_BY_ID[id]; return !!(c && c.cat === 'activators'); };
-  const cutoutOf = (id) => `assets/cutouts/${id}${isActivator(id) ? '-full' : ''}.webp?v=262`;
+  const cutoutOf = (id) => `assets/cutouts/${id}${isActivator(id) ? '-full' : ''}.webp?v=263`;
   const figureH = (id) => (isActivator(id) ? 96 : 84);   // % of the scene's height
 
   function setCrown(sp) {
