@@ -1023,7 +1023,8 @@
           <div>
             <span class="rel-badge soon">❄ Zapada rolled over in his sleep</span>
             <h2 class="section-title" style="margin-top:6px">Zapada's breath just froze the pot!</h2>
-            <p class="about">A white bloom of frost crawls across the iron rim. Warm it over the embers before it cracks! (<b id="kn-warm-sec">${(WARM_MS / 1000).toFixed(1)}s left</b>)</p>
+            <p class="about">A white bloom of frost crawls across the iron rim. Warm it over the embers before it cracks!</p>
+            <div class="kn-warm-row"><b id="kn-warm-sec">${(WARM_MS / 1000).toFixed(1)}s left</b></div>
             <div class="kn-warm-track" aria-label="Time left to warm the pot">
               <div class="kn-warm-fill" id="kn-warm-fill"></div>
             </div>

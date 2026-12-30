@@ -2085,10 +2085,10 @@
             <span class="fsh-pts-pill">Base +${f.pts} pts</span>
           </div>
           <p class="fsh-clue">“${esc(f.clue)}”</p>
-          <div class="fsh-meter-row">
-            <span id="timer-text">Choose a bait before it loses interest</span>
+          <div class="fsh-timer-row">
             <span id="timer-sec">${fmtSec(chooseMs)}s</span>
           </div>
+          <p class="fsh-timer-text" id="timer-text">Choose a bait before it loses interest</p>
           <div class="fsh-meter-bar" role="progressbar" aria-label="Time to choose bait" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="timer-bar">
             <div class="fsh-meter-fill" id="timer-fill"></div>
           </div>
@@ -2154,6 +2154,8 @@
         <div class="fsh-note-card">
           <div class="fsh-note-head">
             <h2 class="fsh-note-title">Strike!</h2>
+          </div>
+          <div class="fsh-timer-row">
             <span class="fsh-pts-pill" id="strike-timer">${fmtSec(strikeMs)}s left</span>
           </div>
           <p class="fsh-subcopy">Something is nibbling on the <b>${esc(bait.name.toLowerCase())}</b> — strike when the star enters the gold zone! Closer to the centre bar scores a <b>Perfect Strike (+10)</b>.</p>

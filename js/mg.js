@@ -2952,8 +2952,8 @@ window.MG = (() => {
       <h2 class="section-title mg-round-title">${esc(r.prompt)}</h2>
       ${r.note ? `<p class="hand mg-round-note">${esc(r.note)}</p>` : ''}
       ${card}${clues}
+      ${timerBar ? `<div class="mg-timer-row">${timerBar}</div>` : ''}
       <div class="mg-options" id="mg-options">${optHTML}${shoo}</div>
-      ${timerBar}
       ${reactBarHTML(r.prefix || (r.shoo ? `Shoo ${r.shoo} off first!` : 'Take a look and choose.'))}
       <div class="btn-row"><button class="btn ghost mg-continue" type="button" disabled>Next ${arrowIcon()}</button></div>`;
 

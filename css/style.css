@@ -3175,3 +3175,9 @@ body[data-page="town"] .atlas-mini-cap { display:none }
 /* My House floors: Go upstairs / Go downstairs button under the painting */
 .pa-floor-row { display:flex; justify-content:center; margin:12px 0 4px }
 .pa-floor-row .btn { min-width:220px; justify-content:center }
+
+/* ---------- countdown on its own row (mg engine) ---------- */
+.mg-timer-row { display:block; width:100%; margin:4px 0 12px }
+.mg-timer-row .mg-timer-wrap { display:flex; flex-wrap:nowrap; align-items:center; gap:10px; width:100% }
+.mg-timer-row .mg-timer-track { flex:1 1 auto; min-width:0 }
+.mg-timer-row .mg-timer-sec { flex:0 0 3.8em; width:3.8em; min-width:0; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums }

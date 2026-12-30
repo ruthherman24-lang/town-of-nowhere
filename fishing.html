@@ -6,7 +6,7 @@
 <title>Fishing at the pier — The Town of Nowhere</title>
 <meta name="description" content="A fishing minigame at the Fisherhouse: pick the right bait colour for the fish you want, cast out from Kayl's pier, and strike when the star is in the gold.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=262">
+<link rel="stylesheet" href="css/style.css?v=263">
 <style>
 /* ============================================================
    FISHING AT THE PIER — scoped indie polish styles
@@ -1071,6 +1071,10 @@
     transition: none !important;
   }
 }
+/* countdown on its own row */
+.fsh-timer-row { display:flex; justify-content:center; align-items:center; margin:6px 0 4px }
+.fsh-timer-row #timer-sec, .fsh-timer-row #strike-timer { display:inline-block; min-width:4.8em; text-align:center; font-family:var(--font-display); font-weight:900; font-size:.95rem; font-variant-numeric:tabular-nums; white-space:nowrap }
+.fsh-timer-text { margin:0 0 6px; text-align:center; font-size:.74rem; font-weight:800; color:#6B4433 }
 </style>
 </head>
 <body data-page="fishing" data-place="fisherhouse">
@@ -1105,8 +1109,8 @@
 </main>
 
 <footer id="site-footer"></footer>
-<script src="js/data.js?v=262"></script>
-<script src="js/app.js?v=262"></script>
-<script src="js/fishing.js?v=262"></script>
+<script src="js/data.js?v=263"></script>
+<script src="js/app.js?v=263"></script>
+<script src="js/fishing.js?v=263"></script>
 </body>
 </html>

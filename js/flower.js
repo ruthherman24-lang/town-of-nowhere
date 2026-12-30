@@ -28,8 +28,9 @@
   const SHIFT_ORDERS = 3;
   const SORT_TOTAL = 8;
   /* ~25% shorter than the previous 4.8s / 4.3s / 3.9s peek rhythm */
-  const PEEK_MS = [3600, 3200, 2900];
-  const REMAKE_PEEK_MS = 2200;
+  /* Ruth: give enough time to read the whole request — was [3600, 3200, 2900] / 2200 */
+  const PEEK_MS = [8000, 7000, 6000];
+  const REMAKE_PEEK_MS = 4500;
 
   const $ = (sel, scope = root) => scope.querySelector(sel);
   const esc = (s) => String(s).replace(/[&<>"']/g, m => ({
@@ -872,7 +873,7 @@
     });
   }
 
-  /* ---------------- STEP 2A: TIMED ORDER PEEK (~25% SHORTER) ---------------- */
+  /* ---------------- STEP 2A: TIMED ORDER PEEK (generous — enough time to read the request) ---------------- */
   function screenPeek() {
     stopPeekTimer();
     const cObj = CHAR_BY_ID[state.customer.id] || state.customer;
@@ -896,9 +897,9 @@
 
             <div class="fl-timer-wrap">
               <div class="fl-timer-meta">
-                <span>Memorize the blooms, vase &amp; door before the ticket hides!</span>
-                <span id="fl-timer-num">${(ms / 1000).toFixed(1)}s</span>
+                <span class="fl-timer-label">Memorize the blooms, vase &amp; door before the ticket hides!</span>
               </div>
+              <div class="fl-timer-row"><span id="fl-timer-num">${(ms / 1000).toFixed(1)}s</span></div>
               <div class="fl-timer-track"><div class="fl-timer-fill" id="fl-timer-fill"></div></div>
             </div>
 

@@ -907,6 +907,8 @@
                 <div class="bt-ticket-card is-entering" id="bt-ticket-card">
                   <div class="bt-ticket-head">
                     <span class="bt-ticket-kicker" id="bt-ticket-kicker">${isRemake ? 'Remake ticket · 2s peek' : 'Order ticket · 2s peek'}</span>
+                  </div>
+                  <div class="bt-timer-row">
                     <span class="bt-timer-num" id="bt-timer-num" aria-label="Time remaining to read order">2.0s</span>
                   </div>
                   <div class="bt-ticket-order" id="bt-ticket-order">

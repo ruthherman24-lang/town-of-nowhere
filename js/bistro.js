@@ -596,6 +596,8 @@
               <div class="bi-ticket-pin" aria-hidden="true"></div>
               <div class="bi-ticket-head">
                 <span class="bi-ticket-tag">Order Ticket #${state.idx + 1} · Memorize!</span>
+              </div>
+              <div class="bi-timer-row">
                 <span class="bi-ticket-sec" id="bi-sec-pill">5.0s</span>
               </div>
               <p class="bi-ticket-quip">${esc(quip)}</p>

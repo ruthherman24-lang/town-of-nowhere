@@ -6,7 +6,7 @@
 <title>Rosie's flower shop — The Town of Nowhere</title>
 <meta name="description" content="The Flower Shop minigame: sort the morning blooms, memorize 3 customer orders with look-alike decoys, match their antique vase at Violette's shop, deliver, collect $20 from Orion — and Rosie thanks you (+3% friendship).">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=262">
+<link rel="stylesheet" href="css/style.css?v=263">
 <style>
 /* ============================================================
    ROSIE'S FLOWER SHOP — scoped greenhouse & florist polish
@@ -1203,6 +1203,10 @@
     transition: none !important;
   }
 }
+/* countdown on its own row */
+.flower-page .fl-timer-meta { display:block; text-align:center; margin-bottom:2px; font-size:.74rem; line-height:1.25 }
+.flower-page .fl-timer-row { display:flex; justify-content:center; align-items:center; margin:2px 0 6px }
+.flower-page .fl-timer-row #fl-timer-num { display:inline-block; min-width:3.6em; text-align:center; font-family:var(--font-display); font-weight:900; font-size:.95rem; font-variant-numeric:tabular-nums; white-space:nowrap; color:#4B2A23 }
 </style>
 </head>
 <body data-page="flower" data-place="flower-shop">
@@ -1222,9 +1226,9 @@
 </main>
 
 <footer id="site-footer"></footer>
-<script src="js/data.js?v=262"></script>
-<script src="js/app.js?v=262"></script>
-<script src="js/orion.js?v=262"></script>
-<script src="js/flower.js?v=262"></script>
+<script src="js/data.js?v=263"></script>
+<script src="js/app.js?v=263"></script>
+<script src="js/orion.js?v=263"></script>
+<script src="js/flower.js?v=264"></script>
 </body>
 </html>
