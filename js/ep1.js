@@ -139,7 +139,7 @@ window.EP1 = (() => {
       text: 'A neighbour asked you to drop a parcel at the triplets\' house on your way past.',
       line: 'A parcel! For us? Sign here. And here. And here — no, that one\'s mine as well.',
       opts: [
-        { t: '“You\'re Ken, aren\'t you?”', ok: true, reply: '“Kake, if you like,” Ken says, and signs your copy twice. “Nobody asks what my nickname is.”', fx: [['ken', 'friendship', 3]] },
+        { t: '“You\'re Ken, aren\'t you?”', ok: true, reply: '“That\'s me,” Ken says, and signs your copy twice — once for the mayor, once for the file. “Welcome to Nowhere. Try not to let Orion stamp you into the wrong pile.”', fx: [['ken', 'friendship', 3]] },
         { t: '“Are you always this busy?”', ok: false, reply: 'The door opens a little wider, and the three cats at the bottom of the stairs all look at you.', fx: [['ken', 'hate', 2]] },
       ] },
     { p: 'ninas-house', who: 'nina',
