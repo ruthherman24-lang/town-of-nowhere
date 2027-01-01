@@ -273,8 +273,8 @@ const CHARACTERS = [
     lives:'vanessas-house', livesNote:'Lives here with her husband Flynn',
     works:'bubble-tea', worksNote:'Owns the bubble tea shop',
     pets:'Tapioca the angry goose',
-    people:'Husband: Flynn · Sisters: Talia and Nyx · Best friend: Flynn',
-    about:'Maggie has the bubble tea shop, and she can bring happiness to everyone around her just by being her happy self. She is married to Flynn — her best friend, and her sisters are Talia and Nyx — and her goose is called Tapioca. It is an angry goose.',
+    people:'Husband: Flynn · Sister: Talia · Best friend: Flynn',
+    about:'Maggie has the bubble tea shop, and she can bring happiness to everyone around her just by being her happy self. She is married to Flynn — her best friend, and her sister is Talia — and her goose is called Tapioca. It is an angry goose.',
     plays:[{ href:'bubble-tea.html', label:'Play: Bubble tea rush' }, { href:'bubble-tea-menu.html', label:'Make your own cup — $15 / $20' }],
     room:{
       img:'assets/room-maggie.jpg', filter:'none',
@@ -299,9 +299,9 @@ const CHARACTERS = [
     ability:'—',
     soul:[['forest green','#4E7A45'],['amber','#D9A441']],
     lives:'nyxs-hut', livesNote:'Lives at her hut in the forest, left of Nina\'s house',
-    people:'Brothers: Flynn · Sisters: Vanessa and Talia · Brother-in-law: Flynn',
+    people:'Brother: Flynn · Sister: Vanessa — her only biological siblings',
     plays:[{ href:'nyx.html', label:"Play: Silent steps" }],
-    about:'Nyx is the hunter who keeps the village safe. She lives at her hut in the forest, left of Nina\'s house — most people never find it, and that is how she likes it. She hangs out with her brother-in-law Flynn.',
+    about:'Nyx is the hunter who keeps the village safe. She lives at her hut in the forest, left of Nina\'s house — most people never find it, and that is how she likes it. She hangs out with her brother Flynn.',
     room:{
       img:'assets/room-nyx.jpg', filter:'none',
       desc:'Nyx\'s room is a hunter\'s cabin that has been drying the forest from the ceiling for years. Bundles of herbs and flowers hang upside down in every shade from green to dusty yellow, long strings of pinecones drop down like curtains, and between them hang a wind chime with crystal pendants and a big blue dreamcatcher with feathers the colour of deep water. The bed is a simple chrome frame with a faded floral quilt, a wooden stool sits beside it, and an axe leans against the bedpost as if she had put it down a moment ago and will pick it up again — because she will. The walls are warm amber planks, the light comes in through one small square window at the gold end of the afternoon, and a grey-and-white wolf sits on the floor, calm as a dog, facing the door.',
@@ -327,7 +327,7 @@ const CHARACTERS = [
     lives:'library', livesNote:'Lives under the library',
     works:'library', worksNote:'Librarian — protects the Forbidden section',
     pets:'Mimi the mouse',
-    people:'Sisters: Maggie and Nyx',
+    people:'Sisters: Maggie',
     plays:[{ href:'talia.html', label:"Play: The right shelf" }],
     about:'Talia is the librarian who protects the Forbidden section. She is always in a book: quiet and reserved, but always ready to help. Her mouse is called Mimi.',
     room:{
