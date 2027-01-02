@@ -1319,6 +1319,37 @@ const FREQUENTS = {
    episode introduces them — they then appear at their FREQUENTS places and as rare visits. */
 const STORY_ACTIVATORS = [];
 
+/* Canonical character height ladder (shortest → tallest, all 42 characters).
+   Shared by place.js, ep1.js and episodes.js so every scene uses the same order. */
+const HEIGHTS = {
+  // 1 — baby dragon cubs (shortest)
+  artemis: 0.60, apollo: 0.60,
+  // 2 — the twins
+  chris: 0.72, jason: 0.72,
+  // 3 — students
+  anika: 0.78, linette: 0.78,
+  // 4 — middle height
+  rosie: 0.86, violette: 0.86, angel: 0.86, vanessa: 0.86, wendy: 0.86,
+  // 5 — a bit taller than middle
+  barbie: 0.94, maggie: 0.94, talia: 0.94, nina: 0.94, iris: 0.94, quinn: 0.94, icy: 0.94, 'miss-possie': 0.94,
+  // 6 — even taller (Kayl same as Oliver)
+  kayl: 1.02, oliver: 1.02, jin: 1.02, remy: 1.02, anthony: 1.02, 'prof-figg': 1.02, 'old-man': 1.02,
+  // 7 — the rest of the men, a bit taller again
+  ken: 1.10, jake: 1.10, blake: 1.10, poe: 1.10, flynn: 1.10, corey: 1.10, sirius: 1.10, orion: 1.10, sebastian: 1.10,
+  // 8 — Nyx
+  nyx: 1.18,
+  // 9 — Kaylyn (only a little taller than Nyx)
+  kaylyn: 1.21,
+  // 10 — Doey
+  doey: 1.34,
+  // 11 — Astra
+  astra: 1.42,
+  // 12 — Leto, Otel (even bigger)
+  leto: 1.50, otel: 1.50,
+  // 13 — Zapada (the biggest of all)
+  zapada: 1.60,
+};
+
 /* What each character says when you bump into them at a place — 10 lines each, in character */
 const SAY = {
   'rosie': ['Flowers fix everything, hm?', 'I picked these this morning!', 'Say hi to Sunny!', 'Careful, the thorns bite.', 'Ollie forgot his lunch again.', 'Do you like daisies or roses?', 'Dad fell asleep in his coffee again.', 'A little water and a kind word.', 'Sunny ate a petal. He\'s fine!', 'You look like you need something yellow.'],

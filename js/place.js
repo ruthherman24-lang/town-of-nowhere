@@ -86,45 +86,24 @@
   }
   const cands = candidates();
 
-  // Subtle height differences, smallest → tallest:
-  // (activators — titans, gods, unicorn, dragon cubs — are the tallest of all)
-  // cubs/twins < other students < Rosie, Vanessa, Violette, Angel, Wendy
-  // < most of the girls < Oliver & Kayl < the men < Nyx < Kaylyn < activators
-  const HEIGHT = {
-    doey: 0.88, leto: 0.88, otel: 0.88, artemis: 0.88, apollo: 0.88, astra: 0.88,
-    chris: 0.905, jason: 0.905,
-    linette: 0.93, anika: 0.93, anthony: 0.93, jin: 0.93,
-    rosie: 0.955, vanessa: 0.955, violette: 0.955, angel: 0.955, wendy: 0.955,
-    barbie: 0.98, maggie: 0.98, talia: 0.98, nina: 0.98, quinn: 0.98, icy: 0.98, iris: 0.98, 'miss-possie': 0.98, 'prof-figg': 0.98, zapada: 0.98,
-    oliver: 1.005, kayl: 1.005,
-    ken: 1.03, jake: 1.03, blake: 1.03, poe: 1.03, flynn: 1.03, corey: 1.03, sirius: 1.03, orion: 1.03, sebastian: 1.03, remy: 1.03, 'old-man': 1.03,
-    nyx: 1.055,
-    kaylyn: 1.08,
-  };
-  // Activators (titans, gods & goddesses, the unicorn and the dragon cubs) are all the tallest —
-  // and they keep their FULL BODY in the scene instead of the hip crop.
-  const ACTIVATOR_SCALE = 1.10;
+  // Canonical character height ladder comes from HEIGHTS in js/data.js (shortest → tallest).
+  // Activators keep their FULL BODY cutout; plain cutouts are hip-cropped and scaled by HIP.
   const isActivator = (id) => {
     const c = typeof CHAR_BY_ID !== 'undefined' ? CHAR_BY_ID[id] : null;
     return !!(c && c.cat === 'activators');
   };
-  // Height = the person's full body height in the scene (% of the frame).
-  // Full-body cutouts use it directly; hip-cropped cutouts only show head→hips
-  // (≈55% of the body), so their image height is scaled by HIP to keep everyone
-  // in the same proportion — a student's head sits lower than a man's, a
-  // full-body activator is the tallest of all.
-  const BODY_BASE = 140;
-  const HIP = 0.55;
-  const FULL_BODY_CAP = 92;   // a whole body has to fit in the painting (plus the name above it)
+  const BODY_BASE = 62.5;
+  const HIP = 0.94;
+  const FULL_BODY_CAP = 100;  // tallest (Zapada) fits inside the painting frame
   const heightOf = (id) => {
-    const scale = isActivator(id) ? ACTIVATOR_SCALE : (HEIGHT[id] || 1);
+    const scale = (typeof HEIGHTS !== 'undefined' && HEIGHTS[id]) || 1;
     const body = BODY_BASE * scale;
-    return Math.round((isActivator(id) ? Math.min(body, FULL_BODY_CAP) : body * HIP) * 10) / 10;
+    return Math.round(Math.min(body * HIP, FULL_BODY_CAP) * 10) / 10;
   };
   const SCHOOL_UNIFORM = ['anika', 'linette'];
   const cutoutOf = (id) => {
-    if (s.id === 'school' && SCHOOL_UNIFORM.includes(id)) return `assets/cutouts/${id}-school.webp?v=265`;
-    return `assets/cutouts/${id}${isActivator(id) ? '-full' : ''}.webp?v=265`;
+    if (s.id === 'school' && SCHOOL_UNIFORM.includes(id)) return `assets/cutouts/${id}-school.webp?v=267`;
+    return `assets/cutouts/${id}.webp?v=267`;   // 3/4 cutouts for everyone now, activators included
   };
 
   function pickWeighted(list, k) {

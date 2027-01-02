@@ -27,8 +27,15 @@ window.EP1 = (() => {
   const spotOf = (id) => SPOT_BY_ID[id];
   const spotArt = (sp) => sp ? (sp.art || (sp.arts && sp.arts[0]) || 'assets/map.jpg') : 'assets/map.jpg';
   const isAct = (id) => { const c = CHAR_BY_ID[id]; return !!(c && c.cat === 'activators'); };
-  const cutoutOf = (id) => `assets/cutouts/${id}${isAct(id) ? '-full' : ''}.webp?v=265`;
-  const figureH = (id) => (isAct(id) ? 100 : 95);
+  const cutoutOf = (id) => `assets/cutouts/${id}.webp?v=267`;
+  const BODY_BASE = 62.5;
+  const HIP = 0.94;
+  const FULL_BODY_CAP = 100;
+  const figureH = (id) => {
+    const scale = (typeof HEIGHTS !== 'undefined' && HEIGHTS[id]) || 1;
+    const body = BODY_BASE * scale;
+    return Math.round(Math.min(body * HIP, FULL_BODY_CAP) * 10) / 10;
+  };
   const rnd = (n) => Math.floor(Math.random() * n);
   const youKit = () => (typeof App !== 'undefined' && typeof App.youPronouns === 'function')
     ? App.youPronouns()

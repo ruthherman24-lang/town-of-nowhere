@@ -103,8 +103,15 @@
   const crownEl = document.getElementById('ep-crown');
 
   const isActivator = (id) => { const c = CHAR_BY_ID[id]; return !!(c && c.cat === 'activators'); };
-  const cutoutOf = (id) => `assets/cutouts/${id}${isActivator(id) ? '-full' : ''}.webp?v=265`;
-  const figureH = (id) => (isActivator(id) ? 96 : 84);   // % of the scene's height
+  const cutoutOf = (id) => `assets/cutouts/${id}.webp?v=267`;
+  const BODY_BASE = 62.5;
+  const HIP = 0.94;
+  const FULL_BODY_CAP = 100;
+  const figureH = (id) => {   // % of the scene's height (shared HEIGHTS ladder in data.js)
+    const scale = (typeof HEIGHTS !== 'undefined' && HEIGHTS[id]) || 1;
+    const body = BODY_BASE * scale;
+    return Math.round(Math.min(body * HIP, FULL_BODY_CAP) * 10) / 10;
+  };
 
   function setCrown(sp) {
     if (!crownEl) return;
